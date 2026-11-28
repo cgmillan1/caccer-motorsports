@@ -2,8 +2,12 @@
    Guarda que pantallas y botones se usan, sin nombres, telefonos, correos, montos ni mensajes,
    en la tabla public.events de Supabase (ver insights.sql). La oficina (Genesis) lo lee cada mañana.
 
-   Uso: <script src="pulse.js" data-app="caccer" data-url="https://xxxx.supabase.co" data-key="ANON_KEY"></script>
-   Con data-url o data-key vacios no hace nada, asi que se puede subir antes de tener la base de datos.
+   Dos destinos, se puede usar uno o los dos:
+   - Google Analytics 4 (gratis, lo lee Windsor.ai): data-ga="G-XXXXXXX". Una sola propiedad para todos los sitios
+     de cgmillan1.github.io; cada evento lleva app para separarlos.
+   - Supabase (tabla public.events, ver insights.sql): data-url="https://xxxx.supabase.co" data-key="ANON_KEY".
+   Uso: <script src="pulse.js" data-app="caccer" data-ga="G-XXXXXXX" data-url="" data-key=""></script>
+   Sin ningun destino no hace nada, asi que se puede subir antes de tenerlos.
    Para pasar a un proyecto central en el futuro (Supabase Pro) solo se cambian data-url y data-key.
 
    Que registra solo: page_open, view (cuando cambia el #id de la pagina, por ejemplo el auto que se ve),
@@ -11,8 +15,15 @@
    Desde el codigo: window.pulse('booking_started', { step: 'event' }) (solo valores cortos tipo id). */
 (function () {
   var tag = document.currentScript, D = (tag && tag.dataset) || {};
-  var C = { app: D.app || 'app', url: String(D.url || '').replace(/\/+$/, ''), key: D.key || '' };
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(C.url) || !C.key) { window.pulse = function () {}; return; }
+  var C = { app: D.app || 'app', url: String(D.url || '').replace(/\/+$/, ''), key: D.key || '', ga: D.ga || '' };
+  var SB = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(C.url) && !!C.key;
+  var GA = /^G-[A-Z0-9]{4,20}$/.test(C.ga);
+  if (!SB && !GA) { window.pulse = function () {}; return; }
+  if (GA) {
+    window.dataLayer = window.dataLayer || [];
+    if (!window.gtag) { window.gtag = function () { window.dataLayer.push(arguments); }; var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga); document.head.appendChild(s); window.gtag('js', new Date()); }
+    window.gtag('config', C.ga, { app: C.app });
+  }
 
   var SESSION = Math.random().toString(36).slice(2, 12), queue = [];
   var SAFE = /^[a-z0-9_-]{1,40}$/i;
@@ -22,11 +33,14 @@
   function track(event, props) {
     var clean = { app: C.app };
     Object.keys(props || {}).forEach(function (k) { var v = props[k]; if (/^[a-z_]{1,20}$/i.test(k) && typeof v === 'string' && SAFE.test(v)) clean[k] = v; });
-    queue.push({ event: String(event).toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 60), screen: page(), lang: lang(), session: SESSION, props: clean });
+    var name = String(event).toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 60);
+    if (GA && name !== 'page_open') { try { window.gtag('event', name, Object.assign({ app: C.app, lang: lang() }, clean)); } catch (e) {} }
+    if (!SB) return;
+    queue.push({ event: name, screen: page(), lang: lang(), session: SESSION, props: clean });
     if (queue.length >= 20) flush();
   }
   function flush() {
-    if (!queue.length) return;
+    if (!SB || !queue.length) return;
     var body = JSON.stringify(queue.splice(0, queue.length));
     try {
       fetch(C.url + '/rest/v1/events', { method: 'POST', keepalive: true, body: body,
