@@ -295,7 +295,7 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 const KEY='caccer-panel-demo-v1';
 const STAGES=[['comprado','Comprado'],['taller','Taller'],['detalle','Detalle'],['fotos','Fotos'],['publicado','A la venta'],['vendido','Vendido']];
 const SHOTS=[['ext','Frente 3/4','front'],['ext','Costado','side'],['ext','Atrás 3/4','rear'],['ext','Frente','frontal'],['motor','Motor','engine'],['interior','Tablero','dash'],['asientos','Asientos','seat'],['carga','Caja o maletero','cargo']];
-const CHANNELS=[['web','Página web',''],['ig','Instagram',''],['fb','Facebook Marketplace','https://www.facebook.com/marketplace/create/vehicle'],['ksl','KSL Cars','https://cars.ksl.com/']];
+const CHANNELS=[['web','Página web',''],['ig','Instagram','https://www.instagram.com/caccer.motorsports/'],['fb','Facebook Marketplace','https://www.facebook.com/marketplace/create/vehicle'],['ksl','KSL Cars','https://cars.ksl.com/']];
 const FEAT_QUICK=['Título clean','Un dueño','Gomas nuevas','Cuero','Techo panorámico','Cámara de reversa','CarPlay / Android Auto','Asientos calefaccionados','Lift','3ra fila'];
 const FEAT_MORE={'Interior':['Arranque remoto','Asientos ventilados','Asientos eléctricos','Volante calefaccionado','Memoria de asiento','Climatizador de 2 zonas','Pantalla grande','Sonido premium (Bose, JBL, Harman Kardon)','Navegador','Head-up display','Cargador inalámbrico','Asientos capitán'],
  'Seguridad':['Cámara 360','Sensores de estacionamiento','Punto ciego','Crucero adaptativo','Mantenerse en el carril','Frenado automático','Luces LED'],
@@ -454,7 +454,8 @@ function openCar(id){
  ${c.stage==='publicado'?`<p class="note">"Me interesa" en la página, últimos 7 días: <b>${clicksWeek(c)}</b> <span aria-hidden="true">${(c.clicks||[]).map(n=>'▁▂▃▄▅▆▇█'[Math.min(7,n)]).join('')}</span></p>`:''}
 
  <h3>Kit para publicar</h3>
- <div class="card">${CHANNELS.map(([k,l,u])=>`<div class="chan"><input type="checkbox" id="ch_${k}" ${c.channels[k]?'checked':''} aria-label="Publicado en ${l}"><label for="ch_${k}"><b>${l}</b><br><small class="note">${k==='web'?'Sale sola al marcarlo "A la venta"':k==='ig'?'Caption en español e inglés':k==='fb'?'Facebook ya no permite subir autos en automático: se pega a mano':'Se sube uno por uno con el plan básico'}</small></label><span style="display:flex;gap:6px">${k==='web'?'':`<button class="btn small" data-kit="${k}">Copiar texto</button>`}${u?`<a class="btn small" target="_blank" rel="noopener" href="${u}">Abrir</a>`:''}</span></div>`).join('')}
+ <div class="card">${CHANNELS.map(([k,l,u])=>`<div class="chan"><input type="checkbox" id="ch_${k}" ${c.channels[k]?'checked':''} aria-label="Publicado en ${l}"><label for="ch_${k}"><b>${l}</b><br><small class="note">${k==='web'?'Sale sola al marcarlo "A la venta"':k==='ig'?'Fotos y texto en español e inglés':k==='fb'?'Fotos al menú del teléfono; en Marketplace elegí Vehículo':'Se sube uno por uno con el plan básico'}</small></label><span style="display:flex;gap:6px">${k==='web'?'':k==='ksl'?`<button class="btn small" data-kit="${k}">Copiar texto</button>`:`<button class="btn small red" data-share="${k}">Compartir</button>`}${u?`<a class="btn small" target="_blank" rel="noopener" href="${u}">Abrir</a>`:''}</span></div>`).join('')}
+  <p class="note" style="margin:10px 0 0">"Compartir" copia el texto y abre el menú del teléfono con las fotos: elegí Instagram o Facebook y se abre con tu cuenta. Pegá el texto en la descripción.</p>
   <button class="btn block" id="dlPhotos" style="margin-top:10px">Bajar fotos en orden</button>
  </div>
 
@@ -487,6 +488,8 @@ function wireCar(c){
  CHANNELS.forEach(([k])=>{const el=$('ch_'+k);if(el)el.onchange=()=>{c.channels[k]=el.checked?1:0;save()}});
  $('shIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=async()=>{await copy(kitText(c,b.dataset.kit),'Texto copiado. Pegalo en '+CHANNELS.find(x=>x[0]===b.dataset.kit)[1]);const o=b.textContent;b.classList.add('copied');b.textContent='✓ Copiado';setTimeout(()=>{b.classList.remove('copied');b.textContent=o},1800)});
  $('dlPhotos')&&($('dlPhotos').onclick=()=>dlPhotos(c));
+ $('shIn').querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareTo(c,b.dataset.share,b));
+ if($('shIn').querySelector('[data-share]'))prepFiles(c);
  $('shIn').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>b.dataset.pdf==='bos'?pdfBOS(c):pdfBG(c));
  $('reviewMsg')&&($('reviewMsg').onclick=()=>copy(`Hola ${c.sold.buyer.split(' ')[0]}! Gracias por confiar en Caccer Motorsports con tu ${c.year} ${c.make} ${c.model}. Si te gustó la experiencia, ¿nos dejarías una reseña? Nos ayuda muchísimo. Y si un amigo busca auto, ¡mandámelo! 🙌`,'Mensaje copiado. Mandáselo por WhatsApp o Instagram.'));
  $('shIn').querySelectorAll('[data-unpub]').forEach(x=>x.onchange=()=>{c.channels[x.dataset.unpub]=x.checked?'off':1;save()});
@@ -501,6 +504,22 @@ function kitText(c,k){
  if(k==='ig')return `${es}\n\n🇺🇸\n${en}\n\n#caccermotorsports #westjordan #utahcars #usedcars #${(c.make||'').replace(/\s/g,'').toLowerCase()} #autosusados #utah`;
  if(k==='fb')return `${t} · ${money(c.price)}\n\n${es}\n\n${en}`;
  return `${t}\n\n${en}\n\n${es}`;
+}
+async function toJpeg(blob){if(blob.type==='image/jpeg')return blob;const img=await createImageBitmap(blob);const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;cv.getContext('2d').drawImage(img,0,0);return await new Promise(r=>cv.toBlob(r,'image/jpeg',.88))}
+async function photoFiles(c,max=10){const out=[];let i=1;for(const p of c.photos.slice(0,max)){try{const src=p.startsWith('idb:')?urlCache[p]:'../img/'+p+'.jpg';const b=await toJpeg(await (await fetch(src)).blob());out.push(new File([b],`${c.year}-${c.model}-${String(i++).padStart(2,'0')}.jpg`.replace(/\s+/g,'-'),{type:'image/jpeg'}))}catch(e){}}return out}
+const fileCache={};
+function prepFiles(c){if(c.photos.length&&!fileCache[c.id])fileCache[c.id]={p:photoFiles(c).then(f=>(fileCache[c.id].f=f))};}
+async function shareTo(c,k,btn){
+ const name=CHANNELS.find(x=>x[0]===k)[1];
+ if(!c.photos.length){await copy(kitText(c,k),'Texto copiado. Este auto no tiene fotos todavía');return}
+ prepFiles(c);
+ navigator.clipboard?.writeText(kitText(c,k)).catch(()=>{});
+ let files=fileCache[c.id].f;
+ if(!files){const o=btn.textContent;btn.disabled=true;btn.textContent='Preparando fotos...';files=await fileCache[c.id].p;btn.disabled=false;btn.textContent=o;toast('Fotos listas. Tocá Compartir de nuevo');return}
+ if(navigator.canShare&&files.length&&navigator.canShare({files})){
+  try{await navigator.share({files});c.channels[k]=1;save();const cb=$('ch_'+k);if(cb)cb.checked=true;toast('Pegá el texto en la descripción (ya está copiado)')}
+  catch(e){if(e.name!=='AbortError')toast('No se pudo compartir. Probá "Abrir" y subí las fotos a mano.')}
+ }else{toast('Texto copiado. Bajando las fotos para subirlas a '+name);await dlPhotos(c);window.open(CHANNELS.find(x=>x[0]===k)[2],'_blank','noopener')}
 }
 async function dlPhotos(c){
  if(!c.photos.length){toast('Este auto no tiene fotos todavía');return}
@@ -665,7 +684,7 @@ function drawShots(){
  $('shots').innerHTML=SHOTS.map(([k,l,s],i)=>`<label class="shot ${shotFiles[i]?'has':''}">${shotFiles[i]?`<img src="${shotFiles[i].url}" alt="">`:`<svg viewBox="0 0 100 80" fill="none" stroke="#141518" stroke-width="3">${SIL[s]}</svg>`}<span>${i+1}. ${l}</span><input type="file" accept="image/*" capture="environment" data-shot="${i}" aria-label="Foto ${l}"></label>`).join('');
  $('shots').querySelectorAll('input').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const blob=await shrink(f);shotFiles[inp.dataset.shot]={blob,url:URL.createObjectURL(blob)};drawShots()});
 }
-function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>res(b||file),'image/webp',.82)};img.onerror=()=>res(file);img.src=URL.createObjectURL(file)})}
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>res(b||file),'image/jpeg',.85)};img.onerror=()=>res(file);img.src=URL.createObjectURL(file)})}
 $('toPhotos').onclick=()=>{readForm();if(!draft.year||!draft.make||!draft.model){toast('Faltan año, marca o modelo');return}wStep(3)};
 $('toSave').onclick=()=>wStep(4);
 function drawReview(){
