@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caccer Panel">
 <link rel="preload" href="../fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(../fonts/archivo-latin-400-normal.woff2) format('woff2')}
@@ -119,6 +124,9 @@ nav.tabs .add span.plus{width:48px;height:48px;border-radius:50%;background:var(
 video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object-fit:cover}
 .toast{pointer-events:none;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;background:#141518;color:#fff;padding:12px 16px;border-radius:12px;transition:.25s;z-index:80;max-width:92vw;font-size:15px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.undo{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#141518;color:#fff;border-radius:12px;display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px;z-index:90;transition:.25s;max-width:94vw;font-size:15px}
+.undo.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.undo{width:min(94vw,420px)}.undo span{flex:1}.undo button{flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:9px;border:0;background:var(--yel);color:#111;font-weight:800}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
@@ -132,6 +140,28 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 .feats .custom{border-style:dashed}
 .featPick{display:flex;gap:8px;margin-top:10px}
 .featPick select{flex:1;min-height:46px;border:1px solid #cfcfca;border-radius:10px;padding:0 10px;background:#fff}
+/* lock */
+#lock{position:fixed;inset:0;z-index:200;background:var(--dark);color:#f2f2f0;display:grid;place-items:center;padding:24px;padding-top:calc(24px + env(safe-area-inset-top))}
+#lock[hidden]{display:none!important}
+#lock .box{width:100%;max-width:340px;text-align:center}
+#lock img{height:34px;width:auto;margin:0 auto 26px;display:block}
+#lock h2{font:800 22px Archivo;margin:0 0 6px}
+#lock p{color:#a3a7ad;margin:0 0 22px;font-size:15px;min-height:1.4em}
+.dots{display:flex;gap:16px;justify-content:center;margin-bottom:28px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #6b6f76;transition:background .15s,transform .15s}
+.dots i.on{background:#fff;border-color:#fff;transform:scale(1.1)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.pad button{min-height:68px;border-radius:50%;aspect-ratio:1;max-width:76px;justify-self:center;width:100%;border:0;background:#1d1f23;color:#fff;font:700 26px Archivo}
+.pad button:active{background:#33363c}
+.pad .ghost{background:none;font-size:15px;font-weight:600}
+.forgot{background:none;border:0;color:#a3a7ad;text-decoration:underline;min-height:44px;font-size:14px}
+.install{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:#141518;color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.install img{width:44px;height:44px;border-radius:10px}
+.install p{margin:2px 0 8px;color:#c9cbcf;font-size:14px}
+.install .acts{display:flex;gap:8px}
+.install .btn{min-height:40px}
 /* motion */
 .sheet{transition:background .25s}
 .sheet .in{animation:up .32s cubic-bezier(.2,.8,.2,1)}
@@ -153,12 +183,14 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 </style>
 </head>
 <body>
+<div id="lock" hidden><div class="box"><img src="../img/caccer_logo_s.png" alt="Caccer Motorsports" width="218" height="34"><h2 id="lockT">Creá tu PIN</h2><p id="lockP" aria-live="polite">4 números para entrar al panel</p><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad"></div><button class="forgot" id="forgot" hidden>Olvidé mi PIN</button></div></div>
 <header><div class="row"><img src="../img/caccer_logo_s.png" alt="Caccer Motorsports" width="166" height="26"><h1>Panel</h1><button class="btn small" id="resetDemo" style="background:none;color:#f2f2f0;border-color:#3a3d42">Reiniciar demo</button></div></header>
 <div class="demo" role="note">Versión de prueba: todo se guarda solo en este teléfono y no cambia la página web todavía. Los costos y los clics son de ejemplo.</div>
 
 <main>
  <section id="v-home" data-view>
   <h2>Hola Santi</h2>
+  <div id="installCard"></div>
   <div class="kpis" id="kpis"></div>
   <h3>Para hacer hoy</h3>
   <div class="grid" id="alerts"></div>
@@ -255,6 +287,7 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in" id="shIn"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="undo" id="undo" role="status"><span></span><button type="button" onclick="doUndo()">Deshacer</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
@@ -323,6 +356,10 @@ const readyDays=c=>c.stageAt.publicado?Math.floor((c.stageAt.publicado-c.stageAt
 const isLate=c=>!['publicado','vendido'].includes(c.stage)&&onLot(c)>5;
 const clicksWeek=c=>(c.clicks||[]).reduce((a,b)=>a+b,0);
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3800)}
+let undoSnap=null,ut;
+function snap(){return JSON.stringify(DB)}
+function undoable(before,msg,after){undoSnap={db:before,after};const e=$('undo');e.querySelector('span').textContent=msg;e.classList.add('on');clearTimeout(ut);ut=setTimeout(()=>{e.classList.remove('on');undoSnap=null},6000)}
+function doUndo(){if(!undoSnap)return;DB=JSON.parse(undoSnap.db);save();const a=undoSnap.after;undoSnap=null;$('undo').classList.remove('on');if(a&&a.reopen&&DB.find(x=>x.id===a.reopen)&&$('sheet').classList.contains('on'))openCar(a.reopen);else if(a&&a.reopen&&DB.find(x=>x.id===a.reopen)){render();openCar(a.reopen)}else render();toast('Listo, lo deshice')}
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copiado')}catch(e){prompt('Copiá este texto:',t)}}
 
 /* ---------- views ---------- */
@@ -426,6 +463,7 @@ function openCar(id){
  <button class="btn block" id="delCar" style="margin-top:22px;color:var(--red)">Borrar este auto</button>
  `);
  wireCar(c);
+ const st=$('shIn').querySelector('.stages [aria-pressed=true]');if(st){const r=st.parentElement;r.scrollLeft=st.offsetLeft-r.offsetLeft-20}
 }
 function soldBlock(c){return `<h3>Venta</h3><div class="card grid"><p style="margin:0">Comprador: <b>${esc(c.sold.buyer)}</b> · ${new Date(c.sold.at).toLocaleDateString('es-US',{day:'numeric',month:'short',year:'numeric'})}${c.sold.trade?` · Trade-in: ${money(c.sold.trade)}`:''}</p>
  <div class="two"><button class="btn" data-pdf="bos">Bill of Sale (PDF)</button><button class="btn" data-pdf="bg">Buyers Guide (PDF)</button></div>
@@ -438,13 +476,13 @@ function wireCar(c){
  const upd=()=>{c.cost=num($('s_cost').value);if(sold)c.sold.price=num($('s_price').value);else c.price=num($('s_price').value);
   $('s_total').textContent=money(totalCost(c));const p=sold?profitAt(c,c.sold.price):profitAt(c,c.price);const el=$('s_profit');el.textContent=money(p);el.className='money '+(p>=0?'ok':'bad');
   $('expList').innerHTML=(c.expenses||[]).map((e,i)=>`<div class="exp"><span>${esc(e.t)}</span><b>${money(e.a)}</b><button class="rm" data-rm="${i}" aria-label="Quitar ${esc(e.t)}">×</button></div>`).join('')||'<p class="note">Sin gastos cargados.</p>';
-  $('expList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{c.expenses.splice(+b.dataset.rm,1);save();upd()});
+  $('expList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const bf=snap();const ex=c.expenses[+b.dataset.rm];c.expenses.splice(+b.dataset.rm,1);save();upd();undoable(bf,'Gasto borrado: '+ex.t,{reopen:c.id})});
   if($('what')){const base=Math.round(c.price/100)*100;$('what').innerHTML=[-1500,-1000,-500,500,1000].map(d=>base+d).filter(p=>p>0).map(p=>`<button data-p="${p}">${money(p)} → ${money(profitAt(c,p))}</button>`).join('');$('what').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('s_price').value=b.dataset.p;upd();save();toast('Precio cambiado a '+money(+b.dataset.p))})}
  };
  ['s_cost','s_price'].forEach(i=>$(i).oninput=()=>{upd();save()});
  $('e_add').onclick=()=>{const t=$('e_t').value.trim(),a=num($('e_a').value);if(!t||!a){toast('Poné qué fue y cuánto costó');return}c.expenses.push({t,a});$('e_t').value='';$('e_a').value='';save();upd()};
  upd();
- $('shIn').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const k=b.dataset.stage;if(k==='vendido'){if(!sold)sellFlow(c);return}if(sold)return;c.stage=k;c.stageAt[k]=c.stageAt[k]||now();if(k==='publicado')c.channels.web=1;save();openCar(c.id);toast(k==='publicado'?'Listo: ya aparece en la página web':'Paso actualizado')});
+ $('shIn').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const k=b.dataset.stage;if(k==='vendido'){if(!sold)sellFlow(c);return}if(sold||k===c.stage)return;const bf=snap();c.stage=k;c.stageAt[k]=c.stageAt[k]||now();if(k==='publicado')c.channels.web=1;else c.channels.web=0;save();openCar(c.id);undoable(bf,k==='publicado'?'Ya aparece en la página web':'Movido a '+STAGES.find(x=>x[0]===k)[1],{reopen:c.id})});
  $('shIn').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellFlow(c));
  CHANNELS.forEach(([k])=>{const el=$('ch_'+k);if(el)el.onchange=()=>{c.channels[k]=el.checked?1:0;save()}});
  $('shIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=async()=>{await copy(kitText(c,b.dataset.kit),'Texto copiado. Pegalo en '+CHANNELS.find(x=>x[0]===b.dataset.kit)[1]);const o=b.textContent;b.classList.add('copied');b.textContent='✓ Copiado';setTimeout(()=>{b.classList.remove('copied');b.textContent=o},1800)});
@@ -452,7 +490,7 @@ function wireCar(c){
  $('shIn').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>b.dataset.pdf==='bos'?pdfBOS(c):pdfBG(c));
  $('reviewMsg')&&($('reviewMsg').onclick=()=>copy(`Hola ${c.sold.buyer.split(' ')[0]}! Gracias por confiar en Caccer Motorsports con tu ${c.year} ${c.make} ${c.model}. Si te gustó la experiencia, ¿nos dejarías una reseña? Nos ayuda muchísimo. Y si un amigo busca auto, ¡mandámelo! 🙌`,'Mensaje copiado. Mandáselo por WhatsApp o Instagram.'));
  $('shIn').querySelectorAll('[data-unpub]').forEach(x=>x.onchange=()=>{c.channels[x.dataset.unpub]=x.checked?'off':1;save()});
- $('delCar').onclick=()=>{if(confirm('¿Borrar '+title(c)+'? No se puede deshacer.')){DB=DB.filter(x=>x!==c);save();closeSheet();toast('Auto borrado')}};
+ $('delCar').onclick=()=>{const bf=snap();DB=DB.filter(x=>x!==c);save();closeSheet();undoable(bf,'Auto borrado',{reopen:c.id})};
 }
 const EN={'Título clean':'Clean title','Un dueño':'One owner','Sin accidentes':'No accidents','Gomas nuevas':'New tires','Frenos nuevos':'New brakes','Cuero':'Leather','Techo panorámico':'Panoramic roof','Cámara de reversa':'Backup camera','Asientos calefaccionados':'Heated seats','Arranque remoto':'Remote start','Rines aftermarket':'Aftermarket wheels','Gancho de remolque':'Tow hitch','3ra fila':'3rd row','Asientos ventilados':'Cooled seats','Cámara 360':'360 camera','Portón eléctrico':'Power liftgate','Sonido premium (Bose, JBL, Harman Kardon)':'Premium sound','Crucero adaptativo':'Adaptive cruise','Punto ciego':'Blind spot','Volante calefaccionado':'Heated steering wheel','Batería nueva':'New battery','Barras de techo':'Roof rails','Escape de alto rendimiento':'Performance exhaust','Barra de luces LED':'LED light bar','Head-up display':'Head-up display','Lift':'Lifted','Diferencial bloqueable':'Locking differential','Paquete de remolque':'Tow package','Dos llaves':'Two keys','Historial de servicio':'Service records'};
 function kitText(c,k){
@@ -486,8 +524,8 @@ function sellFlow(c){
  <p class="note">Al confirmar: desaparece de la página, pasa a Vendidos y quedan listos el Bill of Sale y la Buyers Guide.</p>`);
  const up=()=>{const p=profitAt(c,num($('v_price').value));$('v_profit').textContent=money(p);$('v_profit').className='money '+(p>=0?'ok':'bad')};$('v_price').oninput=up;up();
  $('v_go').onclick=()=>{const name=$('v_name').value.trim();if(!name){toast('Poné el nombre del comprador');$('v_name').focus();return}
-  c.sold={price:num($('v_price').value),buyer:name,addr:$('v_addr').value.trim(),phone:$('v_phone').value.trim(),trade:num($('v_trade').value),lang:$('v_lang').value,at:now()};
-  c.stage='vendido';c.stageAt.vendido=now();c.channels.web=0;save();
+  const bf=snap();c.sold={price:num($('v_price').value),buyer:name,addr:$('v_addr').value.trim(),phone:$('v_phone').value.trim(),trade:num($('v_trade').value),lang:$('v_lang').value,at:now()};
+  c.stage='vendido';c.stageAt.vendido=now();c.channels.web=0;save();setTimeout(()=>undoable(bf,'Venta guardada',{reopen:c.id}),600);
   const pf=profitAt(c,c.sold.price);
   openSheet(`<div class="top"><h2 id="shTitle">¡Vendido!</h2><button class="x" onclick="openCar('${c.id}')" aria-label="Ver la venta">×</button></div>
   <div class="done-screen"><svg viewBox="0 0 100 100" fill="none" stroke="#167a3f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
@@ -645,7 +683,46 @@ $('saveCar').onclick=async()=>{
 };
 $('resetDemo').onclick=()=>{if(confirm('¿Volver a los datos de ejemplo? Se borra lo que cargaste en esta prueba.')){localStorage.removeItem(KEY);load();render();toast('Demo reiniciada')}};
 
-hydrate().then(render);
+/* ---------- PIN ---------- */
+const PINKEY='caccer-panel-pin';let pinBuf='',pinFirst=null,locked=true,hiddenAt=0;
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('caccer:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const getPin=()=>{try{return localStorage.getItem(PINKEY)}catch(e){return null}};
+function lockUI(){const has=getPin();$('lockT').textContent=has?'Ingresá tu PIN':(pinFirst?'Repetí el PIN':'Creá tu PIN');$('lockP').textContent=has?'':(pinFirst?'Para confirmar':'4 números para entrar al panel');$('forgot').hidden=!has;drawDots()}
+function drawDots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<pinBuf.length))}
+function lockNow(){locked=true;pinBuf='';pinFirst=null;$('lock').hidden=false;lockUI()}
+function unlock(){locked=false;$('lock').hidden=true;try{sessionStorage.setItem('caccer-panel-open','1')}catch(e){}}
+function fail(msg){const d=$('dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');pinBuf='';drawDots();$('lockP').textContent=msg;navigator.vibrate&&navigator.vibrate(120)}
+async function pinKey(k){
+ if(k==='del'){pinBuf=pinBuf.slice(0,-1);drawDots();return}
+ if(pinBuf.length>=4)return;pinBuf+=k;drawDots();if(pinBuf.length<4)return;
+ const has=getPin();await new Promise(r=>setTimeout(r,120));
+ if(has){if(await hash(pinBuf)===has){unlock()}else fail('PIN incorrecto, probá de nuevo');return}
+ if(!pinFirst){pinFirst=pinBuf;pinBuf='';lockUI();return}
+ if(pinFirst===pinBuf){try{localStorage.setItem(PINKEY,await hash(pinBuf))}catch(e){}toast('PIN creado');unlock()}else{pinFirst=null;fail('No coinciden. Empezá de nuevo');setTimeout(lockUI,1200)}
+}
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')+'<span></span><button type="button" data-k="0">0</button><button type="button" class="ghost" data-k="del" aria-label="Borrar">Borrar</button>';
+$('pad').querySelectorAll('button').forEach(b=>b.onclick=()=>pinKey(b.dataset.k));
+addEventListener('keydown',e=>{if(locked&&!$('lock').hidden){if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del')}});
+$('forgot').onclick=()=>{if(confirm('Para crear un PIN nuevo se borran los datos guardados en este teléfono. ¿Seguir?')){try{localStorage.removeItem(PINKEY);localStorage.removeItem(KEY)}catch(e){}load();render();pinFirst=null;pinBuf='';lockUI()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(!locked&&getPin()&&Date.now()-hiddenAt>5*60*1000)lockNow()});
+try{if(sessionStorage.getItem('caccer-panel-open')&&getPin())unlock();else lockNow()}catch(e){lockNow()}
+
+/* ---------- install ---------- */
+let deferredPrompt=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function drawInstall(){
+ const el=$('installCard');let dis=false;try{dis=localStorage.getItem('caccer-panel-install-x')==='1'}catch(e){}
+ if(standalone||dis||(!isIOS&&!deferredPrompt)){el.innerHTML='';return}
+ el.innerHTML=`<div class="install"><img src="../icons/apple-touch-icon.png" alt=""><div><b>Ponelo como app en tu teléfono</b><p>${isIOS?'En Safari tocá el botón Compartir (el cuadrado con la flecha) y después "Agregar a inicio".':'Se abre desde un ícono, sin la barra del navegador.'}</p><div class="acts">${isIOS?'':'<button class="btn red small" id="instGo">Instalar</button>'}<button class="btn small" id="instX" style="background:none;color:#fff;border-color:#3a3d42">Ahora no</button></div></div></div>`;
+ $('instX').onclick=()=>{try{localStorage.setItem('caccer-panel-install-x','1')}catch(e){}drawInstall()};
+ $('instGo')&&($('instGo').onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;drawInstall()});
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;drawInstall()});
+addEventListener('appinstalled',()=>{deferredPrompt=null;drawInstall();toast('Listo, ya está en tu teléfono')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+
+hydrate().then(()=>{render();drawInstall()});
 </script>
 </body>
 </html>
