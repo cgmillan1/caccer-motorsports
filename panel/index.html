@@ -263,7 +263,7 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=index
 const urlCache={};
 function photoSrc(p){if(!p)return '';if(p.startsWith('idb:'))return urlCache[p]||'';return '../img/s/'+p+'.webp'}
 async function hydrate(){for(const c of DB)for(const p of c.photos||[])if(p.startsWith('idb:')&&!urlCache[p]){const b=await idb.get(p);if(b)urlCache[p]=URL.createObjectURL(b)}}
-const thumb=c=>{const p=(c.photos||[])[0];return p?photoSrc(p):'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#d9d9d5"/><path d="M12 26h36M10 22l4-8h32l4 8v6H10z" stroke="#9a9a95" stroke-width="2" fill="none"/></svg>')};
+const thumb=c=>{const p=(c.photos||[])[0];return p?photoSrc(p):'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="#e4e4e0"/><g transform="translate(115 70)" stroke="#9a9a95" stroke-width="4" fill="none"><path d="M6 44h58v-6l-7-3-9-10H22l-10 10-6 3z"/><circle cx="18" cy="46" r="6"/><circle cx="52" cy="46" r="6"/></g><text x="150" y="150" text-anchor="middle" font-family="Arial" font-size="16" fill="#8a8a85">Sin fotos todavía</text></svg>')};
 
 /* ---------- helpers ---------- */
 const title=c=>`${c.year} ${c.make} ${c.model}${c.trim?' '+c.trim:''}`;
@@ -377,7 +377,7 @@ function openCar(id){
  `);
  wireCar(c);
 }
-function soldBlock(c){return `<h3>Venta</h3><div class="card grid"><p style="margin:0">Comprador: <b>${esc(c.sold.buyer)}</b> · ${new Date(c.sold.at).toLocaleDateString('es-US')}${c.sold.trade?` · Trade-in: ${money(c.sold.trade)}`:''}</p>
+function soldBlock(c){return `<h3>Venta</h3><div class="card grid"><p style="margin:0">Comprador: <b>${esc(c.sold.buyer)}</b> · ${new Date(c.sold.at).toLocaleDateString('es-US',{day:'numeric',month:'short',year:'numeric'})}${c.sold.trade?` · Trade-in: ${money(c.sold.trade)}`:''}</p>
  <div class="two"><button class="btn" data-pdf="bos">Bill of Sale (PDF)</button><button class="btn" data-pdf="bg">Buyers Guide (PDF)</button></div>
  <button class="btn" id="reviewMsg">Copiar mensaje para pedir reseña</button>
  <div class="card" style="background:#fff8e6;border-color:#f3dfa8"><b>Despublicar</b><p class="note" style="margin:4px 0 8px">Ya salió de la página web. Borralo también de:</p>${CHANNELS.filter(ch=>ch[0]!=='web'&&c.channels[ch[0]]).map(ch=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px"><input type="checkbox" data-unpub="${ch[0]}" ${c.channels[ch[0]]==='off'?'checked':''} style="width:22px;height:22px;accent-color:var(--ok)"> Lo borré de ${ch[1]}</label>`).join('')||'<p class="note">No estaba en otros lados.</p>'}</div></div>`}
