@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de Santi · Caccer Motorsports</title>
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f1;--ink:#141518;--mute:#5d6168;--card:#fff;--line:#e2e2de;--red:#c8102e;--red2:#a50d26;--yel:#ffd23f;--ok:#167a3f;--warn:#b25b00;--dark:#0b0b0d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{position:sticky;top:0;z-index:20;background:var(--dark);color:#f2f2f0;padding:10px 16px calc(10px);padding-top:calc(10px + env(safe-area-inset-top))}
+header .row{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+header img{height:26px;width:auto;display:block}
+header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px 'Archivo Narrow';letter-spacing:.06em;text-transform:uppercase;margin:0;color:#a3a7ad;flex:1}
+.demo{background:var(--yel);color:#111;font:600 13px/1.35 Archivo;padding:8px 16px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h2{font:900 26px/1.1 Archivo;letter-spacing:-.01em;margin:8px 0 14px}
+h3{font:800 18px Archivo;margin:22px 0 10px}
+.lbl{font:600 12px 'Archivo Narrow';letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid{display:grid;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.small{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px 'Archivo Narrow';letter-spacing:.04em;padding:4px 10px;border-radius:99px;background:#ececea;color:#333}
+.pill.red{background:#fde7ea;color:var(--red2)}.pill.ok{background:#e3f4ea;color:var(--ok)}.pill.warn{background:#fff1dc;color:var(--warn)}.pill.yel{background:var(--yel);color:#111}
+.field{display:grid;gap:6px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;border:1px solid #cfcfca;border-radius:10px;padding:10px 12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.money{font:900 28px/1 Archivo;letter-spacing:-.02em}
+.money.ok{color:var(--ok)}.money.bad{color:var(--red)}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;min-height:62px;display:grid;place-items:center;gap:2px;font:600 12px 'Archivo Narrow';color:var(--mute)}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current=page]{color:var(--red)}
+nav.tabs .add{color:#fff}
+nav.tabs .add span.plus{width:48px;height:48px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-top:-18px;box-shadow:0 6px 16px rgba(200,16,46,.4)}
+/* alerts */
+.alert{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.alert img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#ddd}
+.alert p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+/* kanban */
+.board{align-items:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.col{background:#e9e9e6;border-radius:14px;padding:10px;scroll-snap-align:start;min-height:120px}
+.col h4{margin:0 0 8px;font:700 13px 'Archivo Narrow';letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+.mini{background:#fff;border-radius:10px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;border:2px solid transparent;width:100%;text-align:left}
+.mini.late{border-color:var(--red)}
+.mini img{width:56px;height:42px;object-fit:cover;border-radius:6px;background:#ddd}
+.mini b{display:block;font-size:14px;line-height:1.2}
+.mini small{color:var(--mute);font-size:12px}
+/* car list */
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.car{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0}
+.car img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#ddd}
+.car .b{padding:12px}
+.car .t{font:800 17px Archivo;line-height:1.2}
+.car .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none}
+.sheet.on{display:block}
+.sheet .in{position:absolute;inset:auto 0 0 0;max-height:92dvh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.sheet .in{inset:24px 24px 24px auto;width:620px;border-radius:18px;max-height:none}}
+.sheet .top{display:flex;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--bg);padding:6px 0 10px;z-index:2}
+.sheet .top h2{margin:0;flex:1;font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.stages{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.stages button{flex:none;min-height:40px;border-radius:99px;border:1px solid #cfcfca;background:#fff;padding:0 12px;font:600 13px 'Archivo Narrow'}
+.stages button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stages button.done{background:#e3f4ea;border-color:#bfe3cd}
+.exp{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.exp:last-child{border:0}
+.exp .rm{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.what{display:flex;gap:6px;flex-wrap:wrap}
+.what button{min-height:38px;border-radius:99px;border:1px solid #cfcfca;background:#fff;padding:0 12px;font:600 14px 'Archivo Narrow'}
+.chan{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chan:last-child{border:0}
+.chan input[type=checkbox]{width:24px;height:24px;accent-color:var(--ok)}
+/* wizard */
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps i{flex:1;height:5px;border-radius:9px;background:#d8d8d4}
+.steps i.on{background:var(--red)}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.shots{grid-template-columns:repeat(4,1fr)}}
+.shot{position:relative;aspect-ratio:4/3;border-radius:12px;border:2px dashed #bdbdb7;background:#fff;display:grid;place-items:center;overflow:hidden;text-align:center;padding:6px}
+.shot svg{width:70%;height:auto;opacity:.35}
+.shot span{position:absolute;left:6px;bottom:6px;font:600 12px 'Archivo Narrow';background:rgba(255,255,255,.9);padding:2px 8px;border-radius:99px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.has{border-style:solid;border-color:var(--ok)}
+.shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mic{width:100%;min-height:64px;border-radius:14px;border:0;background:var(--ink);color:#fff;font:800 17px Archivo;display:flex;align-items:center;justify-content:center;gap:10px}
+.mic.on{background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(200,16,46,.15)}}
+.heard{font-style:italic;color:var(--mute);margin:8px 0 0;min-height:1.4em}
+video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object-fit:cover}
+.toast{pointer-events:none;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;background:#141518;color:#fff;padding:12px 16px;border-radius:12px;transition:.25s;z-index:80;max-width:92vw;font-size:15px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi .money{font-size:24px}
+.note{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="row"><img src="../img/caccer_logo_s.png" alt="Caccer Motorsports" width="166" height="26"><h1>Panel</h1><button class="btn small" id="resetDemo" style="background:none;color:#f2f2f0;border-color:#3a3d42">Reiniciar demo</button></div></header>
+<div class="demo" role="note">Versión de prueba: todo se guarda solo en este teléfono y no cambia la página web todavía. Los costos y los clics son de ejemplo.</div>
+
+<main>
+ <section id="v-home" data-view>
+  <h2>Hola Santi</h2>
+  <div class="kpis" id="kpis"></div>
+  <h3>Para hacer hoy</h3>
+  <div class="grid" id="alerts"></div>
+  <h3>En qué paso está cada auto</h3>
+  <p class="note" style="margin-top:-4px">En rojo: más de 5 días sin estar a la venta desde que lo compraste.</p>
+  <div class="board" id="board"></div>
+ </section>
+
+ <section id="v-cars" data-view hidden>
+  <h2>Mis autos</h2>
+  <div class="cars" id="carList"></div>
+ </section>
+
+ <section id="v-sold" data-view hidden>
+  <h2>Vendidos</h2>
+  <div class="kpis" id="soldKpis"></div>
+  <h3>Historial</h3>
+  <div class="cars" id="soldList"></div>
+ </section>
+
+ <section id="v-add" data-view hidden>
+  <h2>Agregar un auto</h2>
+  <div class="steps" id="wSteps"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <div id="w1" class="grid">
+   <div class="card grid">
+    <div class="lbl">Opción rápida: dictalo</div>
+    <button class="mic" id="micBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Tocá y hablá</span></button>
+    <p class="note">Ejemplo: "Compré una Toyota Tacoma 2016 plateada, 120 mil millas, pagué 14 mil, la quiero vender en 19,900".</p>
+    <p class="heard" id="heard" aria-live="polite"></p>
+   </div>
+   <div class="card grid">
+    <div class="lbl">VIN</div>
+    <div style="display:flex;gap:8px">
+     <input id="vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 letras y números" style="flex:1;min-height:46px;border:1px solid #cfcfca;border-radius:10px;padding:10px 12px;text-transform:uppercase;letter-spacing:.06em">
+     <button class="btn dark" id="scanBtn" type="button" aria-label="Escanear el código del VIN con la cámara">Escanear</button>
+    </div>
+    <video class="scan" id="scanVid" playsinline muted hidden></video>
+    <button class="btn red block" id="decodeBtn" type="button">Buscar datos del auto</button>
+    <p class="note" id="vinMsg" aria-live="polite">El código está en la puerta del conductor o abajo del parabrisas.</p>
+   </div>
+  </div>
+
+  <div id="w2" class="grid" hidden>
+   <div class="card grid">
+    <div class="two">
+     <label class="field"><span class="lbl">Año</span><input id="f_year" inputmode="numeric"></label>
+     <label class="field"><span class="lbl">Marca</span><input id="f_make"></label>
+    </div>
+    <div class="two">
+     <label class="field"><span class="lbl">Modelo</span><input id="f_model"></label>
+     <label class="field"><span class="lbl">Versión</span><input id="f_trim"></label>
+    </div>
+    <div class="two">
+     <label class="field"><span class="lbl">Tipo</span><select id="f_body"><option value="truck">Pickup</option><option value="suv">SUV</option><option value="sedan">Sedán</option><option value="coupe">Coupé</option><option value="van">Van</option></select></label>
+     <label class="field"><span class="lbl">Tracción</span><select id="f_drive"><option>4x4</option><option>AWD</option><option>FWD</option><option>RWD</option></select></label>
+    </div>
+    <div class="two">
+     <label class="field"><span class="lbl">Motor</span><input id="f_engine"></label>
+     <label class="field"><span class="lbl">Color</span><input id="f_color"></label>
+    </div>
+    <div class="field"><span class="lbl">Millas</span>
+     <div style="display:flex;gap:8px"><input id="f_miles" inputmode="numeric" style="flex:1"><label class="btn dark" style="position:relative">Foto del odómetro<input type="file" accept="image/*" capture="environment" id="odoFile" class="sr"></label></div>
+     <p class="note" id="odoMsg" aria-live="polite"></p>
+    </div>
+    <div class="two">
+     <label class="field"><span class="lbl">Lo pagué ($)</span><input id="f_cost" inputmode="decimal"></label>
+     <label class="field"><span class="lbl">Precio de venta ($)</span><input id="f_price" inputmode="decimal"></label>
+    </div>
+   </div>
+   <div class="two"><button class="btn" type="button" data-wback="1">Atrás</button><button class="btn red" type="button" id="toPhotos">Siguiente: fotos</button></div>
+  </div>
+
+  <div id="w3" class="grid" hidden>
+   <p class="note">Sacá cada foto como muestra el dibujo. Quedan en el orden del visor 360 de la página. Podés saltar las que no tengas.</p>
+   <div class="shots" id="shots"></div>
+   <div class="two"><button class="btn" type="button" data-wback="2">Atrás</button><button class="btn red" type="button" id="toSave">Siguiente: revisar</button></div>
+  </div>
+
+  <div id="w4" class="grid" hidden>
+   <div class="card" id="review"></div>
+   <div class="two"><button class="btn" type="button" data-wback="3">Atrás</button><button class="btn red" type="button" id="saveCar">Guardar auto</button></div>
+  </div>
+ </section>
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+ <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+ <button data-go="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Autos</button>
+ <button data-go="add" class="add" aria-label="Agregar auto"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span><span style="color:var(--mute)">Agregar</span></button>
+ <button data-go="sold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Vendidos</button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in" id="shIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+/* ---------- data ---------- */
+const KEY='caccer-panel-demo-v1';
+const STAGES=[['comprado','Comprado'],['taller','Taller'],['detalle','Detalle'],['fotos','Fotos'],['publicado','A la venta'],['vendido','Vendido']];
+const SHOTS=[['ext','Frente 3/4','front'],['ext','Costado','side'],['ext','Atrás 3/4','rear'],['ext','Frente','frontal'],['motor','Motor','engine'],['interior','Tablero','dash'],['asientos','Asientos','seat'],['carga','Caja o maletero','cargo']];
+const CHANNELS=[['web','Página web',''],['ig','Instagram',''],['fb','Facebook Marketplace','https://www.facebook.com/marketplace/create/vehicle'],['ksl','KSL Cars','https://cars.ksl.com/']];
+const DAY=864e5;const now=()=>Date.now();
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n||0)).toLocaleString('en-US');
+const num=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=t=>Math.max(0,Math.floor((now()-t)/DAY));
+function seed(){
+ const d=n=>now()-n*DAY;
+ const mk=(o)=>Object.assign({expenses:[],channels:{},clicks:[],stageAt:{},sold:null},o);
+ return [
+  mk({id:'trx',year:2021,make:'Ram',model:'1500 TRX',trim:'4x4',body:'truck',drive:'4x4',engine:'6.2L V8 Supercharged',color:'Azul',miles:154000,vin:'1C6SRFU92MN000000',cost:36500,price:42900,photos:['trx_01','trx_02','trx_03','trx_04','trx_05','trx_06','trx_10'],stage:'publicado',stageAt:{comprado:d(24),taller:d(22),detalle:d(19),fotos:d(18),publicado:d(17)},expenses:[{t:'Detalle completo',a:250},{t:'Cambio de aceite',a:140}],channels:{web:1,ig:1},clicks:[2,4,3,5,6,4,7]}),
+  mk({id:'velar',year:2018,make:'Land Rover',model:'Range Rover Velar',trim:'P250 R-Dynamic',body:'suv',drive:'AWD',engine:'2.0L Turbo',color:'Negro',miles:88000,vin:'SALYB2RV8JA000000',cost:12100,price:15900,photos:['velar_01','velar_02','velar_03','velar_05','velar_07','velar_08'],stage:'publicado',stageAt:{comprado:d(44),taller:d(41),detalle:d(36),fotos:d(35),publicado:d(34)},expenses:[{t:'Gomas all-season',a:780},{t:'Detalle',a:200}],channels:{web:1,ig:1,fb:1},clicks:[1,0,1,0,0,1,0]}),
+  mk({id:'rav4',year:2017,make:'Toyota',model:'RAV4',trim:'LE AWD',body:'suv',drive:'AWD',engine:'2.5L 4 cil.',color:'Plateado',miles:145000,vin:'2T3BFREV1HW000000',cost:10400,price:13900,photos:['rav4_01','rav4_02','rav4_06'],stage:'publicado',stageAt:{comprado:d(12),taller:d(11),detalle:d(9),fotos:d(8),publicado:d(8)},expenses:[{t:'Frenos',a:320},{t:'Batería',a:190}],channels:{web:1,ig:1,fb:1,ksl:1},clicks:[3,2,5,4,3,6,5]}),
+  mk({id:'crv',year:2008,make:'Honda',model:'CR-V',trim:'EX AWD',body:'suv',drive:'AWD',engine:'2.4L i-VTEC',color:'Negro',miles:69000,vin:'JHLRE48748C000000',cost:9800,price:13900,photos:['crv_01','crv_02','crv_06','crv_08','crv_10'],stage:'publicado',stageAt:{comprado:d(20),taller:d(19),detalle:d(17),fotos:d(16),publicado:d(15)},expenses:[{t:'Gomas',a:520}],channels:{web:1,ig:1},clicks:[2,1,2,3,1,2,2]}),
+  mk({id:'f150',year:2013,make:'Ford',model:'F-150',trim:'XLT 4x4 Long Bed',body:'truck',drive:'4x4',engine:'5.0L V8',color:'Blanco',miles:142000,vin:'1FTFW1EF2DF000000',cost:11200,price:14900,photos:['f150_01','f150_03','f150_05','f150_06','f150_08'],stage:'publicado',stageAt:{comprado:d(30),taller:d(28),detalle:d(25),fotos:d(24),publicado:d(23)},expenses:[{t:'Escape Flowmaster',a:450},{t:'Detalle',a:200}],channels:{web:1,ig:1,ksl:1},clicks:[4,3,4,2,5,3,4]}),
+  mk({id:'tacoma',year:2016,make:'Toyota',model:'Tacoma',trim:'TRD Off-Road 4x4',body:'truck',drive:'4x4',engine:'3.5L V6',color:'Plateado',miles:120000,vin:'',cost:21500,price:26900,photos:[],stage:'taller',stageAt:{comprado:d(8),taller:d(7)},expenses:[{t:'Diagnóstico',a:90}],note:'Ejemplo: auto en el taller hace 7 días'}),
+  mk({id:'civic',year:2019,make:'Honda',model:'Civic',trim:'Sport',body:'sedan',drive:'FWD',engine:'2.0L',color:'Gris',miles:61000,vin:'',cost:13200,price:16900,photos:[],stage:'detalle',stageAt:{comprado:d(3),taller:d(3),detalle:d(1)},expenses:[]}),
+  mk({id:'ex-fit',year:2012,make:'Honda',model:'Fit',trim:'Sport',body:'sedan',drive:'FWD',engine:'1.5L',color:'Rojo',miles:118000,vin:'',cost:6100,price:8900,photos:[],stage:'vendido',stageAt:{comprado:d(70),publicado:d(60),vendido:d(41)},expenses:[{t:'Detalle',a:180}],sold:{price:8900,buyer:'Cliente de ejemplo',at:d(41),trade:0}}),
+  mk({id:'ex-x6',year:2014,make:'BMW',model:'X6',trim:'xDrive35i',body:'suv',drive:'AWD',engine:'3.0L Turbo',color:'Blanco',miles:97000,vin:'',cost:12800,price:16900,photos:[],stage:'vendido',stageAt:{comprado:d(55),publicado:d(48),vendido:d(19)},expenses:[{t:'Llantas',a:640},{t:'Detalle',a:220}],sold:{price:16500,buyer:'Cliente de ejemplo',at:d(19),trade:0}})
+ ];
+}
+let DB;
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(DB))DB=seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('No se pudo guardar en este teléfono (memoria llena).')}}
+load();
+
+/* ---------- photo store (IndexedDB) ---------- */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('caccer-panel',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ return{put:(k,v)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('ph','readwrite');t.objectStore('ph').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})),
+ get:k=>open().then(db=>new Promise(res=>{const r=db.transaction('ph').objectStore('ph').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}))}})();
+const urlCache={};
+function photoSrc(p){if(!p)return '';if(p.startsWith('idb:'))return urlCache[p]||'';return '../img/s/'+p+'.webp'}
+async function hydrate(){for(const c of DB)for(const p of c.photos||[])if(p.startsWith('idb:')&&!urlCache[p]){const b=await idb.get(p);if(b)urlCache[p]=URL.createObjectURL(b)}}
+const thumb=c=>{const p=(c.photos||[])[0];return p?photoSrc(p):'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#d9d9d5"/><path d="M12 26h36M10 22l4-8h32l4 8v6H10z" stroke="#9a9a95" stroke-width="2" fill="none"/></svg>')};
+
+/* ---------- helpers ---------- */
+const title=c=>`${c.year} ${c.make} ${c.model}${c.trim?' '+c.trim:''}`;
+const spent=c=>(c.expenses||[]).reduce((s,e)=>s+num(e.a),0);
+const totalCost=c=>num(c.cost)+spent(c);
+const profitAt=(c,p)=>num(p)-totalCost(c);
+const onLot=c=>days(c.stageAt.comprado||now());
+const readyDays=c=>c.stageAt.publicado?Math.floor((c.stageAt.publicado-c.stageAt.comprado)/DAY):onLot(c);
+const isLate=c=>!['publicado','vendido'].includes(c.stage)&&onLot(c)>5;
+const clicksWeek=c=>(c.clicks||[]).reduce((a,b)=>a+b,0);
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3800)}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copiado')}catch(e){prompt('Copiá este texto:',t)}}
+
+/* ---------- views ---------- */
+let view='home';
+function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('nav.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v)&&b.setAttribute('aria-current','page'));if(v==='add')wStep(1);render();scrollTo(0,0)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function render(){
+ const active=DB.filter(c=>c.stage!=='vendido'),forSale=DB.filter(c=>c.stage==='publicado'),sold=DB.filter(c=>c.stage==='vendido');
+ const monthAgo=now()-30*DAY;const soldM=sold.filter(c=>c.sold.at>monthAgo);
+ $('kpis').innerHTML=[
+  ['A la venta',forSale.length,''],
+  ['Preparándose',active.length-forSale.length,''],
+  ['Plata en autos',money(active.reduce((s,c)=>s+totalCost(c),0)),''],
+  ['Ganancia (30 días)',money(soldM.reduce((s,c)=>s+profitAt(c,c.sold.price),0)),'ok']
+ ].map(([l,v,k])=>`<div class="card kpi"><div class="lbl">${l}</div><div class="money ${k}">${v}</div></div>`).join('');
+ // alerts
+ const al=[];
+ active.forEach(c=>{
+  if(isLate(c))al.push([3,c,`Lleva ${onLot(c)} días sin estar a la venta`,`Está en "${STAGES.find(s=>s[0]===c.stage)[1]}". La meta es 5 días o menos. Cada día parado cuesta plata.`,'red']);
+  if(c.stage==='publicado'){const d=days(c.stageAt.publicado);const ck=clicksWeek(c);
+   if(d>=30)al.push([d>=45?3:2,c,`${d} días a la venta y ${ck} "Me interesa" esta semana`,ck<=3?'Poco interés. Compará precios y pensá en bajarlo.':'Tiene interés pero no se vende. Revisá fotos o precio.',d>=45?'red':'warn']);
+   const miss=CHANNELS.filter(ch=>!c.channels[ch[0]]).map(ch=>ch[1]);
+   if(miss.length&&d<30)al.push([1,c,`Falta publicarlo en ${miss.join(', ')}`,'Usá el kit de publicación: texto y fotos listos para pegar.','warn']);
+  }
+ });
+ al.sort((a,b)=>b[0]-a[0]);
+ $('alerts').innerHTML=al.length?al.slice(0,6).map(([,c,h,p,k])=>`<button class="card alert" data-open="${c.id}" style="text-align:left"><img src="${thumb(c)}" alt=""><div><span class="pill ${k}">${esc(c.year+' '+c.model)}</span><b style="display:block;margin-top:4px">${esc(h)}</b><p>${esc(p)}</p></div></button>`).join(''):'<div class="card empty">Todo al día.</div>';
+ // board
+ $('board').innerHTML=STAGES.slice(0,5).map(([k,l])=>{const cs=active.filter(c=>c.stage===k);return `<div class="col"><h4>${l}<span>${cs.length}</span></h4>${cs.map(c=>`<button class="mini ${isLate(c)?'late':''}" data-open="${c.id}"><img src="${thumb(c)}" alt=""><span><b>${esc(c.year+' '+c.model)}</b><small>${k==='publicado'?days(c.stageAt.publicado)+' días a la venta':days(c.stageAt[k]||now())+' días en este paso · '+onLot(c)+' desde la compra'}</small></span></button>`).join('')||'<p class="note">Nada aquí</p>'}</div>`}).join('');
+ // car list
+ $('carList').innerHTML=active.map(c=>carCard(c)).join('')||'<div class="empty">Sin autos. Tocá Agregar.</div>';
+ $('soldList').innerHTML=sold.sort((a,b)=>b.sold.at-a.sold.at).map(c=>carCard(c,true)).join('')||'<div class="empty">Todavía no hay ventas.</div>';
+ const prof=sold.map(c=>profitAt(c,c.sold.price));
+ $('soldKpis').innerHTML=[['Vendidos',sold.length,''],['Ganancia total',money(prof.reduce((a,b)=>a+b,0)),'ok'],['Ganancia promedio',money(prof.length?prof.reduce((a,b)=>a+b,0)/prof.length:0),''],['Días promedio para vender',sold.length?Math.round(sold.reduce((s,c)=>s+(c.sold.at-c.stageAt.comprado)/DAY,0)/sold.length):0,'']].map(([l,v,k])=>`<div class="card kpi"><div class="lbl">${l}</div><div class="money ${k}">${v}</div></div>`).join('');
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCar(b.dataset.open));
+}
+function carCard(c,sold){
+ const pf=sold?profitAt(c,c.sold.price):profitAt(c,c.price);
+ const st=STAGES.find(s=>s[0]===c.stage)[1];
+ return `<button class="car" data-open="${c.id}"><img src="${thumb(c)}" alt="${esc(title(c))}" loading="lazy"><div class="b"><div class="t">${esc(title(c))}</div><div class="row"><span class="pill ${sold?'ok':isLate(c)?'red':''}">${sold?'Vendido hace '+days(c.sold.at)+' días':st}</span><span class="pill">${money(sold?c.sold.price:c.price)}</span><span class="pill ${pf>=0?'ok':'red'}">${sold?'Ganó':'Ganaría'} ${money(pf)}</span></div></div></button>`;
+}
+
+/* ---------- car sheet ---------- */
+let cur=null;
+function openSheet(html){$('shIn').innerHTML=html;$('shIn').scrollTop=0;$('sheet').classList.add('on');document.body.style.overflow='hidden';$('shIn').querySelector('.x')?.focus()}
+function closeSheet(){$('sheet').classList.remove('on');document.body.style.overflow='';render()}
+$('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSheet()});
+
+function openCar(id){
+ const c=DB.find(x=>x.id===id);if(!c)return;cur=c;
+ const sold=c.stage==='vendido';
+ const q=encodeURIComponent(`${c.year} ${c.make} ${c.model}`);
+ openSheet(`
+ <div class="top"><h2 id="shTitle">${esc(title(c))}</h2><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button></div>
+ ${(c.photos||[]).length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px">${c.photos.map(p=>`<img src="${photoSrc(p)}" alt="" style="height:90px;border-radius:8px;flex:none">`).join('')}</div>`:''}
+ <div class="lbl">Paso</div>
+ <div class="stages" role="group" aria-label="Paso del auto">${STAGES.map(([k,l],i)=>{const idx=STAGES.findIndex(s=>s[0]===c.stage);return `<button data-stage="${k}" aria-pressed="${k===c.stage}" class="${i<idx?'done':''}" ${k==='vendido'&&!sold?'data-sell':''}>${l}${c.stageAt[k]&&k!=='vendido'&&i<=idx?' · '+(i<idx&&STAGES[i+1]&&c.stageAt[STAGES[i+1][0]]?Math.round((c.stageAt[STAGES[i+1][0]]-c.stageAt[k])/DAY):days(c.stageAt[k]))+'d':''}</button>`}).join('')}</div>
+ <p class="note">${onLot(c)} días desde que lo compraste. ${c.stage==='publicado'?days(c.stageAt.publicado)+' días a la venta.':''} ${c.vin?'VIN '+esc(c.vin):''}</p>
+
+ <h3>Números</h3>
+ <div class="card grid">
+  <div class="two">
+   <label class="field"><span class="lbl">Lo pagué</span><input id="s_cost" inputmode="decimal" value="${c.cost||''}"></label>
+   <label class="field"><span class="lbl">${sold?'Lo vendí en':'Precio de venta'}</span><input id="s_price" inputmode="decimal" value="${sold?c.sold.price:c.price||''}"></label>
+  </div>
+  <div class="lbl">Gastos de este auto</div>
+  <div id="expList"></div>
+  <div style="display:grid;grid-template-columns:1fr 110px auto;gap:8px">
+   <input id="e_t" placeholder="Ej. Frenos" style="min-height:44px;border:1px solid #cfcfca;border-radius:10px;padding:8px 10px">
+   <input id="e_a" placeholder="$" inputmode="decimal" style="min-height:44px;border:1px solid #cfcfca;border-radius:10px;padding:8px 10px">
+   <button class="btn dark small" id="e_add" style="min-height:44px">Agregar</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:6px">
+   <div><div class="lbl">Costo total</div><div class="money" id="s_total"></div></div>
+   <div style="text-align:right"><div class="lbl">${sold?'Ganó':'Ganarías'}</div><div class="money" id="s_profit"></div></div>
+  </div>
+  ${sold?'':`<div class="lbl">¿Y si lo pongo en...?</div><div class="what" id="what"></div>`}
+ </div>
+
+ ${sold?soldBlock(c):`
+ <h3>Comparar precios</h3>
+ <p class="note" style="margin-top:-4px">Abren búsquedas del mismo modelo para ver a cuánto están los parecidos.</p>
+ <div class="three">
+  <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Acars.ksl.com+${q}">KSL</a>
+  <a class="btn small" target="_blank" rel="noopener" href="https://www.facebook.com/marketplace/saltlakecity/search?query=${q}">Marketplace</a>
+  <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Acargurus.com+${q}+Utah">CarGurus</a>
+ </div>
+ ${c.stage==='publicado'?`<p class="note">"Me interesa" en la página, últimos 7 días: <b>${clicksWeek(c)}</b> <span aria-hidden="true">${(c.clicks||[]).map(n=>'▁▂▃▄▅▆▇█'[Math.min(7,n)]).join('')}</span></p>`:''}
+
+ <h3>Kit para publicar</h3>
+ <div class="card">${CHANNELS.map(([k,l,u])=>`<div class="chan"><input type="checkbox" id="ch_${k}" ${c.channels[k]?'checked':''} aria-label="Publicado en ${l}"><label for="ch_${k}"><b>${l}</b><br><small class="note">${k==='web'?'Sale sola al marcarlo "A la venta"':k==='ig'?'Caption en español e inglés':k==='fb'?'Facebook ya no permite subir autos en automático: se pega a mano':'Se sube uno por uno con el plan básico'}</small></label><span style="display:flex;gap:6px">${k==='web'?'':`<button class="btn small" data-kit="${k}">Copiar texto</button>`}${u?`<a class="btn small" target="_blank" rel="noopener" href="${u}">Abrir</a>`:''}</span></div>`).join('')}
+  <button class="btn block" id="dlPhotos" style="margin-top:10px">Bajar fotos en orden</button>
+ </div>
+
+ <h3>Vender</h3>
+ <button class="btn red block" data-sell>Marcar vendido</button>`}
+ <button class="btn block" id="delCar" style="margin-top:22px;color:var(--red)">Borrar este auto</button>
+ `);
+ wireCar(c);
+}
+function soldBlock(c){return `<h3>Venta</h3><div class="card grid"><p style="margin:0">Comprador: <b>${esc(c.sold.buyer)}</b> · ${new Date(c.sold.at).toLocaleDateString('es-US')}${c.sold.trade?` · Trade-in: ${money(c.sold.trade)}`:''}</p>
+ <div class="two"><button class="btn" data-pdf="bos">Bill of Sale (PDF)</button><button class="btn" data-pdf="bg">Buyers Guide (PDF)</button></div>
+ <button class="btn" id="reviewMsg">Copiar mensaje para pedir reseña</button>
+ <div class="card" style="background:#fff8e6;border-color:#f3dfa8"><b>Despublicar</b><p class="note" style="margin:4px 0 8px">Ya salió de la página web. Borralo también de:</p>${CHANNELS.filter(ch=>ch[0]!=='web'&&c.channels[ch[0]]).map(ch=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px"><input type="checkbox" data-unpub="${ch[0]}" ${c.channels[ch[0]]==='off'?'checked':''} style="width:22px;height:22px;accent-color:var(--ok)"> Lo borré de ${ch[1]}</label>`).join('')||'<p class="note">No estaba en otros lados.</p>'}</div></div>`}
+
+function wireCar(c){
+ const sold=c.stage==='vendido';
+ const upd=()=>{c.cost=num($('s_cost').value);if(sold)c.sold.price=num($('s_price').value);else c.price=num($('s_price').value);
+  $('s_total').textContent=money(totalCost(c));const p=sold?profitAt(c,c.sold.price):profitAt(c,c.price);const el=$('s_profit');el.textContent=money(p);el.className='money '+(p>=0?'ok':'bad');
+  $('expList').innerHTML=(c.expenses||[]).map((e,i)=>`<div class="exp"><span>${esc(e.t)}</span><b>${money(e.a)}</b><button class="rm" data-rm="${i}" aria-label="Quitar ${esc(e.t)}">×</button></div>`).join('')||'<p class="note">Sin gastos cargados.</p>';
+  $('expList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{c.expenses.splice(+b.dataset.rm,1);save();upd()});
+  if($('what')){const base=Math.round(c.price/100)*100;$('what').innerHTML=[-1500,-1000,-500,500,1000].map(d=>base+d).filter(p=>p>0).map(p=>`<button data-p="${p}">${money(p)} → ${money(profitAt(c,p))}</button>`).join('');$('what').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('s_price').value=b.dataset.p;upd();save();toast('Precio cambiado a '+money(+b.dataset.p))})}
+ };
+ ['s_cost','s_price'].forEach(i=>$(i).oninput=()=>{upd();save()});
+ $('e_add').onclick=()=>{const t=$('e_t').value.trim(),a=num($('e_a').value);if(!t||!a){toast('Poné qué fue y cuánto costó');return}c.expenses.push({t,a});$('e_t').value='';$('e_a').value='';save();upd()};
+ upd();
+ $('shIn').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const k=b.dataset.stage;if(k==='vendido'){if(!sold)sellFlow(c);return}if(sold)return;c.stage=k;c.stageAt[k]=c.stageAt[k]||now();if(k==='publicado')c.channels.web=1;save();openCar(c.id);toast(k==='publicado'?'Listo: ya aparece en la página web':'Paso actualizado')});
+ $('shIn').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellFlow(c));
+ CHANNELS.forEach(([k])=>{const el=$('ch_'+k);if(el)el.onchange=()=>{c.channels[k]=el.checked?1:0;save()}});
+ $('shIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>copy(kitText(c,b.dataset.kit),'Texto copiado. Pegalo en '+CHANNELS.find(x=>x[0]===b.dataset.kit)[1]));
+ $('dlPhotos')&&($('dlPhotos').onclick=()=>dlPhotos(c));
+ $('shIn').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>b.dataset.pdf==='bos'?pdfBOS(c):pdfBG(c));
+ $('reviewMsg')&&($('reviewMsg').onclick=()=>copy(`Hola ${c.sold.buyer.split(' ')[0]}! Gracias por confiar en Caccer Motorsports con tu ${c.year} ${c.make} ${c.model}. Si te gustó la experiencia, ¿nos dejarías una reseña? Nos ayuda muchísimo. Y si un amigo busca auto, ¡mandámelo! 🙌`,'Mensaje copiado. Mandáselo por WhatsApp o Instagram.'));
+ $('shIn').querySelectorAll('[data-unpub]').forEach(x=>x.onchange=()=>{c.channels[x.dataset.unpub]=x.checked?'off':1;save()});
+ $('delCar').onclick=()=>{if(confirm('¿Borrar '+title(c)+'? No se puede deshacer.')){DB=DB.filter(x=>x!==c);save();closeSheet();toast('Auto borrado')}};
+}
+function kitText(c,k){
+ const t=title(c),m=c.miles.toLocaleString('en-US');
+ const es=`${t}\n💰 ${money(c.price)} precio final (incluye taxes, título y registro)\n📍 West Jordan, UT · Con cita de 9am a 7pm\n🛣️ ${m} millas · ${c.drive} · ${c.engine||''}\n✅ Título clean · Aceptamos tu auto como parte de pago\nEscribinos por Instagram @caccer.motorsports`;
+ const en=`${t}\n💰 ${money(c.price)} out the door (taxes, title and registration included)\n📍 West Jordan, UT · By appointment, 9am to 7pm\n🛣️ ${m} miles · ${c.drive} · ${c.engine||''}\n✅ Clean title · Trade-ins welcome\nDM us on Instagram @caccer.motorsports`;
+ if(k==='ig')return `${es}\n\n🇺🇸\n${en}\n\n#caccermotorsports #westjordan #utahcars #usedcars #${(c.make||'').replace(/\s/g,'').toLowerCase()} #autosusados #utah`;
+ if(k==='fb')return `${t} · ${money(c.price)}\n\n${es}\n\n${en}`;
+ return `${t}\n\n${en}\n\n${es}`;
+}
+async function dlPhotos(c){
+ if(!c.photos.length){toast('Este auto no tiene fotos todavía');return}
+ let i=1;for(const p of c.photos){const src=p.startsWith('idb:')?urlCache[p]:'../img/w/'+p+'.webp';try{const b=await (await fetch(src)).blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${c.year}-${c.model}-${String(i++).padStart(2,'0')}.${b.type.includes('png')?'png':b.type.includes('jpeg')?'jpg':'webp'}`.replace(/\s+/g,'-');document.body.append(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350))}catch(e){}}
+ toast('Fotos descargadas en orden');
+}
+
+/* ---------- sell flow ---------- */
+function sellFlow(c){
+ openSheet(`<div class="top"><h2 id="shTitle">Vender ${esc(c.year+' '+c.model)}</h2><button class="x" onclick="openCar('${c.id}')" aria-label="Volver">×</button></div>
+ <div class="card grid">
+  <label class="field"><span class="lbl">Precio final de venta ($)</span><input id="v_price" inputmode="decimal" value="${c.price}"></label>
+  <label class="field"><span class="lbl">Nombre del comprador</span><input id="v_name" autocomplete="off"></label>
+  <label class="field"><span class="lbl">Dirección del comprador</span><input id="v_addr" autocomplete="off"></label>
+  <label class="field"><span class="lbl">Teléfono del comprador</span><input id="v_phone" type="tel" autocomplete="off"></label>
+  <label class="field"><span class="lbl">Recibí un auto como parte de pago ($, opcional)</span><input id="v_trade" inputmode="decimal" placeholder="0"></label>
+  <label class="field"><span class="lbl">Idioma de los papeles</span><select id="v_lang"><option value="es">Español</option><option value="en">English</option></select></label>
+  <div><div class="lbl">Ganancia de esta venta</div><div class="money" id="v_profit"></div></div>
+ </div>
+ <button class="btn red block" id="v_go" style="margin-top:12px">Confirmar venta y sacar de la página</button>
+ <p class="note">Al confirmar: desaparece de la página, pasa a Vendidos y quedan listos el Bill of Sale y la Buyers Guide.</p>`);
+ const up=()=>{const p=profitAt(c,num($('v_price').value));$('v_profit').textContent=money(p);$('v_profit').className='money '+(p>=0?'ok':'bad')};$('v_price').oninput=up;up();
+ $('v_go').onclick=()=>{const name=$('v_name').value.trim();if(!name){toast('Poné el nombre del comprador');$('v_name').focus();return}
+  c.sold={price:num($('v_price').value),buyer:name,addr:$('v_addr').value.trim(),phone:$('v_phone').value.trim(),trade:num($('v_trade').value),lang:$('v_lang').value,at:now()};
+  c.stage='vendido';c.stageAt.vendido=now();c.channels.web=0;save();openCar(c.id);toast('¡Vendido! Ya no aparece en la página web')};
+}
+
+/* ---------- PDFs ---------- */
+function pdfDoc(){if(!window.jspdf){toast('Cargando, probá de nuevo en un segundo');return null}return new window.jspdf.jsPDF({unit:'pt',format:'letter'})}
+function pdfHead(doc,t){doc.setFillColor(11,11,13);doc.rect(0,0,612,70,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('CACCER MOTORSPORTS',40,42);doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('West Jordan, UT · @caccer.motorsports',40,58);doc.setTextColor(0,0,0);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(t,40,105)}
+function pdfBOS(c){
+ const doc=pdfDoc();if(!doc)return;const es=(c.sold.lang||'es')==='es';const s=c.sold;
+ pdfHead(doc,es?'Contrato de compraventa (Bill of Sale)':'Bill of Sale');
+ doc.setFontSize(11);doc.setFont('helvetica','normal');let y=135;const L=(a,b)=>{doc.setFont('helvetica','bold');doc.text(a,40,y);doc.setFont('helvetica','normal');doc.text(String(b||'________________________'),200,y);y+=22};
+ L(es?'Fecha':'Date',new Date(s.at).toLocaleDateString('en-US'));
+ L(es?'Vendedor':'Seller','Caccer Motorsports, West Jordan, UT');
+ L(es?'Comprador':'Buyer',s.buyer);L(es?'Dirección':'Address',s.addr);L(es?'Teléfono':'Phone',s.phone);
+ y+=8;doc.setDrawColor(200);doc.line(40,y,572,y);y+=24;
+ L(es?'Vehículo':'Vehicle',`${c.year} ${c.make} ${c.model} ${c.trim||''}`);L('VIN',c.vin);L(es?'Millas (odómetro)':'Odometer miles',c.miles.toLocaleString('en-US'));L('Color',c.color);
+ y+=8;doc.line(40,y,572,y);y+=24;
+ L(es?'Precio de venta':'Sale price',money(s.price));if(s.trade)L(es?'Auto recibido como parte de pago':'Trade-in allowance',money(s.trade));
+ y+=10;doc.setFontSize(10);
+ const txt=es?'El vehículo se vende "COMO ESTÁ" (AS IS), sin garantía del vendedor, salvo lo que diga por escrito la Buyers Guide entregada con esta venta. El comprador declara haber inspeccionado el vehículo. El vendedor declara ser el dueño legal y que el título está libre de gravámenes, salvo lo indicado.':'The vehicle is sold "AS IS", without dealer warranty, except as stated in writing on the Buyers Guide provided with this sale. Buyer acknowledges having inspected the vehicle. Seller states it is the lawful owner and the title is free of liens except as noted.';
+ doc.text(doc.splitTextToSize(txt,532),40,y);y+=70;
+ doc.setFontSize(11);doc.line(40,y+30,280,y+30);doc.line(330,y+30,572,y+30);doc.text(es?'Firma del vendedor':'Seller signature',40,y+46);doc.text(es?'Firma del comprador':'Buyer signature',330,y+46);
+ doc.setFontSize(8);doc.setTextColor(120);doc.text(es?'Borrador generado por el panel. Revisalo con tu contador o abogado y usá también los formularios oficiales del DMV de Utah.':'Draft generated by the panel. Review with your accountant or attorney and also use the official Utah DMV forms.',40,760);
+ doc.save(`BillOfSale-${c.year}-${c.model}.pdf`.replace(/\s+/g,'-'));
+}
+function pdfBG(c){
+ const doc=pdfDoc();if(!doc)return;const es=(c.sold?.lang||'es')==='es';
+ doc.setFont('helvetica','bold');doc.setFontSize(26);doc.text(es?'GUÍA DEL COMPRADOR':'BUYERS GUIDE',306,60,{align:'center'});
+ doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text(es?'IMPORTANTE: Las promesas verbales son difíciles de cumplir. Pida que todas las promesas se hagan por escrito.':'IMPORTANT: Spoken promises are difficult to enforce. Ask the dealer to put all promises in writing.',306,80,{align:'center'});
+ let y=110;const box=(l,v,x,w)=>{doc.setFontSize(8);doc.text(l,x,y);doc.setFontSize(11);doc.text(String(v||''),x,y+16);doc.line(x,y+20,x+w,y+20)};
+ box(es?'MARCA':'MAKE',c.make,40,120);box(es?'MODELO':'MODEL',c.model,170,150);box(es?'AÑO':'YEAR',c.year,330,60);box('VIN',c.vin,400,172);
+ y=170;doc.setDrawColor(0);doc.setLineWidth(1.5);doc.rect(40,y,532,150);
+ doc.rect(56,y+18,16,16);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('X',59,y+31);
+ doc.setFontSize(18);doc.text(es?'COMO ESTÁ - SIN GARANTÍA DEL CONCESIONARIO':'AS IS - NO DEALER WARRANTY',84,y+32);
+ doc.setFont('helvetica','normal');doc.setFontSize(10);
+ doc.text(doc.splitTextToSize(es?'EL CONCESIONARIO NO PROVEE NINGUNA GARANTÍA PARA NINGUNA REPARACIÓN. Usted pagará todos los gastos de cualquier reparación que necesite el vehículo después de la venta. Las garantías implícitas pueden aplicar según la ley estatal.':'THE DEALER DOES NOT PROVIDE A WARRANTY FOR ANY REPAIRS AFTER SALE. You will pay all costs for any repairs. Implied warranties may apply under state law.',500),56,y+58);
+ y=345;doc.setLineWidth(.6);doc.rect(40,y,532,90);doc.rect(56,y+16,16,16);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(es?'GARANTÍA DEL CONCESIONARIO':'DEALER WARRANTY',84,y+30);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(es?'(No marcada: este vehículo se vende como está)':'(Not checked: this vehicle is sold as is)',84,y+50);
+ y=460;doc.setFontSize(10);doc.text(doc.splitTextToSize(es?'ANTES DE COMPRAR: Pida que un mecánico de su confianza inspeccione el vehículo. Consulte el historial del vehículo en vehiclehistory.gov y los recalls en safercar.gov.':'PRE-PURCHASE INSPECTION: Ask the dealer if you may have this vehicle inspected by your mechanic. Check vehiclehistory.gov and safercar.gov for recalls.',532),40,y);
+ y+=60;doc.text('Caccer Motorsports · West Jordan, UT · @caccer.motorsports',40,y);
+ doc.setFontSize(8);doc.setTextColor(150);doc.text(es?'Borrador basado en la Buyers Guide de la FTC. Antes de usarlo, compará con el formulario oficial en ftc.gov (Used Car Rule) e imprimilo en el formato exigido.':'Draft based on the FTC Buyers Guide. Before using it, compare with the official form at ftc.gov (Used Car Rule) and print in the required format.',40,760);
+ doc.save(`BuyersGuide-${c.year}-${c.model}.pdf`.replace(/\s+/g,'-'));
+}
+
+/* ---------- add wizard ---------- */
+let draft={};let shotFiles={};
+function wStep(n){[1,2,3,4].forEach(i=>$('w'+i).hidden=i!==n);[...$('wSteps').children].forEach((x,i)=>x.classList.toggle('on',i<n));if(n===1){draft={};shotFiles={};$('vin').value='';$('heard').textContent='';$('vinMsg').textContent='El código está en la puerta del conductor o abajo del parabrisas.'}if(n===3)drawShots();if(n===4)drawReview();scrollTo(0,0)}
+document.querySelectorAll('[data-wback]').forEach(b=>b.onclick=()=>wStep(+b.dataset.wback));
+const F=['year','make','model','trim','body','drive','engine','color','miles','cost','price'];
+function fillForm(){F.forEach(k=>{const el=$('f_'+k);if(el&&draft[k]!=null&&draft[k]!=='')el.value=draft[k]})}
+function readForm(){F.forEach(k=>{const v=$('f_'+k).value;draft[k]=['year','miles','cost','price'].includes(k)?num(v):v.trim()})}
+
+// VIN decode (NHTSA vPIC, free)
+async function decodeVin(v){
+ v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');$('vin').value=v;
+ if(v.length!==17||/[IOQ]/.test(v)){$('vinMsg').textContent='El VIN tiene 17 caracteres y nunca lleva I, O ni Q. Revisalo.';return false}
+ $('vinMsg').textContent='Buscando datos del auto...';
+ try{const r=await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+v+'?format=json');const d=(await r.json()).Results[0];
+  if(!d.Make){$('vinMsg').textContent='No encontré ese VIN. Revisalo o cargá los datos a mano.';return false}
+  const cap=s=>(s||'').toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
+  const bc=(d.BodyClass||'').toLowerCase();const dt=(d.DriveType||'').toLowerCase();
+  Object.assign(draft,{vin:v,year:+d.ModelYear||draft.year,make:cap(d.Make),model:d.Model||draft.model,trim:d.Trim||d.Series||draft.trim||'',
+   body:bc.includes('pickup')?'truck':bc.includes('sport utility')||bc.includes('crossover')?'suv':bc.includes('sedan')?'sedan':bc.includes('coupe')?'coupe':bc.includes('van')?'van':draft.body||'suv',
+   drive:dt.includes('4x4')||dt.includes('4wd')||dt.includes('4-wheel')?'4x4':dt.includes('awd')||dt.includes('all-wheel')?'AWD':dt.includes('fwd')||dt.includes('front')?'FWD':dt.includes('rwd')||dt.includes('rear')?'RWD':draft.drive||'',
+   engine:[d.DisplacementL?(+d.DisplacementL).toFixed(1)+'L':'',d.EngineCylinders?(d.EngineConfiguration&&/v/i.test(d.EngineConfiguration)?'V'+d.EngineCylinders:d.EngineCylinders+' cil.'):'',/turbo/i.test(d.Turbo||'')?'Turbo':''].filter(Boolean).join(' ')||draft.engine});
+  $('vinMsg').textContent=`Encontré: ${draft.year} ${draft.make} ${draft.model} ${draft.trim||''}`;return true}
+ catch(e){$('vinMsg').textContent='Sin conexión con la base de datos de VIN. Cargá los datos a mano.';return false}
+}
+$('decodeBtn').onclick=async()=>{const v=$('vin').value;if(v.trim())await decodeVin(v);fillForm();wStep(2);fillForm()};
+
+// barcode scan
+let stream,scanning=false;
+$('scanBtn').onclick=async()=>{
+ if(scanning){stopScan();return}
+ if(!('BarcodeDetector' in window)){toast('Este teléfono no lee códigos desde la página. Escribí el VIN o usá Chrome en Android.');return}
+ try{const det=new BarcodeDetector({formats:['code_39','code_128','data_matrix','qr_code','pdf417']});
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('scanVid');v.srcObject=stream;v.hidden=false;await v.play();scanning=true;$('scanBtn').textContent='Parar';
+  const loop=async()=>{if(!scanning)return;try{const r=await det.detect(v);const hit=r.map(x=>x.rawValue.replace(/^I/,'').toUpperCase().replace(/[^A-Z0-9]/g,'')).find(x=>x.length===17);if(hit){stopScan();$('vin').value=hit;toast('VIN leído');return}}catch(e){}requestAnimationFrame(loop)};loop()}
+ catch(e){toast('No pude abrir la cámara. Revisá el permiso.');stopScan()}
+};
+function stopScan(){scanning=false;$('scanBtn').textContent='Escanear';const v=$('scanVid');v.hidden=true;stream?.getTracks().forEach(t=>t.stop())}
+
+// odometer OCR (Tesseract, loaded on demand)
+$('odoFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('odoMsg').textContent='Leyendo el odómetro...';
+ try{if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.append(s)});
+  const {data}=await Tesseract.recognize(f,'eng',{tessedit_char_whitelist:'0123456789'});
+  const runs=(data.text.match(/\d[\d,. ]{3,8}\d/g)||[]).map(x=>+x.replace(/\D/g,'')).filter(n=>n>=100&&n<=999999).sort((a,b)=>b-a);
+  if(runs.length){$('f_miles').value=runs[0];$('odoMsg').textContent=`Leí ${runs[0].toLocaleString('en-US')} millas. Confirmá que esté bien.`}else $('odoMsg').textContent='No pude leer los números. Probá más cerca y con luz, o escribilas.'}
+ catch(err){$('odoMsg').textContent='No pude cargar el lector. Escribí las millas.'}};
+
+// voice dictation
+const MAKES=['Toyota','Honda','Ford','Chevrolet','Chevy','Ram','Dodge','Jeep','GMC','Nissan','Hyundai','Kia','Subaru','Mazda','BMW','Mercedes','Audi','Lexus','Acura','Infiniti','Volkswagen','Tesla','Land Rover','Range Rover','Cadillac','Buick','Lincoln','Mitsubishi','Volvo','Porsche','Chrysler'];
+const COLORS=['negro','negra','blanco','blanca','gris','plateado','plateada','rojo','roja','azul','verde','café','beige','dorado','naranja','amarillo'];
+function parseSpeech(t){
+ const o={};const s=t.toLowerCase().replace(/(\d),(\d{3})/g,'$1$2');
+ const n=(v,mil)=>Math.round(parseFloat(v.replace(',','.'))*(mil?1000:1));
+ const y=s.match(/\b(19[89]\d|20[0-3]\d)\b/);if(y)o.year=+y[1];
+ const mi=s.match(/(\d+(?:[.,]\d+)?)\s*(mil)?\s*millas/);if(mi)o.miles=n(mi[1],mi[2]);
+ const pa=s.match(/(?:pagu[eé]|me cost[oó]|la compr[eé] en|lo compr[eé] en)\s*\$?\s*(\d+(?:[.,]\d+)?)\s*(mil)?/);if(pa)o.cost=n(pa[1],pa[2]);
+ const pr=s.match(/(?:vender(?:la|lo)?(?: en)?|precio(?: de venta)?(?: de| en)?|a la venta en)\s*\$?\s*(\d+(?:[.,]\d+)?)\s*(mil)?/);if(pr)o.price=n(pr[1],pr[2]);
+ const mk=MAKES.find(m=>s.includes(m.toLowerCase()));
+ if(mk){o.make=mk==='Chevy'?'Chevrolet':mk==='Range Rover'?'Land Rover':mk;const after=t.slice(t.toLowerCase().indexOf(mk.toLowerCase())+mk.length).trim().split(/[\s,]+/).filter(w=>!/^(19|20)\d\d$/.test(w)&&!COLORS.includes(w.toLowerCase()));if(after[0])o.model=after[0].replace(/^\w/,c=>c.toUpperCase());if(after[1]&&/^[A-Za-z][A-Za-z0-9-]{1,}$/.test(after[1])&&!/^(de|con|y|la|lo|el|pagu|millas|4x4|awd|mil)$/i.test(after[1].replace(/[,.]$/,'')))o.trim=after[1].toUpperCase().length<=4?after[1].toUpperCase():after[1]}
+ const co=COLORS.find(c=>new RegExp('\\b'+c+'\\b').test(s));if(co)o.color=co.replace(/a$/,'o').replace(/^./,m=>m.toUpperCase()).replace('Blanco','Blanco');
+ if(/4x4|cuatro por cuatro/.test(s))o.drive='4x4';else if(/awd|todo terreno|tracción total/.test(s))o.drive='AWD';
+ if(/troca|pickup|camioneta de caja/.test(s))o.body='truck';else if(/suv|camioneta/.test(s))o.body='suv';else if(/sed[aá]n|carro/.test(s))o.body='sedan';
+ return o;
+}
+let rec=null;
+$('micBtn').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Este navegador no escucha. Usá Chrome o Safari actualizado.');return}
+ if(rec){rec.stop();return}
+ rec=new SR();rec.lang='es-US';rec.interimResults=true;rec.continuous=false;
+ $('micBtn').classList.add('on');$('micBtn').querySelector('span').textContent='Escuchando... tocá para terminar';
+ let final='';
+ rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;final=t;$('heard').textContent='"'+t+'"'};
+ rec.onerror=e=>toast(e.error==='not-allowed'?'Dale permiso al micrófono':'No te escuché bien, probá de nuevo');
+ rec.onend=()=>{$('micBtn').classList.remove('on');$('micBtn').querySelector('span').textContent='Tocá y hablá';rec=null;
+  if(final){const o=parseSpeech(final);Object.assign(draft,o);const got=Object.keys(o).length;toast(got?`Entendí ${got} datos. Revisalos.`:'No entendí los datos, probá de nuevo');if(got){fillForm();wStep(2);fillForm()}}};
+ rec.start();
+};
+
+// guided photos
+const SIL={
+ front:'<path d="M15 60h70M10 55l8-18q4-7 12-7h40q8 0 12 7l8 18v10H10z" /><circle cx="25" cy="66" r="7"/><circle cx="75" cy="66" r="7"/><path d="M30 37l6-10h28l6 10"/>',
+ side:'<path d="M6 58h88v-8l-10-4-14-14H34L20 46l-14 4z"/><circle cx="24" cy="60" r="8"/><circle cx="76" cy="60" r="8"/>',
+ rear:'<path d="M15 60h70M10 55l8-18q4-7 12-7h40q8 0 12 7l8 18v10H10z"/><rect x="20" y="48" width="12" height="5"/><rect x="68" y="48" width="12" height="5"/>',
+ frontal:'<rect x="14" y="34" width="72" height="30" rx="6"/><rect x="34" y="44" width="32" height="10"/><circle cx="24" cy="47" r="5"/><circle cx="76" cy="47" r="5"/>',
+ engine:'<rect x="22" y="28" width="56" height="34" rx="4"/><path d="M30 28v-8h40v8M36 40h28M36 50h28"/>',
+ dash:'<path d="M8 60q42-36 84 0"/><circle cx="50" cy="56" r="12"/><rect x="62" y="36" width="20" height="12"/>',
+ seat:'<path d="M35 20h20l4 34H39zM32 54h40l4 14H30z"/>',
+ cargo:'<path d="M10 40h80v24H10zM10 40l14-14h52l14 14"/>'};
+function drawShots(){
+ $('shots').innerHTML=SHOTS.map(([k,l,s],i)=>`<label class="shot ${shotFiles[i]?'has':''}">${shotFiles[i]?`<img src="${shotFiles[i].url}" alt="">`:`<svg viewBox="0 0 100 80" fill="none" stroke="#141518" stroke-width="3">${SIL[s]}</svg>`}<span>${i+1}. ${l}</span><input type="file" accept="image/*" capture="environment" data-shot="${i}" aria-label="Foto ${l}"></label>`).join('');
+ $('shots').querySelectorAll('input').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const blob=await shrink(f);shotFiles[inp.dataset.shot]={blob,url:URL.createObjectURL(blob)};drawShots()});
+}
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(b=>res(b||file),'image/webp',.82)};img.onerror=()=>res(file);img.src=URL.createObjectURL(file)})}
+$('toPhotos').onclick=()=>{readForm();if(!draft.year||!draft.make||!draft.model){toast('Faltan año, marca o modelo');return}wStep(3)};
+$('toSave').onclick=()=>wStep(4);
+function drawReview(){
+ const n=Object.keys(shotFiles).length;const p=draft.price-draft.cost;
+ $('review').innerHTML=`<div class="t" style="font:900 22px Archivo">${esc(draft.year+' '+draft.make+' '+draft.model+' '+(draft.trim||''))}</div>
+ <p class="note">${draft.miles?draft.miles.toLocaleString('en-US')+' millas · ':''}${esc(draft.drive||'')} ${esc(draft.engine||'')} ${esc(draft.color||'')} ${draft.vin?'· VIN '+esc(draft.vin):''}</p>
+ <div class="two" style="margin:10px 0"><div><div class="lbl">Lo pagué</div><div class="money">${money(draft.cost)}</div></div><div><div class="lbl">Ganarías</div><div class="money ${p>=0?'ok':'bad'}">${money(p)}</div></div></div>
+ <p class="note">${n} foto${n===1?'':'s'}. Se guarda en el paso <b>Comprado</b>. Cuando esté listo, lo pasás a <b>A la venta</b> y sale en la página.</p>`;
+}
+$('saveCar').onclick=async()=>{
+ const id=(draft.model+'-'+draft.year+'-'+Math.random().toString(36).slice(2,6)).toLowerCase().replace(/[^a-z0-9-]/g,'');
+ const photos=[];for(const i of Object.keys(shotFiles).sort((a,b)=>a-b)){const k='idb:'+id+'-'+i;try{await idb.put(k,shotFiles[i].blob);urlCache[k]=shotFiles[i].url;photos.push(k)}catch(e){}}
+ DB.unshift({id,year:draft.year,make:draft.make,model:draft.model,trim:draft.trim,body:draft.body||'suv',drive:draft.drive,engine:draft.engine,color:draft.color,miles:draft.miles||0,vin:draft.vin||'',cost:draft.cost||0,price:draft.price||0,photos,stage:'comprado',stageAt:{comprado:now()},expenses:[],channels:{},clicks:[],sold:null});
+ save();toast('Auto guardado');go('home');setTimeout(()=>openCar(id),200);
+};
+$('resetDemo').onclick=()=>{if(confirm('¿Volver a los datos de ejemplo? Se borra lo que cargaste en esta prueba.')){localStorage.removeItem(KEY);load();render();toast('Demo reiniciada')}};
+
+hydrate().then(render);
+</script>
+</body>
+</html>

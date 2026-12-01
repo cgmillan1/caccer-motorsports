@@ -138,7 +138,7 @@ for c in cars:
 urls = [BASE] + [BASE + f"autos/{c['id']}/" for c in cars]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
-open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /santi/\n\nSitemap: {BASE}sitemap.xml\n')
+open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /santi/\nDisallow: /panel/\n\nSitemap: {BASE}sitemap.xml\n')
 
 # ---------- index.html: JSON-LD + static links ----------
 item_list = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Caccer Motorsports inventory',

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /santi/
+Disallow: /panel/
 
 Sitemap: https://cgmillan1.github.io/caccer-motorsports/sitemap.xml
