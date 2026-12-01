@@ -8,10 +8,17 @@
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="../icons/favicon-48.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(../fonts/archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:500;font-display:swap;src:url(../fonts/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(../fonts/archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(../fonts/archivo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(../fonts/archivo-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:900;font-display:swap;src:url(../fonts/archivo-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:500;font-display:swap;src:url(../fonts/archivo-narrow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:600;font-display:swap;src:url(../fonts/archivo-narrow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:700;font-display:swap;src:url(../fonts/archivo-narrow-latin-700-normal.woff2) format('woff2')}
 :root{--bg:#f3f3f1;--ink:#141518;--mute:#5d6168;--card:#fff;--line:#e2e2de;--red:#c8102e;--red2:#a50d26;--yel:#ffd23f;--ok:#167a3f;--warn:#b25b00;--dark:#0b0b0d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif}
@@ -117,6 +124,31 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 @media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi .money{font-size:24px}
 .note{font-size:13px;color:var(--mute)}
+.feats{display:flex;flex-wrap:wrap;gap:8px}
+.feats button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #cfcfca;background:#fff;font:600 14px Archivo;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s,transform .15s}
+.feats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.feats button[aria-pressed=true]::before{content:"✓";font-weight:800}
+.feats button:active{transform:scale(.96)}
+.feats .custom{border-style:dashed}
+.featPick{display:flex;gap:8px;margin-top:10px}
+.featPick select{flex:1;min-height:46px;border:1px solid #cfcfca;border-radius:10px;padding:0 10px;background:#fff}
+/* motion */
+.sheet{transition:background .25s}
+.sheet .in{animation:up .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+[data-view]:not([hidden]){animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.steps i{position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.steps i.on{background:#d8d8d4}.steps i.on::after{transform:scaleX(1)}
+.btn.copied{background:var(--ok);border-color:var(--ok);color:#fff}
+.done-screen{text-align:center;padding:24px 8px}
+.done-screen svg{width:96px;height:96px}
+.done-screen circle{stroke-dasharray:283;stroke-dashoffset:283;animation:draw .5s ease-out forwards}
+.done-screen path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .35s .45s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.car,.mini,.alert{transition:transform .15s}
+.car:active,.mini:active,.alert:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -192,6 +224,7 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
      <div style="display:flex;gap:8px"><input id="f_miles" inputmode="numeric" style="flex:1"><label class="btn dark" style="position:relative">Foto del odómetro<input type="file" accept="image/*" capture="environment" id="odoFile" class="sr"></label></div>
      <p class="note" id="odoMsg" aria-live="polite"></p>
     </div>
+    <div class="field"><span class="lbl">Extras</span><div id="w_feats"></div></div>
     <div class="two">
      <label class="field"><span class="lbl">Lo pagué ($)</span><input id="f_cost" inputmode="decimal"></label>
      <label class="field"><span class="lbl">Precio de venta ($)</span><input id="f_price" inputmode="decimal"></label>
@@ -230,6 +263,21 @@ const KEY='caccer-panel-demo-v1';
 const STAGES=[['comprado','Comprado'],['taller','Taller'],['detalle','Detalle'],['fotos','Fotos'],['publicado','A la venta'],['vendido','Vendido']];
 const SHOTS=[['ext','Frente 3/4','front'],['ext','Costado','side'],['ext','Atrás 3/4','rear'],['ext','Frente','frontal'],['motor','Motor','engine'],['interior','Tablero','dash'],['asientos','Asientos','seat'],['carga','Caja o maletero','cargo']];
 const CHANNELS=[['web','Página web',''],['ig','Instagram',''],['fb','Facebook Marketplace','https://www.facebook.com/marketplace/create/vehicle'],['ksl','KSL Cars','https://cars.ksl.com/']];
+const FEAT_QUICK=['Título clean','Un dueño','Gomas nuevas','Cuero','Techo panorámico','Cámara de reversa','CarPlay / Android Auto','Asientos calefaccionados','Lift','3ra fila'];
+const FEAT_MORE={'Interior':['Arranque remoto','Asientos ventilados','Asientos eléctricos','Volante calefaccionado','Memoria de asiento','Climatizador de 2 zonas','Pantalla grande','Sonido premium (Bose, JBL, Harman Kardon)','Navegador','Head-up display','Cargador inalámbrico','Asientos capitán'],
+ 'Seguridad':['Cámara 360','Sensores de estacionamiento','Punto ciego','Crucero adaptativo','Mantenerse en el carril','Frenado automático','Luces LED'],
+ 'Exterior':['Sunroof','Rines aftermarket','Gancho de remolque','Portón eléctrico','Barras de techo','Estribos','Bed liner','Tapa de caja','Rines nuevos','Vidrios polarizados','Defensa off-road','Barra de luces LED'],
+ 'Mecánica':['Frenos nuevos','4x4 HI/LO','AWD','Diferencial bloqueable','Escape de alto rendimiento','Turbo','Diésel','Híbrido','Paquete de remolque','Cambio de aceite reciente','Batería nueva','Transmisión revisada'],
+ 'Papeles':['Sin accidentes','Garantía de fábrica vigente','Historial de servicio','Dos llaves','Manuales','Carfax disponible']};
+function featEditor(el,list,onchange){
+ const all=[...new Set([...FEAT_QUICK,...list])];
+ const draw=()=>{const used=new Set(list);
+  el.innerHTML=`<div class="feats" role="group" aria-label="Extras">${all.map(f=>`<button type="button" aria-pressed="${used.has(f)}" class="${FEAT_QUICK.includes(f)?'':'custom'}">${esc(f)}</button>`).join('')}</div>
+  <div class="featPick"><select aria-label="Agregar más extras"><option value="">+ Más extras...</option>${Object.entries(FEAT_MORE).map(([g,fs])=>`<optgroup label="${g}">${fs.filter(f=>!all.includes(f)).map(f=>`<option>${esc(f)}</option>`).join('')}</optgroup>`).join('')}<option value="__otro">Otro (escribirlo)...</option></select></div>`;
+  el.querySelectorAll('.feats button').forEach((b,i)=>b.onclick=()=>{const f=all[i];const k=list.indexOf(f);if(k>=0)list.splice(k,1);else list.push(f);b.setAttribute('aria-pressed',k<0);onchange&&onchange()});
+  el.querySelector('select').onchange=e=>{let v=e.target.value;if(v==='__otro'){v=(prompt('¿Qué extra tiene?')||'').trim()}if(v&&!list.includes(v)){list.push(v);all.push(v);onchange&&onchange()}draw()};
+ };draw();
+}
 const DAY=864e5;const now=()=>Date.now();
 const $=id=>document.getElementById(id);
 const money=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n||0)).toLocaleString('en-US');
@@ -240,11 +288,11 @@ function seed(){
  const d=n=>now()-n*DAY;
  const mk=(o)=>Object.assign({expenses:[],channels:{},clicks:[],stageAt:{},sold:null},o);
  return [
-  mk({id:'trx',year:2021,make:'Ram',model:'1500 TRX',trim:'4x4',body:'truck',drive:'4x4',engine:'6.2L V8 Supercharged',color:'Azul',miles:154000,vin:'1C6SRFU92MN000000',cost:36500,price:42900,photos:['trx_01','trx_02','trx_03','trx_04','trx_05','trx_06','trx_10'],stage:'publicado',stageAt:{comprado:d(24),taller:d(22),detalle:d(19),fotos:d(18),publicado:d(17)},expenses:[{t:'Detalle completo',a:250},{t:'Cambio de aceite',a:140}],channels:{web:1,ig:1},clicks:[2,4,3,5,6,4,7]}),
-  mk({id:'velar',year:2018,make:'Land Rover',model:'Range Rover Velar',trim:'P250 R-Dynamic',body:'suv',drive:'AWD',engine:'2.0L Turbo',color:'Negro',miles:88000,vin:'SALYB2RV8JA000000',cost:12100,price:15900,photos:['velar_01','velar_02','velar_03','velar_05','velar_07','velar_08'],stage:'publicado',stageAt:{comprado:d(44),taller:d(41),detalle:d(36),fotos:d(35),publicado:d(34)},expenses:[{t:'Gomas all-season',a:780},{t:'Detalle',a:200}],channels:{web:1,ig:1,fb:1},clicks:[1,0,1,0,0,1,0]}),
-  mk({id:'rav4',year:2017,make:'Toyota',model:'RAV4',trim:'LE AWD',body:'suv',drive:'AWD',engine:'2.5L 4 cil.',color:'Plateado',miles:145000,vin:'2T3BFREV1HW000000',cost:10400,price:13900,photos:['rav4_01','rav4_02','rav4_06'],stage:'publicado',stageAt:{comprado:d(12),taller:d(11),detalle:d(9),fotos:d(8),publicado:d(8)},expenses:[{t:'Frenos',a:320},{t:'Batería',a:190}],channels:{web:1,ig:1,fb:1,ksl:1},clicks:[3,2,5,4,3,6,5]}),
-  mk({id:'crv',year:2008,make:'Honda',model:'CR-V',trim:'EX AWD',body:'suv',drive:'AWD',engine:'2.4L i-VTEC',color:'Negro',miles:69000,vin:'JHLRE48748C000000',cost:9800,price:13900,photos:['crv_01','crv_02','crv_06','crv_08','crv_10'],stage:'publicado',stageAt:{comprado:d(20),taller:d(19),detalle:d(17),fotos:d(16),publicado:d(15)},expenses:[{t:'Gomas',a:520}],channels:{web:1,ig:1},clicks:[2,1,2,3,1,2,2]}),
-  mk({id:'f150',year:2013,make:'Ford',model:'F-150',trim:'XLT 4x4 Long Bed',body:'truck',drive:'4x4',engine:'5.0L V8',color:'Blanco',miles:142000,vin:'1FTFW1EF2DF000000',cost:11200,price:14900,photos:['f150_01','f150_03','f150_05','f150_06','f150_08'],stage:'publicado',stageAt:{comprado:d(30),taller:d(28),detalle:d(25),fotos:d(24),publicado:d(23)},expenses:[{t:'Escape Flowmaster',a:450},{t:'Detalle',a:200}],channels:{web:1,ig:1,ksl:1},clicks:[4,3,4,2,5,3,4]}),
+  mk({id:'trx',year:2021,make:'Ram',model:'1500 TRX',trim:'4x4',body:'truck',drive:'4x4',engine:'6.2L V8 Supercharged',color:'Azul',miles:154000,vin:'1C6SRFU92MN000000',cost:36500,price:42900,features:['Título clean','Techo panorámico','Head-up display','Cámara 360','Asientos ventilados','4x4 HI/LO','Barra de luces LED'],photos:['trx_01','trx_02','trx_03','trx_04','trx_05','trx_06','trx_10'],stage:'publicado',stageAt:{comprado:d(24),taller:d(22),detalle:d(19),fotos:d(18),publicado:d(17)},expenses:[{t:'Detalle completo',a:250},{t:'Cambio de aceite',a:140}],channels:{web:1,ig:1},clicks:[2,4,3,5,6,4,7]}),
+  mk({id:'velar',year:2018,make:'Land Rover',model:'Range Rover Velar',trim:'P250 R-Dynamic',body:'suv',drive:'AWD',engine:'2.0L Turbo',color:'Negro',miles:88000,vin:'SALYB2RV8JA000000',cost:12100,price:15900,features:['Título clean','Techo panorámico','Cámara 360','Asientos ventilados','Portón eléctrico','Sonido premium (Bose, JBL, Harman Kardon)'],photos:['velar_01','velar_02','velar_03','velar_05','velar_07','velar_08'],stage:'publicado',stageAt:{comprado:d(44),taller:d(41),detalle:d(36),fotos:d(35),publicado:d(34)},expenses:[{t:'Gomas all-season',a:780},{t:'Detalle',a:200}],channels:{web:1,ig:1,fb:1},clicks:[1,0,1,0,0,1,0]}),
+  mk({id:'rav4',year:2017,make:'Toyota',model:'RAV4',trim:'LE AWD',body:'suv',drive:'AWD',engine:'2.5L 4 cil.',color:'Plateado',miles:145000,vin:'2T3BFREV1HW000000',cost:10400,price:13900,features:['Título clean','Crucero adaptativo','Punto ciego','Volante calefaccionado','Frenos nuevos','Batería nueva'],photos:['rav4_01','rav4_02','rav4_06'],stage:'publicado',stageAt:{comprado:d(12),taller:d(11),detalle:d(9),fotos:d(8),publicado:d(8)},expenses:[{t:'Frenos',a:320},{t:'Batería',a:190}],channels:{web:1,ig:1,fb:1,ksl:1},clicks:[3,2,5,4,3,6,5]}),
+  mk({id:'crv',year:2008,make:'Honda',model:'CR-V',trim:'EX AWD',body:'suv',drive:'AWD',engine:'2.4L i-VTEC',color:'Negro',miles:69000,vin:'JHLRE48748C000000',cost:9800,price:13900,features:['Título clean','Sin accidentes','Sunroof','Barras de techo','Gomas nuevas','Sonido premium (Bose, JBL, Harman Kardon)'],photos:['crv_01','crv_02','crv_06','crv_08','crv_10'],stage:'publicado',stageAt:{comprado:d(20),taller:d(19),detalle:d(17),fotos:d(16),publicado:d(15)},expenses:[{t:'Gomas',a:520}],channels:{web:1,ig:1},clicks:[2,1,2,3,1,2,2]}),
+  mk({id:'f150',year:2013,make:'Ford',model:'F-150',trim:'XLT 4x4 Long Bed',body:'truck',drive:'4x4',engine:'5.0L V8',color:'Blanco',miles:142000,vin:'1FTFW1EF2DF000000',cost:11200,price:14900,features:['Título clean','Lift','Gomas nuevas','Escape de alto rendimiento','4x4 HI/LO'],photos:['f150_01','f150_03','f150_05','f150_06','f150_08'],stage:'publicado',stageAt:{comprado:d(30),taller:d(28),detalle:d(25),fotos:d(24),publicado:d(23)},expenses:[{t:'Escape Flowmaster',a:450},{t:'Detalle',a:200}],channels:{web:1,ig:1,ksl:1},clicks:[4,3,4,2,5,3,4]}),
   mk({id:'tacoma',year:2016,make:'Toyota',model:'Tacoma',trim:'TRD Off-Road 4x4',body:'truck',drive:'4x4',engine:'3.5L V6',color:'Plateado',miles:120000,vin:'',cost:21500,price:26900,photos:[],stage:'taller',stageAt:{comprado:d(8),taller:d(7)},expenses:[{t:'Diagnóstico',a:90}],note:'Ejemplo: auto en el taller hace 7 días'}),
   mk({id:'civic',year:2019,make:'Honda',model:'Civic',trim:'Sport',body:'sedan',drive:'FWD',engine:'2.0L',color:'Gris',miles:61000,vin:'',cost:13200,price:16900,photos:[],stage:'detalle',stageAt:{comprado:d(3),taller:d(3),detalle:d(1)},expenses:[]}),
   mk({id:'ex-fit',year:2012,make:'Honda',model:'Fit',trim:'Sport',body:'sedan',drive:'FWD',engine:'1.5L',color:'Rojo',miles:118000,vin:'',cost:6100,price:8900,photos:[],stage:'vendido',stageAt:{comprado:d(70),publicado:d(60),vendido:d(41)},expenses:[{t:'Detalle',a:180}],sold:{price:8900,buyer:'Cliente de ejemplo',at:d(41),trade:0}}),
@@ -355,6 +403,8 @@ function openCar(id){
   </div>
   ${sold?'':`<div class="lbl">¿Y si lo pongo en...?</div><div class="what" id="what"></div>`}
  </div>
+ <h3>Extras</h3>
+ <div class="card" id="s_feats"></div>
 
  ${sold?soldBlock(c):`
  <h3>Comparar precios</h3>
@@ -384,6 +434,7 @@ function soldBlock(c){return `<h3>Venta</h3><div class="card grid"><p style="mar
 
 function wireCar(c){
  const sold=c.stage==='vendido';
+ c.features=c.features||[];featEditor($('s_feats'),c.features,save);
  const upd=()=>{c.cost=num($('s_cost').value);if(sold)c.sold.price=num($('s_price').value);else c.price=num($('s_price').value);
   $('s_total').textContent=money(totalCost(c));const p=sold?profitAt(c,c.sold.price):profitAt(c,c.price);const el=$('s_profit');el.textContent=money(p);el.className='money '+(p>=0?'ok':'bad');
   $('expList').innerHTML=(c.expenses||[]).map((e,i)=>`<div class="exp"><span>${esc(e.t)}</span><b>${money(e.a)}</b><button class="rm" data-rm="${i}" aria-label="Quitar ${esc(e.t)}">×</button></div>`).join('')||'<p class="note">Sin gastos cargados.</p>';
@@ -396,17 +447,19 @@ function wireCar(c){
  $('shIn').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const k=b.dataset.stage;if(k==='vendido'){if(!sold)sellFlow(c);return}if(sold)return;c.stage=k;c.stageAt[k]=c.stageAt[k]||now();if(k==='publicado')c.channels.web=1;save();openCar(c.id);toast(k==='publicado'?'Listo: ya aparece en la página web':'Paso actualizado')});
  $('shIn').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellFlow(c));
  CHANNELS.forEach(([k])=>{const el=$('ch_'+k);if(el)el.onchange=()=>{c.channels[k]=el.checked?1:0;save()}});
- $('shIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>copy(kitText(c,b.dataset.kit),'Texto copiado. Pegalo en '+CHANNELS.find(x=>x[0]===b.dataset.kit)[1]));
+ $('shIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=async()=>{await copy(kitText(c,b.dataset.kit),'Texto copiado. Pegalo en '+CHANNELS.find(x=>x[0]===b.dataset.kit)[1]);const o=b.textContent;b.classList.add('copied');b.textContent='✓ Copiado';setTimeout(()=>{b.classList.remove('copied');b.textContent=o},1800)});
  $('dlPhotos')&&($('dlPhotos').onclick=()=>dlPhotos(c));
  $('shIn').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>b.dataset.pdf==='bos'?pdfBOS(c):pdfBG(c));
  $('reviewMsg')&&($('reviewMsg').onclick=()=>copy(`Hola ${c.sold.buyer.split(' ')[0]}! Gracias por confiar en Caccer Motorsports con tu ${c.year} ${c.make} ${c.model}. Si te gustó la experiencia, ¿nos dejarías una reseña? Nos ayuda muchísimo. Y si un amigo busca auto, ¡mandámelo! 🙌`,'Mensaje copiado. Mandáselo por WhatsApp o Instagram.'));
  $('shIn').querySelectorAll('[data-unpub]').forEach(x=>x.onchange=()=>{c.channels[x.dataset.unpub]=x.checked?'off':1;save()});
  $('delCar').onclick=()=>{if(confirm('¿Borrar '+title(c)+'? No se puede deshacer.')){DB=DB.filter(x=>x!==c);save();closeSheet();toast('Auto borrado')}};
 }
+const EN={'Título clean':'Clean title','Un dueño':'One owner','Sin accidentes':'No accidents','Gomas nuevas':'New tires','Frenos nuevos':'New brakes','Cuero':'Leather','Techo panorámico':'Panoramic roof','Cámara de reversa':'Backup camera','Asientos calefaccionados':'Heated seats','Arranque remoto':'Remote start','Rines aftermarket':'Aftermarket wheels','Gancho de remolque':'Tow hitch','3ra fila':'3rd row','Asientos ventilados':'Cooled seats','Cámara 360':'360 camera','Portón eléctrico':'Power liftgate','Sonido premium (Bose, JBL, Harman Kardon)':'Premium sound','Crucero adaptativo':'Adaptive cruise','Punto ciego':'Blind spot','Volante calefaccionado':'Heated steering wheel','Batería nueva':'New battery','Barras de techo':'Roof rails','Escape de alto rendimiento':'Performance exhaust','Barra de luces LED':'LED light bar','Head-up display':'Head-up display','Lift':'Lifted','Diferencial bloqueable':'Locking differential','Paquete de remolque':'Tow package','Dos llaves':'Two keys','Historial de servicio':'Service records'};
 function kitText(c,k){
  const t=title(c),m=c.miles.toLocaleString('en-US');
- const es=`${t}\n💰 ${money(c.price)} precio final (incluye taxes, título y registro)\n📍 West Jordan, UT · Con cita de 9am a 7pm\n🛣️ ${m} millas · ${c.drive} · ${c.engine||''}\n✅ Título clean · Aceptamos tu auto como parte de pago\nEscribinos por Instagram @caccer.motorsports`;
- const en=`${t}\n💰 ${money(c.price)} out the door (taxes, title and registration included)\n📍 West Jordan, UT · By appointment, 9am to 7pm\n🛣️ ${m} miles · ${c.drive} · ${c.engine||''}\n✅ Clean title · Trade-ins welcome\nDM us on Instagram @caccer.motorsports`;
+ const fx=(c.features||[]).slice(0,8);
+ const es=`${t}\n💰 ${money(c.price)} precio final (incluye taxes, título y registro)\n📍 West Jordan, UT · Con cita de 9am a 7pm\n🛣️ ${m} millas · ${c.drive} · ${c.engine||''}${fx.length?'\n⭐ '+fx.join(' · '):''}\n✅ Aceptamos tu auto como parte de pago\nEscribinos por Instagram @caccer.motorsports`;
+ const en=`${t}\n💰 ${money(c.price)} out the door (taxes, title and registration included)\n📍 West Jordan, UT · By appointment, 9am to 7pm\n🛣️ ${m} miles · ${c.drive} · ${c.engine||''}${fx.length?'\n⭐ '+fx.map(f=>EN[f]||f).join(' · '):''}\n✅ Trade-ins welcome\nDM us on Instagram @caccer.motorsports`;
  if(k==='ig')return `${es}\n\n🇺🇸\n${en}\n\n#caccermotorsports #westjordan #utahcars #usedcars #${(c.make||'').replace(/\s/g,'').toLowerCase()} #autosusados #utah`;
  if(k==='fb')return `${t} · ${money(c.price)}\n\n${es}\n\n${en}`;
  return `${t}\n\n${en}\n\n${es}`;
@@ -434,7 +487,13 @@ function sellFlow(c){
  const up=()=>{const p=profitAt(c,num($('v_price').value));$('v_profit').textContent=money(p);$('v_profit').className='money '+(p>=0?'ok':'bad')};$('v_price').oninput=up;up();
  $('v_go').onclick=()=>{const name=$('v_name').value.trim();if(!name){toast('Poné el nombre del comprador');$('v_name').focus();return}
   c.sold={price:num($('v_price').value),buyer:name,addr:$('v_addr').value.trim(),phone:$('v_phone').value.trim(),trade:num($('v_trade').value),lang:$('v_lang').value,at:now()};
-  c.stage='vendido';c.stageAt.vendido=now();c.channels.web=0;save();openCar(c.id);toast('¡Vendido! Ya no aparece en la página web')};
+  c.stage='vendido';c.stageAt.vendido=now();c.channels.web=0;save();
+  const pf=profitAt(c,c.sold.price);
+  openSheet(`<div class="top"><h2 id="shTitle">¡Vendido!</h2><button class="x" onclick="openCar('${c.id}')" aria-label="Ver la venta">×</button></div>
+  <div class="done-screen"><svg viewBox="0 0 100 100" fill="none" stroke="#167a3f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
+  <p style="font:900 22px Archivo;margin:12px 0 4px">${esc(c.year+' '+c.make+' '+c.model)}</p><p class="note">Ya no aparece en la página web.</p>
+  <div class="lbl" style="margin-top:14px">Ganaste</div><div class="money ${pf>=0?'ok':'bad'}" style="font-size:40px">${money(pf)}</div></div>
+  <button class="btn red block" onclick="openCar('${c.id}')">Papeles y siguientes pasos</button>`)};
 }
 
 /* ---------- PDFs ---------- */
@@ -478,7 +537,7 @@ function pdfBG(c){
 
 /* ---------- add wizard ---------- */
 let draft={};let shotFiles={};
-function wStep(n){[1,2,3,4].forEach(i=>$('w'+i).hidden=i!==n);[...$('wSteps').children].forEach((x,i)=>x.classList.toggle('on',i<n));if(n===1){draft={};shotFiles={};$('vin').value='';$('heard').textContent='';$('vinMsg').textContent='El código está en la puerta del conductor o abajo del parabrisas.'}if(n===3)drawShots();if(n===4)drawReview();scrollTo(0,0)}
+function wStep(n){[1,2,3,4].forEach(i=>$('w'+i).hidden=i!==n);[...$('wSteps').children].forEach((x,i)=>x.classList.toggle('on',i<n));if(n===1){draft={};shotFiles={};$('vin').value='';$('heard').textContent='';$('vinMsg').textContent='El código está en la puerta del conductor o abajo del parabrisas.'}if(n===2){draft.features=draft.features||[];featEditor($('w_feats'),draft.features)}if(n===3)drawShots();if(n===4)drawReview();scrollTo(0,0)}
 document.querySelectorAll('[data-wback]').forEach(b=>b.onclick=()=>wStep(+b.dataset.wback));
 const F=['year','make','model','trim','body','drive','engine','color','miles','cost','price'];
 function fillForm(){F.forEach(k=>{const el=$('f_'+k);if(el&&draft[k]!=null&&draft[k]!=='')el.value=draft[k]})}
@@ -576,12 +635,12 @@ function drawReview(){
  $('review').innerHTML=`<div class="t" style="font:900 22px Archivo">${esc(draft.year+' '+draft.make+' '+draft.model+' '+(draft.trim||''))}</div>
  <p class="note">${draft.miles?draft.miles.toLocaleString('en-US')+' millas · ':''}${esc(draft.drive||'')} ${esc(draft.engine||'')} ${esc(draft.color||'')} ${draft.vin?'· VIN '+esc(draft.vin):''}</p>
  <div class="two" style="margin:10px 0"><div><div class="lbl">Lo pagué</div><div class="money">${money(draft.cost)}</div></div><div><div class="lbl">Ganarías</div><div class="money ${p>=0?'ok':'bad'}">${money(p)}</div></div></div>
- <p class="note">${n} foto${n===1?'':'s'}. Se guarda en el paso <b>Comprado</b>. Cuando esté listo, lo pasás a <b>A la venta</b> y sale en la página.</p>`;
+ ${(draft.features||[]).length?`<p class="note">⭐ ${esc(draft.features.join(' · '))}</p>`:''}<p class="note">${n} foto${n===1?'':'s'}. Se guarda en el paso <b>Comprado</b>. Cuando esté listo, lo pasás a <b>A la venta</b> y sale en la página.</p>`;
 }
 $('saveCar').onclick=async()=>{
  const id=(draft.model+'-'+draft.year+'-'+Math.random().toString(36).slice(2,6)).toLowerCase().replace(/[^a-z0-9-]/g,'');
  const photos=[];for(const i of Object.keys(shotFiles).sort((a,b)=>a-b)){const k='idb:'+id+'-'+i;try{await idb.put(k,shotFiles[i].blob);urlCache[k]=shotFiles[i].url;photos.push(k)}catch(e){}}
- DB.unshift({id,year:draft.year,make:draft.make,model:draft.model,trim:draft.trim,body:draft.body||'suv',drive:draft.drive,engine:draft.engine,color:draft.color,miles:draft.miles||0,vin:draft.vin||'',cost:draft.cost||0,price:draft.price||0,photos,stage:'comprado',stageAt:{comprado:now()},expenses:[],channels:{},clicks:[],sold:null});
+ DB.unshift({id,year:draft.year,make:draft.make,model:draft.model,trim:draft.trim,body:draft.body||'suv',drive:draft.drive,engine:draft.engine,color:draft.color,features:draft.features||[],miles:draft.miles||0,vin:draft.vin||'',cost:draft.cost||0,price:draft.price||0,photos,stage:'comprado',stageAt:{comprado:now()},expenses:[],channels:{},clicks:[],sold:null});
  save();toast('Auto guardado');go('home');setTimeout(()=>openCar(id),200);
 };
 $('resetDemo').onclick=()=>{if(confirm('¿Volver a los datos de ejemplo? Se borra lo que cargaste en esta prueba.')){localStorage.removeItem(KEY);load();render();toast('Demo reiniciada')}};
