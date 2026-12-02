@@ -1,5 +1,5 @@
 /* pwa-kit service worker. Generated: do not hand-edit the version; rerun pwa_kit.py instead. */
-const VERSION = '01715839fc';
+const VERSION = '01715839fd';
 const CACHE = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
 const PRECACHE = [
@@ -36,6 +36,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;          // never cache APIs (Supabase, Stripe, analytics)
+  if (req.headers.get('range') || req.destination === 'video' || req.destination === 'audio' || /\.(mp4|webm|mov|mp3)$/i.test(url.pathname)) return;   // let the browser stream video itself (Safari needs real 206 range responses)
 
   if (req.mode === 'navigate') {                       // pages: network first, cached copy, then offline page
     e.respondWith((async () => {
