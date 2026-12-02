@@ -179,6 +179,73 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 @keyframes draw{to{stroke-dashoffset:0}}
 .car,.mini,.alert{transition:transform .15s}
 .car:active,.mini:active,.alert:active{transform:scale(.98)}
+/* sales dashboard */
+.viz{--s1:#257de0;--s2:#f47230;--grid:#ececea;--axis:#8a8e95}
+.dash-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.seg{display:inline-flex;background:#e6e6e2;border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:9px;font:600 14px 'Archivo Narrow';color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero>.card:first-child{grid-column:1/-1}.hero .big.mid{font-size:clamp(24px,7.5vw,34px)}
+.ins{margin:0;padding:0;list-style:none;display:grid;gap:10px}.ins li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}.ins li i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;background:#f1f1ee}
+.col-stack{display:grid;gap:12px;align-content:start}
+.hero .big{font:900 52px/1 Archivo;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .big small{font:700 18px Archivo;letter-spacing:0;color:var(--mute);margin-left:6px}
+.delta{font:600 13px Archivo;color:var(--mute);margin-top:6px}
+.delta b{color:var(--ink)}
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin:12px 0 6px;background:#fff}
+.split i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.chartcard h3{margin:0 0 2px}
+.chartcard .sub{margin:0 0 12px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:500 12px 'Archivo Narrow';fill:var(--mute)}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .hit:focus{outline:none}
+.chart .hit:focus-visible+.bar,.chart g:hover .bar{opacity:.8}
+.tip{position:absolute;pointer-events:none;background:#141518;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+.tip b{font:800 15px Archivo;display:block}
+.tip .k{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.rows{display:grid;gap:12px}
+.rowbar{display:grid;gap:5px;text-align:left;background:none;border:0;padding:4px 0;width:100%}
+.rowbar .nm{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.rowbar .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowbar .nm span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{display:grid;grid-template-columns:1fr 62px;align-items:center;gap:8px}.lane{display:block}
+.bars{display:flex;gap:2px;height:16px;flex:none}
+.bars i{display:block;height:100%;border-radius:0}
+.bars i:first-child{border-radius:4px 0 0 4px}.bars i:last-child{border-radius:0 4px 4px 0}.bars i:only-child{border-radius:4px}
+.track em{font:700 13px Archivo;font-style:normal;color:var(--ink);white-space:nowrap}
+.rowbar:hover .bars,.rowbar:focus-visible .bars{filter:brightness(.92)}
+table.data{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.data th{font:600 12px 'Archivo Narrow';letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.data td{padding:9px 6px;border-bottom:1px solid var(--line)}
+table.data .r{text-align:right}
+details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+@media(max-width:520px){table.data .hm{display:none}}
+.dash-grid{display:grid;gap:12px}
+@media(min-width:1000px){.dash-grid{grid-template-columns:1.15fr 1fr;align-items:start}.hero{grid-template-columns:1.3fr 1fr 1fr}.hero>.card:first-child{grid-column:auto}.hero .big.mid{font-size:44px}}
+/* desktop app layout */
+@media(min-width:1000px){
+ body{padding-left:232px}
+ header{margin-left:-232px;padding-left:248px;z-index:40}
+ nav.tabs{top:0;bottom:0;right:auto;width:232px;display:flex;flex-direction:column;gap:4px;padding:84px 14px 20px;border-top:0;border-right:1px solid #24262b;background:var(--dark);z-index:25}
+ nav.tabs button{min-height:48px;display:flex;justify-content:flex-start;gap:12px;padding:0 14px;border-radius:10px;font:700 15px Archivo;color:#a3a7ad}
+ nav.tabs button:hover{background:#1b1d21;color:#fff}
+ nav.tabs button[aria-current=page]{background:#1f2125;color:#fff;box-shadow:inset 3px 0 0 var(--red)}
+ nav.tabs .add{order:-1;background:var(--red)!important;color:#fff!important;margin-bottom:14px}
+ nav.tabs .add span.plus{width:auto;height:auto;margin:0;background:none;box-shadow:none}
+ nav.tabs .add span.plus svg{width:20px;height:20px}
+ nav.tabs .add span:last-child{color:#fff!important}
+ main{padding:24px 28px 40px;max-width:1240px}
+ h2{font-size:32px}
+ .undo{bottom:24px}
+ #alerts{grid-template-columns:1fr 1fr}
+ .demo{margin-left:-232px;padding-left:248px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -204,9 +271,10 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
   <div class="cars" id="carList"></div>
  </section>
 
- <section id="v-sold" data-view hidden>
-  <h2>Vendidos</h2>
-  <div class="kpis" id="soldKpis"></div>
+ <section id="v-sold" data-view hidden class="viz">
+  <h2>Ventas</h2>
+  <div class="dash-top"><div class="seg" role="group" aria-label="Período" id="rangeSeg"></div></div>
+  <div id="dash"></div>
   <h3>Historial</h3>
   <div class="cars" id="soldList"></div>
  </section>
@@ -282,7 +350,7 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
  <button data-go="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Autos</button>
  <button data-go="add" class="add" aria-label="Agregar auto"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span><span style="color:var(--mute)">Agregar</span></button>
- <button data-go="sold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Vendidos</button>
+ <button data-go="sold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>Ventas</button>
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in" id="shIn"></div></div>
@@ -292,7 +360,7 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
 /* ---------- data ---------- */
-const KEY='caccer-panel-demo-v1';
+const KEY='caccer-panel-demo-v2';
 const STAGES=[['comprado','Comprado'],['taller','Taller'],['detalle','Detalle'],['fotos','Fotos'],['publicado','A la venta'],['vendido','Vendido']];
 const SHOTS=[['ext','Frente 3/4','front'],['ext','Costado','side'],['ext','Atrás 3/4','rear'],['ext','Frente','frontal'],['motor','Motor','engine'],['interior','Tablero','dash'],['asientos','Asientos','seat'],['carga','Caja o maletero','cargo']];
 const CHANNELS=[['web','Página web',''],['ig','Instagram','https://www.instagram.com/caccer.motorsports/'],['fb','Facebook Marketplace','https://www.facebook.com/marketplace/create/vehicle'],['ksl','KSL Cars','https://cars.ksl.com/']];
@@ -329,7 +397,14 @@ function seed(){
   mk({id:'tacoma',year:2016,make:'Toyota',model:'Tacoma',trim:'TRD Off-Road 4x4',body:'truck',drive:'4x4',engine:'3.5L V6',color:'Plateado',miles:120000,vin:'',cost:21500,price:26900,photos:[],stage:'taller',stageAt:{comprado:d(8),taller:d(7)},expenses:[{t:'Diagnóstico',a:90}],note:'Ejemplo: auto en el taller hace 7 días'}),
   mk({id:'civic',year:2019,make:'Honda',model:'Civic',trim:'Sport',body:'sedan',drive:'FWD',engine:'2.0L',color:'Gris',miles:61000,vin:'',cost:13200,price:16900,photos:[],stage:'detalle',stageAt:{comprado:d(3),taller:d(3),detalle:d(1)},expenses:[]}),
   mk({id:'ex-fit',year:2012,make:'Honda',model:'Fit',trim:'Sport',body:'sedan',drive:'FWD',engine:'1.5L',color:'Rojo',miles:118000,vin:'',cost:6100,price:8900,photos:[],stage:'vendido',stageAt:{comprado:d(70),publicado:d(60),vendido:d(41)},expenses:[{t:'Detalle',a:180}],sold:{price:8900,buyer:'Cliente de ejemplo',at:d(41),trade:0}}),
-  mk({id:'ex-x6',year:2014,make:'BMW',model:'X6',trim:'xDrive35i',body:'suv',drive:'AWD',engine:'3.0L Turbo',color:'Blanco',miles:97000,vin:'',cost:12800,price:16900,photos:[],stage:'vendido',stageAt:{comprado:d(55),publicado:d(48),vendido:d(19)},expenses:[{t:'Llantas',a:640},{t:'Detalle',a:220}],sold:{price:16500,buyer:'Cliente de ejemplo',at:d(19),trade:0}})
+  mk({id:'ex-x6',year:2014,make:'BMW',model:'X6',trim:'xDrive35i',body:'suv',drive:'AWD',engine:'3.0L Turbo',color:'Blanco',miles:97000,vin:'',cost:12800,price:16900,photos:[],stage:'vendido',stageAt:{comprado:d(55),publicado:d(48),vendido:d(19)},expenses:[{t:'Llantas',a:640},{t:'Detalle',a:220}],sold:{price:16500,buyer:'Cliente de ejemplo',at:d(19),trade:0}}),
+  ...[ // historial de ejemplo para el tablero de ventas: [id,año,marca,modelo,costo,venta,días desde compra hasta la venta (hace),días preparando,días a la venta]
+   ['h1',2015,'Chevrolet','Silverado 1500',17800,22500,8,4,9],['h2',2017,'Jeep','Wrangler Sport',19900,24900,26,6,14],['h3',2016,'Toyota','Camry SE',9600,12900,47,3,11],
+   ['h4',2014,'Ford','Explorer XLT',8700,11900,63,7,22],['h5',2018,'Nissan','Frontier SV',14200,18400,85,5,8],['h6',2013,'Toyota','4Runner SR5',16900,21900,104,9,6],
+   ['h7',2016,'Honda','Accord Sport',10800,13900,131,4,18],['h8',2012,'GMC','Sierra SLE',13100,16900,158,11,27],['h9',2019,'Kia','Sorento LX',13600,16500,176,3,35],
+   ['h10',2015,'Dodge','Ram 2500',22400,28900,212,8,12],['h11',2017,'Subaru','Outback',11900,15400,244,5,16],['h12',2011,'Toyota','Tundra',14800,19500,271,6,9],
+   ['h13',2014,'Mazda','CX-5 Touring',8400,10900,297,4,24],['h14',2016,'Chevrolet','Tahoe LT',21900,27500,322,10,13],['h15',2018,'Hyundai','Tucson',11200,13900,349,3,31]
+  ].map(([id,year,make,model,cost,price,ago,prep,sale])=>{const pub=ago+sale,buy=pub+prep;return mk({id:'ex-'+id,year,make,model,trim:'',body:/Silverado|Frontier|Ram|Sierra|Tundra/.test(model)?'truck':'suv',drive:'',engine:'',color:'',miles:0,vin:'',cost,price,photos:[],stage:'vendido',stageAt:{comprado:d(buy),publicado:d(pub),vendido:d(ago)},expenses:[{t:'Detalle',a:200}],sold:{price,buyer:'Cliente de ejemplo',at:d(ago),trade:0}})})
  ];
 }
 let DB;
@@ -393,9 +468,108 @@ function render(){
  // car list
  $('carList').innerHTML=active.map(c=>carCard(c)).join('')||'<div class="empty">Sin autos. Tocá Agregar.</div>';
  $('soldList').innerHTML=sold.sort((a,b)=>b.sold.at-a.sold.at).map(c=>carCard(c,true)).join('')||'<div class="empty">Todavía no hay ventas.</div>';
- const prof=sold.map(c=>profitAt(c,c.sold.price));
- $('soldKpis').innerHTML=[['Vendidos',sold.length,''],['Ganancia total',money(prof.reduce((a,b)=>a+b,0)),'ok'],['Ganancia promedio',money(prof.length?prof.reduce((a,b)=>a+b,0)/prof.length:0),''],['Días promedio para vender',sold.length?Math.round(sold.reduce((s,c)=>s+(c.sold.at-c.stageAt.comprado)/DAY,0)/sold.length):0,'']].map(([l,v,k])=>`<div class="card kpi"><div class="lbl">${l}</div><div class="money ${k}">${v}</div></div>`).join('');
+ renderDash(sold);
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCar(b.dataset.open));
+}
+/* ---------- sales dashboard ---------- */
+const RANGES=[['90','3 meses',90],['180','6 meses',180],['365','12 meses',365],['all','Todo',0]];
+let RANGE=(()=>{try{return localStorage.getItem('caccer-panel-range')||'365'}catch(e){return '365'}})();
+let METRIC='n';
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmtDate=t=>{const d=new Date(t);return d.getDate()+' '+MES[d.getMonth()]};
+const prepD=c=>Math.max(0,Math.round(((c.stageAt.publicado||c.sold.at)-(c.stageAt.comprado||c.sold.at))/DAY));
+const saleD=c=>Math.max(0,Math.round((c.sold.at-(c.stageAt.publicado||c.sold.at))/DAY));
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function renderDash(soldAll){
+ $('rangeSeg').innerHTML=RANGES.map(([k,l])=>`<button type="button" aria-pressed="${k===RANGE}" data-r="${k}">${l}</button>`).join('');
+ $('rangeSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{RANGE=b.dataset.r;try{localStorage.setItem('caccer-panel-range',RANGE)}catch(e){}renderDash(DB.filter(c=>c.stage==='vendido'))});
+ const span=(RANGES.find(r=>r[0]===RANGE)||[])[2]||0;
+ const from=span?now()-span*DAY:-Infinity;
+ const sold=soldAll.filter(c=>c.sold.at>=from).sort((a,b)=>b.sold.at-a.sold.at);
+ const prev=span?soldAll.filter(c=>c.sold.at>=from-span*DAY&&c.sold.at<from):[];
+ if(!sold.length){$('dash').innerHTML='<div class="card empty">No hay ventas en este período. Probá con "Todo".</div>';return}
+ const tot=c=>prepD(c)+saleD(c);
+ const dAvg=Math.round(avg(sold.map(tot))),pAvg=Math.round(avg(sold.map(prepD))),sAvg=Math.round(avg(sold.map(saleD)));
+ const profit=sold.reduce((a,c)=>a+profitAt(c,c.sold.price),0);
+ const cmp=(cur,old,unit,lowerBetter)=>{if(!prev.length)return '';const d=Math.round(cur-old);if(!d)return `Igual que el período anterior`;const good=lowerBetter?d<0:d>0;return `<b>${d>0?'▲':'▼'} ${Math.abs(d)}${unit}</b> ${good?'mejor':'peor'} que el período anterior (${Math.round(old)}${unit})`};
+ const pDays=prev.length?avg(prev.map(tot)):0;
+ const months=span?Math.round(span/30):Math.max(1,Math.round((now()-Math.min(...sold.map(c=>c.sold.at)))/(30*DAY)));
+ $('dash').innerHTML=`
+ <div class="hero">
+  <div class="card"><div class="lbl">Días promedio para vender</div><div class="big">${dAvg}<small>días</small></div>
+   <div class="split" role="img" aria-label="${pAvg} días preparándolo y ${sAvg} días a la venta"><i style="flex:${pAvg||0.001};background:var(--s1)"></i><i style="flex:${sAvg||0.001};background:var(--s2)"></i></div>
+   <div class="legend"><span style="--c:var(--s1)">Preparándolo: ${pAvg} días</span><span style="--c:var(--s2)">A la venta: ${sAvg} días</span></div>
+   <div class="delta">${cmp(dAvg,pDays,' días',true)}</div></div>
+  <div class="card"><div class="lbl">Autos vendidos</div><div class="big mid">${sold.length}</div><div class="delta">${(sold.length/months).toFixed(1).replace('.0','')} por mes${prev.length?'<br>'+cmp(sold.length,prev.length,'',false):''}</div></div>
+  <div class="card"><div class="lbl">Ganancia</div><div class="big mid">${money(profit)}</div><div class="delta">${money(profit/sold.length)} por auto en promedio</div></div>
+ </div>
+ <div class="dash-grid" style="margin-top:12px">
+  <div class="col-stack"><div class="card chartcard"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><h3 id="mT">Ventas por mes</h3><p class="note sub">${METRIC==='n'?'Cuántos autos vendiste cada mes.':'Cuánto ganaste cada mes, después de costos y gastos.'}</p></div>
+   <div class="seg" role="group" aria-label="Qué mostrar"><button type="button" data-m="n" aria-pressed="${METRIC==='n'}">Autos</button><button type="button" data-m="p" aria-pressed="${METRIC==='p'}">Ganancia</button></div></div>
+   <div class="chart" id="mChart"><div class="tip" id="mTip" role="status"></div></div></div>
+   <div class="card"><h3 style="margin:0 0 12px">Para vender más rápido</h3><ul class="ins">${insights(sold,pAvg,sAvg)}</ul></div></div>
+  <div class="card chartcard"><h3>Cuánto tardó cada auto</h3><p class="note sub">Desde que lo compraste hasta que lo vendiste. Tocá uno para abrirlo.</p>
+   <div class="legend" style="margin-bottom:12px"><span style="--c:var(--s1)">Preparándolo</span><span style="--c:var(--s2)">A la venta</span></div>
+   <div class="rows" id="rows"></div>
+   ${sold.length>8?`<button class="btn small" type="button" id="moreRows" style="margin-top:10px">Ver los ${sold.length}</button>`:''}</div>
+ </div>
+ <details class="card tbl" style="margin-top:12px"><summary>Ver como tabla</summary>
+  <div style="overflow-x:auto"><table class="data"><thead><tr><th>Auto</th><th>Vendido</th><th class="r hm">Preparando</th><th class="r hm">A la venta</th><th class="r">Días</th><th class="r">Ganancia</th></tr></thead><tbody>
+  ${sold.map(c=>`<tr><td>${esc(c.year+' '+c.make+' '+c.model)}</td><td>${fmtDate(c.sold.at)}</td><td class="r hm">${prepD(c)}</td><td class="r hm">${saleD(c)}</td><td class="r">${tot(c)}</td><td class="r">${money(profitAt(c,c.sold.price))}</td></tr>`).join('')}
+  </tbody></table></div></details>`;
+ $('dash').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{METRIC=b.dataset.m;renderDash(DB.filter(c=>c.stage==='vendido'))});
+ // rows
+ const maxT=Math.max(...sold.map(tot),1);
+ const drawRows=n=>{$('rows').innerHTML=sold.slice(0,n).map(c=>{const p=prepD(c),v=saleD(c),w=Math.max(4,tot(c)/maxT*100);
+  return `<button type="button" class="rowbar" data-open="${c.id}" aria-label="${esc(title(c))}: ${p} días preparándolo, ${v} días a la venta, ${p+v} en total"><span class="nm"><b>${esc(c.year+' '+c.make+' '+c.model)}</b><span>${fmtDate(c.sold.at)}</span></span>
+   <span class="track"><span class="lane"><span class="bars" style="width:${w}%">${p?`<i style="flex:${p};background:var(--s1)" title="${p} días preparándolo"></i>`:''}${v?`<i style="flex:${v};background:var(--s2)" title="${v} días a la venta"></i>`:''}</span></span><em>${p+v} días</em></span></button>`}).join('');
+  $('rows').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCar(b.dataset.open))};
+ drawRows(8);
+ if($('moreRows'))$('moreRows').onclick=e=>{drawRows(sold.length);e.target.remove()};
+ // month chart
+ const end=new Date(),startT=span?now()-span*DAY:Math.min(...sold.map(c=>c.sold.at));
+ const st=new Date(startT);let y=st.getFullYear(),m=st.getMonth();const buckets=[];
+ while(y<end.getFullYear()||(y===end.getFullYear()&&m<=end.getMonth())){buckets.push({y,m,n:0,p:0,cars:[]});m++;if(m>11){m=0;y++}}
+ sold.forEach(c=>{const d=new Date(c.sold.at);const b=buckets.find(b=>b.y===d.getFullYear()&&b.m===d.getMonth());if(b){b.n++;b.p+=profitAt(c,c.sold.price);b.cars.push(c)}});
+ drawMonths(buckets);
+}
+function insights(sold,pAvg,sAvg){
+ const tot=c=>prepD(c)+saleD(c);const by=[...sold].sort((a,b)=>tot(a)-tot(b));const fast=by[0],slow=by[by.length-1];
+ const out=[];
+ out.push(pAvg>5?['!',`Tardás <b>${pAvg} días</b> en promedio en dejarlo listo. La meta es 5 o menos: cada día parado es plata sin moverse.`]:['✓',`Lo dejás listo en <b>${pAvg} días</b> en promedio. Vas dentro de la meta de 5 días.`]);
+ if(slow&&slow!==fast)out.push(['⏱',`El que más tardó: <b>${esc(slow.year+' '+slow.model)}</b>, ${tot(slow)} días (${saleD(slow)} a la venta). El más rápido: <b>${esc(fast.year+' '+fast.model)}</b>, ${tot(fast)} días.`]);
+ const tq=t=>sold.filter(c=>(c.body==='truck')===t);const tr=tq(true),ot=tq(false);
+ if(tr.length>=2&&ot.length>=2){const a=Math.round(avg(tr.map(saleD))),b=Math.round(avg(ot.map(saleD)));if(Math.abs(a-b)>=3)out.push(['↗',`Las pickups se venden en <b>${a} días</b> a la venta y lo demás en <b>${b}</b>. ${a<b?'Las pickups salen más rápido.':'Las pickups tardan más.'}`])}
+ const pf=sold.map(c=>profitAt(c,c.sold.price)/Math.max(1,tot(c)));out.push(['$',`Ganás <b>${money(avg(pf))} por día</b> que el auto está con vos, en promedio.`]);
+ return out.map(([i,t])=>`<li><i aria-hidden="true">${i}</i><span>${t}</span></li>`).join('');
+}
+let mObs;
+function drawMonths(B){
+ const box=$('mChart');if(!box)return;
+ const W=Math.max(280,box.clientWidth),H=220,L=METRIC==='p'?52:28,Rt=8,T=18,Bt=26;
+ const val=b=>METRIC==='p'?b.p:b.n;
+ const mx=Math.max(...B.map(val),1);
+ const step=METRIC==='p'?([1000,2500,5000,10000,20000,50000].find(s=>mx/s<=4)||100000):Math.max(1,Math.ceil(mx/4));
+ const top=Math.max(step,Math.ceil(mx/step)*step);
+ const iw=W-L-Rt,ih=H-T-Bt,bw=iw/B.length,barW=Math.min(36,Math.max(6,bw-Math.max(2,bw*.32)));
+ const yv=v=>T+ih-(Math.max(0,v)/top)*ih;
+ let g='';
+ for(let v=0;v<=top;v+=step){const yy=yv(v);g+=`<line x1="${L}" x2="${W-Rt}" y1="${yy}" y2="${yy}" stroke="${v?'var(--grid)':'#cfcfca'}"/><text x="${L-6}" y="${yy+4}" text-anchor="end">${METRIC==='p'?(v>=1000?'$'+(v/1000)+'k':'$'+v):v}</text>`}
+ const every=bw<26?2:1;const imax=B.map(val).indexOf(mx),last=B.length-1;
+ B.forEach((b,i)=>{const x=L+i*bw+(bw-barW)/2,v=val(b),y0=yv(v),h=T+ih-y0,r=Math.min(4,barW/2,h);
+  const path=h>0?`M${x},${T+ih}V${y0+r}Q${x},${y0} ${x+r},${y0}H${x+barW-r}Q${x+barW},${y0} ${x+barW},${y0+r}V${T+ih}Z`:'';
+  const lab=(i===imax||i===last)&&v>0?`<text x="${x+barW/2}" y="${y0-6}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${METRIC==='p'?money(v):v}</text>`:'';
+  g+=`<g><rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" tabindex="0" data-i="${i}" aria-label="${MES[b.m]} ${b.y}: ${b.n} autos, ${money(b.p)} de ganancia"/>${path?`<path class="bar" d="${path}" fill="var(--s1)" pointer-events="none"/>`:''}${lab}${i%every===0||i===last?`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${MES[b.m]}${b.m===0||i===0||i===last?` ${String(b.y).slice(2)}`:''}</text>`:''}</g>`});
+ box.querySelector('svg')?.remove();
+ box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${METRIC==='p'?'Ganancia':'Autos vendidos'} por mes">${g}</svg>`);
+ const tip=$('mTip');
+ const show=el=>{const b=B[+el.dataset.i];const r=el.getBoundingClientRect(),br=box.getBoundingClientRect();
+  tip.innerHTML='';const t=document.createElement('b');t.textContent=METRIC==='p'?money(b.p):`${b.n} ${b.n===1?'auto':'autos'}`;tip.append(t);
+  const s1=document.createElement('div');s1.textContent=`${MES[b.m]} ${b.y} · ${METRIC==='p'?b.n+(b.n===1?' auto':' autos'):money(b.p)+' de ganancia'}`;tip.append(s1);
+  b.cars.slice(0,3).forEach(c=>{const d=document.createElement('div');d.style.color='#c9cbcf';d.textContent=c.year+' '+c.model+' · '+(prepD(c)+saleD(c))+' días';tip.append(d)});
+  let x=r.left-br.left+r.width/2;x=Math.min(Math.max(x,90),br.width-90);tip.style.left=x+'px';tip.style.top=Math.max(40,yv(val(b)))+'px';tip.classList.add('on')};
+ box.querySelectorAll('.hit').forEach(h=>{h.onpointerenter=()=>show(h);h.onfocus=()=>show(h);h.onclick=()=>show(h);h.onpointerleave=()=>tip.classList.remove('on');h.onblur=()=>tip.classList.remove('on')});
+ if(mObs)mObs.disconnect();let lw=box.clientWidth;mObs=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-lw)>8){lw=box.clientWidth;drawMonths(B)}});mObs.observe(box);
 }
 function carCard(c,sold){
  const pf=sold?profitAt(c,c.sold.price):profitAt(c,c.price);
