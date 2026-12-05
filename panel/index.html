@@ -121,7 +121,8 @@ nav.tabs .add span.plus{width:48px;height:48px;border-radius:50%;background:var(
 .mic.on{background:var(--red);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(200,16,46,.15)}}
 .heard{font-style:italic;color:var(--mute);margin:8px 0 0;min-height:1.4em}
-video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object-fit:cover}
+video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object-fit:cover;display:block}
+.scanbox{position:relative}.scanline{position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--red);box-shadow:0 0 12px var(--red);pointer-events:none;margin-top:-14px}
 .toast{pointer-events:none;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;background:#141518;color:#fff;padding:12px 16px;border-radius:12px;transition:.25s;z-index:80;max-width:92vw;font-size:15px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .undo{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#141518;color:#fff;border-radius:12px;display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px;z-index:90;transition:.25s;max-width:94vw;font-size:15px}
@@ -296,7 +297,8 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
      <input id="vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 letras y números" style="flex:1;min-height:46px;border:1px solid #cfcfca;border-radius:10px;padding:10px 12px;text-transform:uppercase;letter-spacing:.06em">
      <button class="btn dark" id="scanBtn" type="button" aria-label="Escanear el código del VIN con la cámara">Escanear</button>
     </div>
-    <video class="scan" id="scanVid" playsinline muted hidden></video>
+    <div class="scanbox" id="scanBox" hidden><video class="scan" id="scanVid" playsinline muted></video><span class="scanline"></span><p class="note" style="margin:6px 0 0">Apuntá al código de barras de la etiqueta de la puerta del conductor.</p></div>
+    <label class="btn small" style="justify-self:start;cursor:pointer"><input type="file" id="vinPhoto" accept="image/*" capture="environment" hidden>Sacarle foto al VIN</label>
     <button class="btn red block" id="decodeBtn" type="button">Buscar datos del auto</button>
     <p class="note" id="vinMsg" aria-live="polite">El código está en la puerta del conductor o abajo del parabrisas.</p>
    </div>
@@ -785,24 +787,61 @@ async function decodeVin(v){
   const bc=(d.BodyClass||'').toLowerCase();const dt=(d.DriveType||'').toLowerCase();
   Object.assign(draft,{vin:v,year:+d.ModelYear||draft.year,make:cap(d.Make),model:d.Model||draft.model,trim:d.Trim||d.Series||draft.trim||'',
    body:bc.includes('pickup')?'truck':bc.includes('sport utility')||bc.includes('crossover')?'suv':bc.includes('sedan')?'sedan':bc.includes('coupe')?'coupe':bc.includes('van')?'van':draft.body||'suv',
-   drive:dt.includes('4x4')||dt.includes('4wd')||dt.includes('4-wheel')?'4x4':dt.includes('awd')||dt.includes('all-wheel')?'AWD':dt.includes('fwd')||dt.includes('front')?'FWD':dt.includes('rwd')||dt.includes('rear')?'RWD':draft.drive||'',
-   engine:[d.DisplacementL?(+d.DisplacementL).toFixed(1)+'L':'',d.EngineCylinders?(d.EngineConfiguration&&/v/i.test(d.EngineConfiguration)?'V'+d.EngineCylinders:d.EngineCylinders+' cil.'):'',/turbo/i.test(d.Turbo||'')?'Turbo':''].filter(Boolean).join(' ')||draft.engine});
+   drive:dt.includes('4x4')||dt.includes('4wd')||dt.includes('4-wheel')?'4x4':dt.includes('awd')||dt.includes('all-wheel')?'AWD':dt.includes('fwd')||dt.includes('front')?'FWD':dt.includes('rwd')||dt.includes('rear')?'RWD':/dual motor|tri motor/i.test(d.OtherEngineInfo||'')?'AWD':draft.drive||'',
+   engine:/electric/i.test(d.FuelTypePrimary||'')?['Eléctrico',(d.OtherEngineInfo||'').replace(/\s*[–-]\s*Standard/i,'')].filter(Boolean).join(' · '):[d.DisplacementL?(+d.DisplacementL).toFixed(1)+'L':'',d.EngineCylinders?(d.EngineConfiguration&&/v/i.test(d.EngineConfiguration)?'V'+d.EngineCylinders:d.EngineCylinders+' cil.'):'',/turbo/i.test(d.Turbo||'')?'Turbo':''].filter(Boolean).join(' ')||draft.engine});
   $('vinMsg').textContent=`Encontré: ${draft.year} ${draft.make} ${draft.model} ${draft.trim||''}`;return true}
  catch(e){$('vinMsg').textContent='Sin conexión con la base de datos de VIN. Cargá los datos a mano.';return false}
 }
 $('decodeBtn').onclick=async()=>{const v=$('vin').value;if(v.trim())await decodeVin(v);fillForm();wStep(2);fillForm()};
 
-// barcode scan
+// VIN reading: barcode (live camera) or photo. iPhone has no BarcodeDetector, so it uses ZXing (self-hosted WebAssembly).
+const VIN_RE=/^[A-HJ-NPR-Z0-9]{17}$/;
+function vinCheck(v){const map={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};const w=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+ let sum=0;for(let i=0;i<17;i++){const c=v[i];sum+=(/\d/.test(c)?+c:map[c]||0)*w[i]}const r=sum%11;return v[8]===(r===10?'X':String(r))}
+const cleanVin=t=>(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^I(?=[A-HJ-NPR-Z0-9]{17}$)/,'');
+let zx;async function zxing(){if(!zx){zx=await import('./vendor/zxing/es/reader/index.js');zx.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?new URL('vendor/zxing/zxing_reader.wasm',location.href).href:pre+p}})}return zx}
+const ZXF=['Code39','Code128','DataMatrix','QRCode','PDF417'];
+function gotVin(v,how){$('vin').value=v;$('vinMsg').textContent=`${how}: ${v}. Revisá que coincida y tocá Buscar datos del auto.`;toast('VIN leído');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 let stream,scanning=false;
 $('scanBtn').onclick=async()=>{
  if(scanning){stopScan();return}
- if(!('BarcodeDetector' in window)){toast('Este teléfono no lee códigos desde la página. Escribí el VIN o usá Chrome en Android.');return}
- try{const det=new BarcodeDetector({formats:['code_39','code_128','data_matrix','qr_code','pdf417']});
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('scanVid');v.srcObject=stream;v.hidden=false;await v.play();scanning=true;$('scanBtn').textContent='Parar';
-  const loop=async()=>{if(!scanning)return;try{const r=await det.detect(v);const hit=r.map(x=>x.rawValue.replace(/^I/,'').toUpperCase().replace(/[^A-Z0-9]/g,'')).find(x=>x.length===17);if(hit){stopScan();$('vin').value=hit;toast('VIN leído');return}}catch(e){}requestAnimationFrame(loop)};loop()}
- catch(e){toast('No pude abrir la cámara. Revisá el permiso.');stopScan()}
+ if(!navigator.mediaDevices?.getUserMedia){$('vinPhoto').click();return}
+ $('vinMsg').textContent='Abriendo la cámara...';
+ try{
+  let det=null;
+  if('BarcodeDetector' in window){try{const ok=await BarcodeDetector.getSupportedFormats();const f=['code_39','code_128','data_matrix','qr_code','pdf417'].filter(x=>ok.includes(x));if(f.length)det=new BarcodeDetector({formats:f})}catch(e){}}
+  const lib=det?null:await zxing();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+  const v=$('scanVid');v.srcObject=stream;$('scanBox').hidden=false;await v.play();scanning=true;$('scanBtn').textContent='Parar';$('vinMsg').textContent='Buscando el código de barras...';
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const t0=Date.now();
+  const loop=async()=>{if(!scanning)return;
+   try{let texts=[];
+    if(det)texts=(await det.detect(v)).map(x=>x.rawValue);
+    else if(v.videoWidth){const sc=Math.min(1,1280/v.videoWidth);cv.width=v.videoWidth*sc|0;cv.height=v.videoHeight*sc|0;cx.drawImage(v,0,0,cv.width,cv.height);
+     texts=(await lib.readBarcodes(cx.getImageData(0,0,cv.width,cv.height),{formats:ZXF,tryHarder:true,maxNumberOfSymbols:2})).map(r=>r.text)}
+    const hit=texts.map(cleanVin).find(x=>VIN_RE.test(x));
+    if(hit){stopScan();gotVin(hit,'Leí el código');return}
+    if(Date.now()-t0>20000){stopScan();$('vinMsg').textContent='No encontré el código. Probá con más luz, o tocá "Sacarle foto al VIN", o escribilo.';return}
+   }catch(e){}
+   setTimeout(loop,det?120:250)};loop()}
+ catch(e){stopScan();$('vinMsg').textContent=e&&e.name==='NotAllowedError'?'No tengo permiso para la cámara. Activalo en Ajustes, o sacale una foto al VIN.':'No pude abrir la cámara. Sacale una foto al VIN o escribilo.'}
 };
-function stopScan(){scanning=false;$('scanBtn').textContent='Escanear';const v=$('scanVid');v.hidden=true;stream?.getTracks().forEach(t=>t.stop())}
+function stopScan(){scanning=false;$('scanBtn').textContent='Escanear';$('scanBox').hidden=true;stream?.getTracks().forEach(t=>t.stop());stream=null}
+// photo: barcode first, then read the printed letters (OCR) and keep the one whose check digit is right
+$('vinPhoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;stopScan();
+ $('vinMsg').textContent='Leyendo la foto...';
+ try{const lib=await zxing();const r=await lib.readBarcodes(f,{formats:ZXF,tryHarder:true,maxNumberOfSymbols:4});const hit=r.map(x=>cleanVin(x.text)).find(x=>VIN_RE.test(x));if(hit)return gotVin(hit,'Leí el código')}catch(err){}
+ try{$('vinMsg').textContent='Leyendo las letras de la foto...';
+  if(!window.Tesseract)await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.append(s)});
+  const {data}=await Tesseract.recognize(f,'eng',{tessedit_char_whitelist:'ABCDEFGHJKLMNPRSTUVWXYZ0123456789'});
+  const fix=t=>t.replace(/[OQ]/g,'0');
+  const cands=[];(data.text.toUpperCase().split(/\n/)).forEach(line=>{const t=fix(line.replace(/[^A-Z0-9]/g,''));for(let i=0;i+17<=t.length;i++)cands.push(t.slice(i,i+17))});
+  const good=cands.filter(x=>VIN_RE.test(x));const best=good.find(vinCheck);
+  if(best)return gotVin(best,'Leí el VIN de la foto');
+  if(good.length){$('vin').value=good[0];$('vinMsg').textContent=`Leí ${good[0]}, pero puede tener un error. Compará letra por letra con el auto.`;return}
+  $('vinMsg').textContent='No pude leer el VIN en la foto. Acercate, con luz y sin reflejo, o escribilo.'}
+ catch(err){$('vinMsg').textContent='No pude leer la foto. Escribí el VIN.'}};
 
 // odometer OCR (Tesseract, loaded on demand)
 $('odoFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('odoMsg').textContent='Leyendo el odómetro...';
