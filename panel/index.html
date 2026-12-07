@@ -47,7 +47,7 @@ h3{font:800 18px Archivo;margin:22px 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;text-decoration:none;color:var(--ink)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.small{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.small{min-height:44px;padding:0 12px;font-size:14px;border-radius:10px}
 .btn.block{width:100%}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .pill{display:inline-flex;align-items:center;gap:6px;font:600 12px 'Archivo Narrow';letter-spacing:.04em;padding:4px 10px;border-radius:99px;background:#ececea;color:#333}
@@ -184,7 +184,7 @@ video.scan{width:100%;border-radius:12px;background:#000;max-height:260px;object
 .viz{--s1:#257de0;--s2:#f47230;--grid:#ececea;--axis:#8a8e95}
 .dash-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .seg{display:inline-flex;background:#e6e6e2;border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:9px;font:600 14px 'Archivo Narrow';color:var(--mute)}
+.seg button{border:0;background:none;min-height:44px;padding:0 12px;border-radius:9px;font:600 14px 'Archivo Narrow';color:var(--mute)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero>.card:first-child{grid-column:1/-1}.hero .big.mid{font-size:clamp(24px,7.5vw,34px)}
 .ins{margin:0;padding:0;list-style:none;display:grid;gap:10px}.ins li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}.ins li i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;background:#f1f1ee}
@@ -228,7 +228,7 @@ table.data .r{text-align:right}
 details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 @media(max-width:520px){table.data .hm{display:none}}
 .dash-grid{display:grid;gap:12px}
-@media(min-width:1000px){.dash-grid{grid-template-columns:1.15fr 1fr;align-items:start}.hero{grid-template-columns:1.3fr 1fr 1fr}.hero>.card:first-child{grid-column:auto}.hero .big.mid{font-size:44px}}
+@media(min-width:1000px){.qa{grid-template-columns:repeat(3,1fr)}.dash-grid{grid-template-columns:1.15fr 1fr;align-items:start}.hero{grid-template-columns:1.3fr 1fr 1fr}.hero>.card:first-child{grid-column:auto}.hero .big.mid{font-size:44px}}
 /* desktop app layout */
 @media(min-width:1000px){
  body{padding-left:232px}
@@ -247,33 +247,82 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
  #alerts{grid-template-columns:1fr 1fr}
  .demo{margin-left:-232px;padding-left:248px}
 }
+/* simple-first home (Sonec method) */
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.counts button{border:0;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);min-height:44px;padding:0 14px;font:600 14px Archivo;color:var(--ink)}
+.counts b{font:900 16px Archivo;margin-right:4px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa button{min-height:72px;border-radius:16px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:800 15px/1.15 Archivo;text-align:left;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qa button svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qa button.hot{background:var(--red);border-color:var(--red);color:#fff}.qa button.hot svg{stroke:#fff}
+.qa button:active{transform:scale(.98)}
+.ask{display:flex;gap:8px;margin-top:8px}.ask input{flex:1;min-height:46px;border:1px solid #cfcfca;border-radius:12px;padding:0 12px;font-size:16px;background:#fff}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips i{font:700 11px 'Archivo Narrow';font-style:normal;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:#ececea;color:#8a8e95}
+.chips i.on{background:#e3f4ea;color:var(--ok)}
+.pick{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;min-height:64px;margin-bottom:8px}
+.pick img{width:72px;height:54px;object-fit:cover;border-radius:10px;background:#ddd}
+.pick b{display:block;font-size:16px}.pick small{color:var(--mute)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3 button{min-height:48px;border-radius:12px;border:1px solid #cfcfca;background:#fff;font:700 14px Archivo;color:var(--ink)}
+.seg3 button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg3 button[data-st=publicado][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.chrow{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.chrow:last-child{border-bottom:0}
+.chrow .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:900 15px Archivo}
+.chrow .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.chrow .acts .btn{flex:1;min-width:120px}
+.chrow .st{font-size:13px;color:var(--mute)}.chrow .st.ok{color:var(--ok);font-weight:700}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.strip .ph{position:relative;flex:none}
+.strip .ph img{height:96px;width:128px;object-fit:cover;border-radius:10px;display:block;background:#ddd}
+.strip .ph button{position:absolute;top:4px;width:32px;height:32px;border-radius:99px;border:0;background:rgba(0,0,0,.6);color:#fff;font:700 16px/1 Archivo}
+.strip .ph .rmph{right:4px}.strip .ph .cov{left:4px}
+.strip .ph.first::after{content:"Portada";position:absolute;left:6px;bottom:6px;background:var(--yel);color:#111;font:700 11px Archivo;padding:2px 6px;border-radius:6px}
+.strip label.addph{flex:none;width:128px;height:96px;border-radius:10px;border:2px dashed #cfcfca;display:grid;place-items:center;text-align:center;font:700 14px Archivo;color:var(--mute);cursor:pointer;background:#fff}
+details.more{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px}
+details.more>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:800;cursor:pointer;list-style:none}
+details.more>summary::after{content:"▾";color:var(--mute)}details.more[open]>summary::after{content:"▴"}
+details.more>div{padding-bottom:14px}
+.bigprice{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.bigprice .money{font-size:34px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="lock" hidden><div class="box"><img src="../img/caccer_logo_s.png" alt="Caccer Motorsports" width="218" height="34"><h2 id="lockT">Creá tu PIN</h2><p id="lockP" aria-live="polite">4 números para entrar al panel</p><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad"></div><button class="forgot" id="forgot" hidden>Olvidé mi PIN</button></div></div>
 <header><div class="row"><img src="../img/caccer_logo_s.png" alt="Caccer Motorsports" width="166" height="26"><h1>Panel</h1><button class="btn small" id="resetDemo" style="background:none;color:#f2f2f0;border-color:#3a3d42">Reiniciar demo</button></div></header>
-<div class="demo" role="note">Versión de prueba: todo se guarda solo en este teléfono y no cambia la página web todavía. Los costos y los clics son de ejemplo.</div>
+<div class="demo" role="note">Versión de prueba: todo se guarda solo en este teléfono y no cambia la página web todavía.</div>
 
 <main>
  <section id="v-home" data-view>
   <h2>Hola Santi</h2>
   <div id="installCard"></div>
-  <div class="kpis" id="kpis"></div>
+  <div class="counts" id="counts"></div>
+  <h3>¿Qué vas a hacer?</h3>
+  <div class="qa" id="qa">
+   <button type="button" data-q="add" class="hot"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Subir auto nuevo</button>
+   <button type="button" data-q="post"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Postear un auto</button>
+   <button type="button" data-q="photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Agregar fotos</button>
+   <button type="button" data-q="price"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Cambiar precio</button>
+   <button type="button" data-q="sell"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Marcar vendido</button>
+   <button type="button" data-q="cars"><svg viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Ver mis autos</button>
+  </div>
+  <button class="mic" id="askBtn" type="button" style="margin-top:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dime qué quieres hacer</span></button>
+  <form class="ask" id="askForm" autocomplete="off"><input id="askTxt" enterkeyhint="go" placeholder="O escribilo: postea la Tacoma en KSL" aria-label="Qué querés hacer"><button class="btn dark" type="submit">Ir</button></form>
+  <p class="heard" id="askHeard" aria-live="polite"></p>
   <h3>Para hacer hoy</h3>
   <div class="grid" id="alerts"></div>
-  <h3>En qué paso está cada auto</h3>
-  <p class="note" style="margin-top:-4px">En rojo: más de 5 días sin estar a la venta desde que lo compraste.</p>
-  <div class="board" id="board"></div>
  </section>
 
  <section id="v-cars" data-view hidden>
   <h2>Mis autos</h2>
+  <div class="seg" role="group" aria-label="Qué autos ver" id="carSeg" style="margin-bottom:12px"></div>
   <div class="cars" id="carList"></div>
  </section>
 
  <section id="v-sold" data-view hidden class="viz">
-  <h2>Ventas</h2>
+  <h2>Vendidos</h2>
   <div class="dash-top"><div class="seg" role="group" aria-label="Período" id="rangeSeg"></div></div>
   <div id="dash"></div>
   <h3>Historial</h3>
@@ -288,7 +337,7 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
    <div class="card grid">
     <div class="lbl">Opción rápida: dictalo</div>
     <button class="mic" id="micBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Tocá y hablá</span></button>
-    <p class="note">Ejemplo: "Compré una Toyota Tacoma 2016 plateada, 120 mil millas, pagué 14 mil, la quiero vender en 19,900".</p>
+    <p class="note">Ejemplo: "Toyota Tacoma 2016 plateada, 120 mil millas, la vendo en 19,900".</p>
     <p class="heard" id="heard" aria-live="polite"></p>
    </div>
    <div class="card grid">
@@ -327,10 +376,7 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
      <p class="note" id="odoMsg" aria-live="polite"></p>
     </div>
     <div class="field"><span class="lbl">Extras</span><div id="w_feats"></div></div>
-    <div class="two">
-     <label class="field"><span class="lbl">Lo pagué ($)</span><input id="f_cost" inputmode="decimal"></label>
-     <label class="field"><span class="lbl">Precio de venta ($)</span><input id="f_price" inputmode="decimal"></label>
-    </div>
+    <label class="field"><span class="lbl">Precio de venta ($)</span><input id="f_price" inputmode="decimal"></label>
    </div>
    <div class="two"><button class="btn" type="button" data-wback="1">Atrás</button><button class="btn red" type="button" id="toPhotos">Siguiente: fotos</button></div>
   </div>
@@ -343,7 +389,8 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
 
   <div id="w4" class="grid" hidden>
    <div class="card" id="review"></div>
-   <div class="two"><button class="btn" type="button" data-wback="3">Atrás</button><button class="btn red" type="button" id="saveCar">Guardar auto</button></div>
+   <button class="btn red block" type="button" id="saveCar" data-to="publicado">Guardar y ponerlo a la venta</button>
+   <div class="two"><button class="btn" type="button" data-wback="3">Atrás</button><button class="btn" type="button" id="saveCar2" data-to="preparando">Guardar sin publicar</button></div>
   </div>
  </section>
 </main>
@@ -352,7 +399,7 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
  <button data-go="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Autos</button>
  <button data-go="add" class="add" aria-label="Agregar auto"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span><span style="color:var(--mute)">Agregar</span></button>
- <button data-go="sold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>Ventas</button>
+ <button data-go="sold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>Vendidos</button>
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="in" id="shIn"></div></div>
@@ -362,10 +409,17 @@ details.tbl summary{cursor:pointer;min-height:44px;display:flex;align-items:cent
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
 /* ---------- data ---------- */
-const KEY='caccer-panel-demo-v2';
-const STAGES=[['comprado','Comprado'],['taller','Taller'],['detalle','Detalle'],['fotos','Fotos'],['publicado','A la venta'],['vendido','Vendido']];
+const KEY='caccer-panel-demo-v3';
+const STAGES=[['preparando','Preparando'],['publicado','A la venta'],['vendido','Vendido']];
 const SHOTS=[['ext','Frente 3/4','front'],['ext','Costado','side'],['ext','Atrás 3/4','rear'],['ext','Frente','frontal'],['motor','Motor','engine'],['interior','Tablero','dash'],['asientos','Asientos','seat'],['carga','Caja o maletero','cargo']];
-const CHANNELS=[['web','Página web',''],['ig','Instagram','https://www.instagram.com/caccer.motorsports/'],['fb','Facebook Marketplace','https://www.facebook.com/marketplace/create/vehicle'],['ksl','KSL Cars','https://cars.ksl.com/']];
+// where Santi posts: key, name, short tag, color, how it works, page to open
+const CHANNELS=[
+ ['web','Página web','WEB','#141518','auto',''],
+ ['ig','Instagram','IG','linear-gradient(45deg,#f9a825,#e1306c,#833ab4)','share','https://www.instagram.com/caccer.motorsports/'],
+ ['fb','Facebook','FB','#1877f2','share','https://www.facebook.com/'],
+ ['mp','Marketplace','MP','#0866ff','form','https://www.facebook.com/marketplace/create/vehicle'],
+ ['ksl','KSL Cars','KSL','#0b5394','form','https://cars.ksl.com/sell']];
+const chName=k=>(CHANNELS.find(x=>x[0]===k)||[])[1]||k;
 const FEAT_QUICK=['Título clean','Un dueño','Gomas nuevas','Cuero','Techo panorámico','Cámara de reversa','CarPlay / Android Auto','Asientos calefaccionados','Lift','3ra fila'];
 const FEAT_MORE={'Interior':['Arranque remoto','Asientos ventilados','Asientos eléctricos','Volante calefaccionado','Memoria de asiento','Climatizador de 2 zonas','Pantalla grande','Sonido premium (Bose, JBL, Harman Kardon)','Navegador','Head-up display','Cargador inalámbrico','Asientos capitán'],
  'Seguridad':['Cámara 360','Sensores de estacionamiento','Punto ciego','Crucero adaptativo','Mantenerse en el carril','Frenado automático','Luces LED'],
@@ -389,28 +443,28 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const days=t=>Math.max(0,Math.floor((now()-t)/DAY));
 function seed(){
  const d=n=>now()-n*DAY;
- const mk=(o)=>Object.assign({expenses:[],channels:{},clicks:[],stageAt:{},sold:null},o);
+ const mk=(o)=>Object.assign({channels:{},stageAt:{},sold:null,features:[]},o);
  return [
-  mk({id:'trx',year:2021,make:'Ram',model:'1500 TRX',trim:'4x4',body:'truck',drive:'4x4',engine:'6.2L V8 Supercharged',color:'Azul',miles:154000,vin:'1C6SRFU92MN000000',cost:36500,price:42900,features:['Título clean','Techo panorámico','Head-up display','Cámara 360','Asientos ventilados','4x4 HI/LO','Barra de luces LED'],photos:['trx_01','trx_02','trx_03','trx_04','trx_05','trx_06','trx_10'],stage:'publicado',stageAt:{comprado:d(24),taller:d(22),detalle:d(19),fotos:d(18),publicado:d(17)},expenses:[{t:'Detalle completo',a:250},{t:'Cambio de aceite',a:140}],channels:{web:1,ig:1},clicks:[2,4,3,5,6,4,7]}),
-  mk({id:'velar',year:2018,make:'Land Rover',model:'Range Rover Velar',trim:'P250 R-Dynamic',body:'suv',drive:'AWD',engine:'2.0L Turbo',color:'Negro',miles:88000,vin:'SALYB2RV8JA000000',cost:12100,price:15900,features:['Título clean','Techo panorámico','Cámara 360','Asientos ventilados','Portón eléctrico','Sonido premium (Bose, JBL, Harman Kardon)'],photos:['velar_01','velar_02','velar_03','velar_05','velar_07','velar_08'],stage:'publicado',stageAt:{comprado:d(44),taller:d(41),detalle:d(36),fotos:d(35),publicado:d(34)},expenses:[{t:'Gomas all-season',a:780},{t:'Detalle',a:200}],channels:{web:1,ig:1,fb:1},clicks:[1,0,1,0,0,1,0]}),
-  mk({id:'rav4',year:2017,make:'Toyota',model:'RAV4',trim:'LE AWD',body:'suv',drive:'AWD',engine:'2.5L 4 cil.',color:'Plateado',miles:145000,vin:'2T3BFREV1HW000000',cost:10400,price:13900,features:['Título clean','Crucero adaptativo','Punto ciego','Volante calefaccionado','Frenos nuevos','Batería nueva'],photos:['rav4_01','rav4_02','rav4_06'],stage:'publicado',stageAt:{comprado:d(12),taller:d(11),detalle:d(9),fotos:d(8),publicado:d(8)},expenses:[{t:'Frenos',a:320},{t:'Batería',a:190}],channels:{web:1,ig:1,fb:1,ksl:1},clicks:[3,2,5,4,3,6,5]}),
-  mk({id:'crv',year:2008,make:'Honda',model:'CR-V',trim:'EX AWD',body:'suv',drive:'AWD',engine:'2.4L i-VTEC',color:'Negro',miles:69000,vin:'JHLRE48748C000000',cost:9800,price:13900,features:['Título clean','Sin accidentes','Sunroof','Barras de techo','Gomas nuevas','Sonido premium (Bose, JBL, Harman Kardon)'],photos:['crv_01','crv_02','crv_06','crv_08','crv_10'],stage:'publicado',stageAt:{comprado:d(20),taller:d(19),detalle:d(17),fotos:d(16),publicado:d(15)},expenses:[{t:'Gomas',a:520}],channels:{web:1,ig:1},clicks:[2,1,2,3,1,2,2]}),
-  mk({id:'f150',year:2013,make:'Ford',model:'F-150',trim:'XLT 4x4 Long Bed',body:'truck',drive:'4x4',engine:'5.0L V8',color:'Blanco',miles:142000,vin:'1FTFW1EF2DF000000',cost:11200,price:14900,features:['Título clean','Lift','Gomas nuevas','Escape de alto rendimiento','4x4 HI/LO'],photos:['f150_01','f150_03','f150_05','f150_06','f150_08'],stage:'publicado',stageAt:{comprado:d(30),taller:d(28),detalle:d(25),fotos:d(24),publicado:d(23)},expenses:[{t:'Escape Flowmaster',a:450},{t:'Detalle',a:200}],channels:{web:1,ig:1,ksl:1},clicks:[4,3,4,2,5,3,4]}),
-  mk({id:'tacoma',year:2016,make:'Toyota',model:'Tacoma',trim:'TRD Off-Road 4x4',body:'truck',drive:'4x4',engine:'3.5L V6',color:'Plateado',miles:120000,vin:'',cost:21500,price:26900,photos:[],stage:'taller',stageAt:{comprado:d(8),taller:d(7)},expenses:[{t:'Diagnóstico',a:90}],note:'Ejemplo: auto en el taller hace 7 días'}),
-  mk({id:'civic',year:2019,make:'Honda',model:'Civic',trim:'Sport',body:'sedan',drive:'FWD',engine:'2.0L',color:'Gris',miles:61000,vin:'',cost:13200,price:16900,photos:[],stage:'detalle',stageAt:{comprado:d(3),taller:d(3),detalle:d(1)},expenses:[]}),
-  mk({id:'ex-fit',year:2012,make:'Honda',model:'Fit',trim:'Sport',body:'sedan',drive:'FWD',engine:'1.5L',color:'Rojo',miles:118000,vin:'',cost:6100,price:8900,photos:[],stage:'vendido',stageAt:{comprado:d(70),publicado:d(60),vendido:d(41)},expenses:[{t:'Detalle',a:180}],sold:{price:8900,buyer:'Cliente de ejemplo',at:d(41),trade:0}}),
-  mk({id:'ex-x6',year:2014,make:'BMW',model:'X6',trim:'xDrive35i',body:'suv',drive:'AWD',engine:'3.0L Turbo',color:'Blanco',miles:97000,vin:'',cost:12800,price:16900,photos:[],stage:'vendido',stageAt:{comprado:d(55),publicado:d(48),vendido:d(19)},expenses:[{t:'Llantas',a:640},{t:'Detalle',a:220}],sold:{price:16500,buyer:'Cliente de ejemplo',at:d(19),trade:0}}),
+  mk({id:'trx',year:2021,make:'Ram',model:'1500 TRX',trim:'4x4',body:'truck',drive:'4x4',engine:'6.2L V8 Supercharged',color:'Azul',miles:154000,vin:'1C6SRFU92MN000000',price:42900,features:['Título clean','Techo panorámico','Head-up display','Cámara 360','Asientos ventilados','4x4 HI/LO','Barra de luces LED'],photos:['trx_01','trx_02','trx_03','trx_04','trx_05','trx_06','trx_10'],stage:'publicado',stageAt:{preparando:d(24),publicado:d(17)},channels:{web:d(17),ig:d(17),fb:d(16)}}),
+  mk({id:'velar',year:2018,make:'Land Rover',model:'Range Rover Velar',trim:'P250 R-Dynamic',body:'suv',drive:'AWD',engine:'2.0L Turbo',color:'Negro',miles:88000,vin:'SALYB2RV8JA000000',price:15900,features:['Título clean','Techo panorámico','Cámara 360','Asientos ventilados','Portón eléctrico','Sonido premium (Bose, JBL, Harman Kardon)'],photos:['velar_01','velar_02','velar_03','velar_05','velar_07','velar_08'],stage:'publicado',stageAt:{preparando:d(44),publicado:d(34)},channels:{web:d(34),ig:d(34),fb:d(33),mp:d(33),ksl:d(32)}}),
+  mk({id:'rav4',year:2017,make:'Toyota',model:'RAV4',trim:'LE AWD',body:'suv',drive:'AWD',engine:'2.5L 4 cil.',color:'Plateado',miles:145000,vin:'2T3BFREV1HW000000',price:13900,features:['Título clean','Crucero adaptativo','Punto ciego','Volante calefaccionado','Frenos nuevos','Batería nueva'],photos:['rav4_01','rav4_02','rav4_06'],stage:'publicado',stageAt:{preparando:d(12),publicado:d(8)},channels:{web:d(8),ig:d(8)}}),
+  mk({id:'crv',year:2008,make:'Honda',model:'CR-V',trim:'EX AWD',body:'suv',drive:'AWD',engine:'2.4L i-VTEC',color:'Negro',miles:69000,vin:'JHLRE48748C000000',price:13900,features:['Título clean','Sin accidentes','Sunroof','Barras de techo','Gomas nuevas','Sonido premium (Bose, JBL, Harman Kardon)'],photos:['crv_01','crv_02','crv_06','crv_08','crv_10'],stage:'publicado',stageAt:{preparando:d(20),publicado:d(15)},channels:{web:d(15),ig:d(15),fb:d(14),mp:d(14)}}),
+  mk({id:'f150',year:2013,make:'Ford',model:'F-150',trim:'XLT 4x4 Long Bed',body:'truck',drive:'4x4',engine:'5.0L V8',color:'Blanco',miles:142000,vin:'1FTFW1EF2DF000000',price:14900,features:['Título clean','Lift','Gomas nuevas','Escape de alto rendimiento','4x4 HI/LO'],photos:['f150_01','f150_03','f150_05','f150_06','f150_08'],stage:'publicado',stageAt:{preparando:d(30),publicado:d(23)},channels:{web:d(23),ig:d(23),ksl:d(22)}}),
+  mk({id:'tacoma',year:2016,make:'Toyota',model:'Tacoma',trim:'TRD Off-Road 4x4',body:'truck',drive:'4x4',engine:'3.5L V6',color:'Plateado',miles:120000,vin:'',price:26900,photos:[],stage:'preparando',stageAt:{preparando:d(8)}}),
+  mk({id:'civic',year:2019,make:'Honda',model:'Civic',trim:'Sport',body:'sedan',drive:'FWD',engine:'2.0L',color:'Gris',miles:61000,vin:'',price:16900,photos:[],stage:'preparando',stageAt:{preparando:d(2)}}),
+  mk({id:'ex-fit',year:2012,make:'Honda',model:'Fit',trim:'Sport',body:'sedan',drive:'FWD',engine:'1.5L',color:'Rojo',miles:118000,vin:'',price:8900,photos:[],stage:'vendido',stageAt:{preparando:d(70),publicado:d(60),vendido:d(41)},sold:{price:8900,buyer:'Cliente de ejemplo',at:d(41),trade:0}}),
+  mk({id:'ex-x6',year:2014,make:'BMW',model:'X6',trim:'xDrive35i',body:'suv',drive:'AWD',engine:'3.0L Turbo',color:'Blanco',miles:97000,vin:'',price:16900,photos:[],stage:'vendido',stageAt:{preparando:d(55),publicado:d(48),vendido:d(19)},sold:{price:16500,buyer:'Cliente de ejemplo',at:d(19),trade:0}}),
   ...[ // historial de ejemplo para el tablero de ventas: [id,año,marca,modelo,costo,venta,días desde compra hasta la venta (hace),días preparando,días a la venta]
    ['h1',2015,'Chevrolet','Silverado 1500',17800,22500,8,4,9],['h2',2017,'Jeep','Wrangler Sport',19900,24900,26,6,14],['h3',2016,'Toyota','Camry SE',9600,12900,47,3,11],
    ['h4',2014,'Ford','Explorer XLT',8700,11900,63,7,22],['h5',2018,'Nissan','Frontier SV',14200,18400,85,5,8],['h6',2013,'Toyota','4Runner SR5',16900,21900,104,9,6],
    ['h7',2016,'Honda','Accord Sport',10800,13900,131,4,18],['h8',2012,'GMC','Sierra SLE',13100,16900,158,11,27],['h9',2019,'Kia','Sorento LX',13600,16500,176,3,35],
    ['h10',2015,'Dodge','Ram 2500',22400,28900,212,8,12],['h11',2017,'Subaru','Outback',11900,15400,244,5,16],['h12',2011,'Toyota','Tundra',14800,19500,271,6,9],
    ['h13',2014,'Mazda','CX-5 Touring',8400,10900,297,4,24],['h14',2016,'Chevrolet','Tahoe LT',21900,27500,322,10,13],['h15',2018,'Hyundai','Tucson',11200,13900,349,3,31]
-  ].map(([id,year,make,model,cost,price,ago,prep,sale])=>{const pub=ago+sale,buy=pub+prep;return mk({id:'ex-'+id,year,make,model,trim:'',body:/Silverado|Frontier|Ram|Sierra|Tundra/.test(model)?'truck':'suv',drive:'',engine:'',color:'',miles:0,vin:'',cost,price,photos:[],stage:'vendido',stageAt:{comprado:d(buy),publicado:d(pub),vendido:d(ago)},expenses:[{t:'Detalle',a:200}],sold:{price,buyer:'Cliente de ejemplo',at:d(ago),trade:0}})})
+  ].map(([id,year,make,model,cost,price,ago,prep,sale])=>{const pub=ago+sale,buy=pub+prep;return mk({id:'ex-'+id,year,make,model,trim:'',body:/Silverado|Frontier|Ram|Sierra|Tundra/.test(model)?'truck':'suv',drive:'',engine:'',color:'',miles:0,vin:'',cost,price,photos:[],stage:'vendido',stageAt:{preparando:d(buy),publicado:d(pub),vendido:d(ago)},sold:{price,buyer:'Cliente de ejemplo',at:d(ago),trade:0}})})
  ];
 }
 let DB;
-function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(DB))DB=seed();}
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(DB))DB=seed();DB.forEach(c=>{c.channels=c.channels||{};c.stageAt=c.stageAt||{};if(!STAGES.some(x=>x[0]===c.stage))c.stage='preparando';if(!c.stageAt.preparando)c.stageAt.preparando=c.stageAt.comprado||now()})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('No se pudo guardar en este teléfono (memoria llena).')}}
 load();
 
@@ -425,13 +479,10 @@ const thumb=c=>{const p=(c.photos||[])[0];return p?photoSrc(p):'data:image/svg+x
 
 /* ---------- helpers ---------- */
 const title=c=>`${c.year} ${c.make} ${c.model}${c.trim?' '+c.trim:''}`;
-const spent=c=>(c.expenses||[]).reduce((s,e)=>s+num(e.a),0);
-const totalCost=c=>num(c.cost)+spent(c);
-const profitAt=(c,p)=>num(p)-totalCost(c);
-const onLot=c=>days(c.stageAt.comprado||now());
-const readyDays=c=>c.stageAt.publicado?Math.floor((c.stageAt.publicado-c.stageAt.comprado)/DAY):onLot(c);
-const isLate=c=>!['publicado','vendido'].includes(c.stage)&&onLot(c)>5;
-const clicksWeek=c=>(c.clicks||[]).reduce((a,b)=>a+b,0);
+const onLot=c=>days(c.stageAt.preparando||now());
+const isLate=c=>c.stage==='preparando'&&onLot(c)>5;
+const posted=(c,k)=>{const v=(c.channels||{})[k];return v&&v!=='off'?(v===1?now():v):0};
+const missing=c=>CHANNELS.filter(x=>x[0]!=='web'&&!posted(c,x[0]));
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3800)}
 let undoSnap=null,ut;
 function snap(){return JSON.stringify(DB)}
@@ -444,42 +495,111 @@ let view='home';
 function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('nav.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v)&&b.setAttribute('aria-current','page'));if(v==='add')wStep(1);render();scrollTo(0,0)}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
+let carFilter='publicado';
 function render(){
- const active=DB.filter(c=>c.stage!=='vendido'),forSale=DB.filter(c=>c.stage==='publicado'),sold=DB.filter(c=>c.stage==='vendido');
- const monthAgo=now()-30*DAY;const soldM=sold.filter(c=>c.sold.at>monthAgo);
- $('kpis').innerHTML=[
-  ['A la venta',forSale.length,''],
-  ['Preparándose',active.length-forSale.length,''],
-  ['Plata en autos',money(active.reduce((s,c)=>s+totalCost(c),0)),''],
-  ['Ganancia (30 días)',money(soldM.reduce((s,c)=>s+profitAt(c,c.sold.price),0)),'ok']
- ].map(([l,v,k])=>`<div class="card kpi"><div class="lbl">${l}</div><div class="money ${k}">${v}</div></div>`).join('');
- // alerts
+ const forSale=DB.filter(c=>c.stage==='publicado'),prep=DB.filter(c=>c.stage==='preparando'),sold=DB.filter(c=>c.stage==='vendido');
+ const soldM=sold.filter(c=>c.sold.at>now()-30*DAY);
+ $('counts').innerHTML=`<button type="button" data-f="publicado"><b>${forSale.length}</b>a la venta</button><button type="button" data-f="preparando"><b>${prep.length}</b>preparando</button><button type="button" data-go2="sold"><b>${soldM.length}</b>vendidos este mes</button>`;
+ $('counts').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{carFilter=b.dataset.f;go('cars')});
+ $('counts').querySelector('[data-go2]').onclick=()=>go('sold');
+ // today: only things Santi can act on with one tap
  const al=[];
- active.forEach(c=>{
-  if(isLate(c))al.push([3,c,`Lleva ${onLot(c)} días sin estar a la venta`,`Está en "${STAGES.find(s=>s[0]===c.stage)[1]}". La meta es 5 días o menos. Cada día parado cuesta plata.`,'red']);
-  if(c.stage==='publicado'){const d=days(c.stageAt.publicado);const ck=clicksWeek(c);
-   if(d>=30)al.push([d>=45?3:2,c,`${d} días a la venta y ${ck} "Me interesa" esta semana`,ck<=3?'Poco interés. Compará precios y pensá en bajarlo.':'Tiene interés pero no se vende. Revisá fotos o precio.',d>=45?'red':'warn']);
-   const miss=CHANNELS.filter(ch=>!c.channels[ch[0]]).map(ch=>ch[1]);
-   if(miss.length&&d<30)al.push([1,c,`Falta publicarlo en ${miss.join(', ')}`,'Usá el kit de publicación: texto y fotos listos para pegar.','warn']);
-  }
- });
+ prep.forEach(c=>{if(isLate(c))al.push([3,c,`Lleva ${onLot(c)} días preparándose`,'¿Ya está listo? Ponelo a la venta para que salga en la página.','red','Ponerlo a la venta','pub']);
+  else if(!(c.photos||[]).length)al.push([2,c,'Le faltan fotos','Sacale las fotos para poder publicarlo.','warn','Agregar fotos','photos'])});
+ forSale.forEach(c=>{const d=days(c.stageAt.publicado);const miss=missing(c);
+  if(miss.length)al.push([2,c,`Falta postearlo en ${miss.map(x=>x[1]).join(', ')}`,'Un toque por lugar: fotos y texto listos.','warn','Postear','post']);
+  else if(d>=30)al.push([1,c,`${d} días a la venta`,'Volvé a postearlo para que suba de nuevo, o revisá el precio.','warn','Postear de nuevo','post'])});
  al.sort((a,b)=>b[0]-a[0]);
- $('alerts').innerHTML=al.length?al.slice(0,6).map(([,c,h,p,k])=>`<button class="card alert" data-open="${c.id}" style="text-align:left"><img src="${thumb(c)}" alt=""><div><span class="pill ${k}">${esc(c.year+' '+c.model)}</span><b style="display:block;margin-top:4px">${esc(h)}</b><p>${esc(p)}</p></div></button>`).join(''):'<div class="card empty">Todo al día.</div>';
- // board
- $('board').innerHTML=STAGES.slice(0,5).map(([k,l])=>{const cs=active.filter(c=>c.stage===k);return `<div class="col"><h4>${l}<span>${cs.length}</span></h4>${cs.map(c=>`<button class="mini ${isLate(c)?'late':''}" data-open="${c.id}"><img src="${thumb(c)}" alt=""><span><b>${esc(c.year+' '+c.model)}</b><small>${k==='publicado'?days(c.stageAt.publicado)+' días a la venta':days(c.stageAt[k]||now())+' días en este paso · '+onLot(c)+' desde la compra'}</small></span></button>`).join('')||'<p class="note">Nada aquí</p>'}</div>`}).join('');
+ $('alerts').innerHTML=al.length?al.slice(0,6).map(([,c,h,p,k,btn,act])=>`<div class="card alert"><img src="${thumb(c)}" alt=""><div><span class="pill ${k}">${esc(c.year+' '+c.model)}</span><b style="display:block;margin-top:4px">${esc(h)}</b><p>${esc(p)}</p><button class="btn small ${act==='post'||act==='pub'?'red':'dark'}" style="margin-top:8px" data-act="${act}" data-id="${c.id}">${btn}</button></div></div>`).join(''):'<div class="card empty">Todo al día. 👌</div>';
+ $('alerts').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const c=DB.find(x=>x.id===b.dataset.id);if(b.dataset.act==='post')postFlow(c);else if(b.dataset.act==='photos')addPhotos(c);else setStage(c,'publicado')});
  // car list
- $('carList').innerHTML=active.map(c=>carCard(c)).join('')||'<div class="empty">Sin autos. Tocá Agregar.</div>';
+ $('carSeg').innerHTML=[['publicado','A la venta',forSale.length],['preparando','Preparando',prep.length]].map(([k,l,n])=>`<button type="button" aria-pressed="${carFilter===k}" data-cf="${k}">${l} (${n})</button>`).join('');
+ $('carSeg').querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{carFilter=b.dataset.cf;render()});
+ const list=carFilter==='publicado'?forSale:prep;
+ $('carList').innerHTML=list.map(c=>carCard(c)).join('')||`<div class="empty">${carFilter==='publicado'?'No hay autos a la venta.':'Nada preparándose.'} Tocá Agregar.</div>`;
  $('soldList').innerHTML=sold.sort((a,b)=>b.sold.at-a.sold.at).map(c=>carCard(c,true)).join('')||'<div class="empty">Todavía no hay ventas.</div>';
  renderDash(sold);
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCar(b.dataset.open));
 }
+function carCard(c,sold){
+ const st=sold?'Vendido hace '+days(c.sold.at)+' días':c.stage==='publicado'?days(c.stageAt.publicado)+' días a la venta':'Preparando · '+onLot(c)+' días';
+ const chips=sold?'':`<div class="chips">${CHANNELS.map(x=>`<i class="${posted(c,x[0])?'on':''}" title="${x[1]}">${x[2]}</i>`).join('')}</div>`;
+ return `<button class="car" data-open="${c.id}"><img src="${thumb(c)}" alt="${esc(title(c))}" loading="lazy"><div class="b"><div class="t">${esc(title(c))}</div><div class="row"><span class="pill ${sold?'ok':isLate(c)?'red':c.stage==='publicado'?'ok':''}">${st}</span><span class="pill">${money(sold?c.sold.price:c.price)}</span></div>${chips}</div></button>`;
+}
+
+/* ---------- quick actions ---------- */
+const LASTK='caccer-panel-last';
+function lastCar(id){try{if(id)localStorage.setItem(LASTK,id);return localStorage.getItem(LASTK)}catch(e){return null}}
+function pickCar(q,cb,filter){
+ const list=DB.filter(filter||(c=>c.stage!=='vendido'));const l=lastCar();list.sort((a,b)=>(b.id===l)-(a.id===l));
+ if(!list.length){toast('No hay autos para eso todavía');return}
+ if(list.length===1)return cb(list[0]);
+ openSheet(`<div class="top"><h2 id="shTitle">${esc(q)}</h2><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button></div>
+ ${list.map(c=>`<button class="pick" data-pk="${c.id}"><img src="${thumb(c)}" alt=""><span><b>${esc(c.year+' '+c.make+' '+c.model)}</b><small>${c.stage==='publicado'?'A la venta · '+money(c.price):'Preparando'}${c.id===l?' · el último que usaste':''}</small></span><span aria-hidden="true">›</span></button>`).join('')}`);
+ $('shIn').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>cb(DB.find(x=>x.id===b.dataset.pk)));
+}
+function quick(q,c){
+ if(q==='add')return go('add');
+ if(q==='cars'){carFilter='publicado';return go('cars')}
+ const run=c=>{lastCar(c.id);if(q==='post')postFlow(c);else if(q==='photos')addPhotos(c);else if(q==='sell')sellFlow(c);else if(q==='price')openCar(c.id,'price');else openCar(c.id)};
+ if(c)return run(c);
+ const T={post:'¿Qué auto posteamos?',photos:'¿A qué auto le agregás fotos?',price:'¿A qué auto le cambiás el precio?',sell:'¿Qué auto vendiste?'};
+ pickCar(T[q]||'¿Qué auto?',run,q==='photos'?(c=>c.stage!=='vendido'):q==='post'||q==='sell'?(c=>c.stage==='publicado'||(q==='post'&&c.stage==='preparando')):null);
+}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quick(b.dataset.q));
+function setStage(c,k){const bf=snap();c.stage=k;c.stageAt[k]=c.stageAt[k]||now();if(k==='publicado')c.channels.web=now();else c.channels.web=0;save();render();
+ if($('sheet').classList.contains('on'))openCar(c.id);undoable(bf,k==='publicado'?'Ya aparece en la página web':'Lo saqué de la página',{reopen:c.id});
+ if(k==='publicado'&&missing(c).length)setTimeout(()=>{if(confirm('Ya está en la página. ¿Lo posteamos ahora en Instagram, Facebook y KSL?'))postFlow(c)},400)}
+// add photos to a car that already exists (several at once)
+function addPhotos(c){lastCar(c.id);const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;
+ inp.onchange=async()=>{const fs=[...inp.files];if(!fs.length)return;toast(`Guardando ${fs.length} foto${fs.length>1?'s':''}...`);const bf=snap();
+  for(const f of fs){const blob=await shrink(f);const k='idb:'+c.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await idb.put(k,blob);urlCache[k]=URL.createObjectURL(blob);c.photos.push(k)}catch(e){}}
+  delete fileCache[c.id];save();render();openCar(c.id);undoable(bf,`${fs.length} foto${fs.length>1?'s':''} agregada${fs.length>1?'s':''}`,{reopen:c.id})};
+ inp.click()}
+
+/* ---------- "Dime qué quieres hacer" (voice or text) ---------- */
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function findCar(t){const s=norm(t);let best=null,score=0;
+ for(const c of DB){let sc=0;const words=norm(`${c.make} ${c.model} ${c.trim||''}`).split(/[\s/-]+/).filter(w=>w.length>1);
+  words.forEach(w=>{if(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(s))sc+=w.length>2?2:1});
+  if(String(c.year)&&s.includes(String(c.year)))sc+=1;if(c.color&&s.includes(norm(c.color)))sc+=.5;if(c.stage==='vendido')sc-=.5;
+  if(sc>score){score=sc;best=c}}
+ return score>=2?best:null}
+function intent(t){const s=norm(t);
+ const ch=/insta/.test(s)?'ig':/market/.test(s)?'mp':/face|feis|fb\b/.test(s)?'fb':/ksl|k s l|kasl/.test(s)?'ksl':null;
+ if(/vend[ií]|vendido|se vendio|ya lo vend|ya la vend/.test(s))return{q:'sell'};
+ if(/precio|baj|sub[ei] el precio|cobrar|cuesta/.test(s)&&!/foto/.test(s))return{q:'price'};
+ if(/foto|imagen/.test(s))return{q:'photos'};
+ if(ch||/post|public|sub[ei]l[oa] a|compart/.test(s))return{q:'post',ch};
+ if(/nuevo|agreg|compre|sumar|otro auto|otra troca|otra camioneta/.test(s))return{q:'add'};
+ if(/a la venta|inventario|mis autos|ver autos/.test(s))return{q:'cars'};
+ return null}
+function ask(t){$('askHeard').textContent='"'+t+'"';const it=intent(t);const c=findCar(t);
+ if(!it){if(c){openCar(c.id);return}
+  $('askHeard').innerHTML=`No te entendí bien. ¿Querés...? <span class="row" style="margin-top:8px">${[['post','Postear'],['photos','Fotos'],['price','Precio'],['sell','Vendido']].map(([q,l])=>`<button class="btn small" data-q2="${q}">${l}</button>`).join('')}</span>`;
+  $('askHeard').querySelectorAll('[data-q2]').forEach(b=>b.onclick=()=>quick(b.dataset.q2,c));return}
+ if(it.q==='post'&&c){postFlow(c,it.ch);return}
+ if(it.q==='add'){go('add');const o=parseSpeech(t);delete o.cost;if(o.make||o.model){Object.assign(draft,o);fillForm();wStep(2);fillForm();toast('Anoté lo que dijiste. Revisalo.')}return}
+ quick(it.q,c)}
+$('askForm').onsubmit=e=>{e.preventDefault();const t=$('askTxt').value.trim();if(t){ask(t);$('askTxt').value='';$('askTxt').blur()}};
+let askRec=null;
+$('askBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('askTxt').focus();toast('Escribilo abajo, o usá el micrófono del teclado');return}
+ if(askRec){askRec.stop();return}
+ askRec=new SR();askRec.lang='es-US';askRec.interimResults=true;let fin='';
+ $('askBtn').classList.add('on');$('askBtn').querySelector('span').textContent='Te escucho... ej: "postea la Tacoma en KSL"';
+ askRec.onresult=e=>{fin=[...e.results].map(r=>r[0].transcript).join('');$('askHeard').textContent='"'+fin+'"'};
+ askRec.onerror=e=>toast(e.error==='not-allowed'?'Dale permiso al micrófono, o escribilo abajo':'No te escuché bien, probá de nuevo');
+ askRec.onend=()=>{askRec=null;$('askBtn').classList.remove('on');$('askBtn').querySelector('span').textContent='Dime qué quieres hacer';if(fin)ask(fin)};
+ askRec.start()};
+
 /* ---------- sales dashboard ---------- */
 const RANGES=[['90','3 meses',90],['180','6 meses',180],['365','12 meses',365],['all','Todo',0]];
 let RANGE=(()=>{try{return localStorage.getItem('caccer-panel-range')||'365'}catch(e){return '365'}})();
 let METRIC='n';
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fmtDate=t=>{const d=new Date(t);return d.getDate()+' '+MES[d.getMonth()]};
-const prepD=c=>Math.max(0,Math.round(((c.stageAt.publicado||c.sold.at)-(c.stageAt.comprado||c.sold.at))/DAY));
+const prepD=c=>Math.max(0,Math.round(((c.stageAt.publicado||c.sold.at)-(c.stageAt.preparando||c.sold.at))/DAY));
 const saleD=c=>Math.max(0,Math.round((c.sold.at-(c.stageAt.publicado||c.sold.at))/DAY));
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function renderDash(soldAll){
@@ -492,7 +612,6 @@ function renderDash(soldAll){
  if(!sold.length){$('dash').innerHTML='<div class="card empty">No hay ventas en este período. Probá con "Todo".</div>';return}
  const tot=c=>prepD(c)+saleD(c);
  const dAvg=Math.round(avg(sold.map(tot))),pAvg=Math.round(avg(sold.map(prepD))),sAvg=Math.round(avg(sold.map(saleD)));
- const profit=sold.reduce((a,c)=>a+profitAt(c,c.sold.price),0);
  const cmp=(cur,old,unit,lowerBetter)=>{if(!prev.length)return '';const d=Math.round(cur-old);if(!d)return `Igual que el período anterior`;const good=lowerBetter?d<0:d>0;return `<b>${d>0?'▲':'▼'} ${Math.abs(d)}${unit}</b> ${good?'mejor':'peor'} que el período anterior (${Math.round(old)}${unit})`};
  const pDays=prev.length?avg(prev.map(tot)):0;
  const months=span?Math.round(span/30):Math.max(1,Math.round((now()-Math.min(...sold.map(c=>c.sold.at)))/(30*DAY)));
@@ -503,11 +622,11 @@ function renderDash(soldAll){
    <div class="legend"><span style="--c:var(--s1)">Preparándolo: ${pAvg} días</span><span style="--c:var(--s2)">A la venta: ${sAvg} días</span></div>
    <div class="delta">${cmp(dAvg,pDays,' días',true)}</div></div>
   <div class="card"><div class="lbl">Autos vendidos</div><div class="big mid">${sold.length}</div><div class="delta">${(sold.length/months).toFixed(1).replace('.0','')} por mes${prev.length?'<br>'+cmp(sold.length,prev.length,'',false):''}</div></div>
-  <div class="card"><div class="lbl">Ganancia</div><div class="big mid">${money(profit)}</div><div class="delta">${money(profit/sold.length)} por auto en promedio</div></div>
+  <div class="card"><div class="lbl">Preparándolo</div><div class="big mid">${pAvg}<small>días</small></div><div class="delta">En promedio, desde que llega hasta que sale a la venta</div></div>
  </div>
  <div class="dash-grid" style="margin-top:12px">
-  <div class="col-stack"><div class="card chartcard"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><h3 id="mT">Ventas por mes</h3><p class="note sub">${METRIC==='n'?'Cuántos autos vendiste cada mes.':'Cuánto ganaste cada mes, después de costos y gastos.'}</p></div>
-   <div class="seg" role="group" aria-label="Qué mostrar"><button type="button" data-m="n" aria-pressed="${METRIC==='n'}">Autos</button><button type="button" data-m="p" aria-pressed="${METRIC==='p'}">Ganancia</button></div></div>
+  <div class="col-stack"><div class="card chartcard"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><h3 id="mT">Ventas por mes</h3><p class="note sub">Cuántos autos vendiste cada mes.</p></div>
+   </div>
    <div class="chart" id="mChart"><div class="tip" id="mTip" role="status"></div></div></div>
    <div class="card"><h3 style="margin:0 0 12px">Para vender más rápido</h3><ul class="ins">${insights(sold,pAvg,sAvg)}</ul></div></div>
   <div class="card chartcard"><h3>Cuánto tardó cada auto</h3><p class="note sub">Desde que lo compraste hasta que lo vendiste. Tocá uno para abrirlo.</p>
@@ -516,10 +635,9 @@ function renderDash(soldAll){
    ${sold.length>8?`<button class="btn small" type="button" id="moreRows" style="margin-top:10px">Ver los ${sold.length}</button>`:''}</div>
  </div>
  <details class="card tbl" style="margin-top:12px"><summary>Ver como tabla</summary>
-  <div style="overflow-x:auto"><table class="data"><thead><tr><th>Auto</th><th>Vendido</th><th class="r hm">Preparando</th><th class="r hm">A la venta</th><th class="r">Días</th><th class="r">Ganancia</th></tr></thead><tbody>
-  ${sold.map(c=>`<tr><td>${esc(c.year+' '+c.make+' '+c.model)}</td><td>${fmtDate(c.sold.at)}</td><td class="r hm">${prepD(c)}</td><td class="r hm">${saleD(c)}</td><td class="r">${tot(c)}</td><td class="r">${money(profitAt(c,c.sold.price))}</td></tr>`).join('')}
+  <div style="overflow-x:auto"><table class="data"><thead><tr><th>Auto</th><th>Vendido</th><th class="r hm">Preparando</th><th class="r hm">A la venta</th><th class="r">Días</th><th class="r">Precio</th></tr></thead><tbody>
+  ${sold.map(c=>`<tr><td>${esc(c.year+' '+c.make+' '+c.model)}</td><td>${fmtDate(c.sold.at)}</td><td class="r hm">${prepD(c)}</td><td class="r hm">${saleD(c)}</td><td class="r">${tot(c)}</td><td class="r">${money(c.sold.price)}</td></tr>`).join('')}
   </tbody></table></div></details>`;
- $('dash').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{METRIC=b.dataset.m;renderDash(DB.filter(c=>c.stage==='vendido'))});
  // rows
  const maxT=Math.max(...sold.map(tot),1);
  const drawRows=n=>{$('rows').innerHTML=sold.slice(0,n).map(c=>{const p=prepD(c),v=saleD(c),w=Math.max(4,tot(c)/maxT*100);
@@ -532,7 +650,7 @@ function renderDash(soldAll){
  const end=new Date(),startT=span?now()-span*DAY:Math.min(...sold.map(c=>c.sold.at));
  const st=new Date(startT);let y=st.getFullYear(),m=st.getMonth();const buckets=[];
  while(y<end.getFullYear()||(y===end.getFullYear()&&m<=end.getMonth())){buckets.push({y,m,n:0,p:0,cars:[]});m++;if(m>11){m=0;y++}}
- sold.forEach(c=>{const d=new Date(c.sold.at);const b=buckets.find(b=>b.y===d.getFullYear()&&b.m===d.getMonth());if(b){b.n++;b.p+=profitAt(c,c.sold.price);b.cars.push(c)}});
+ sold.forEach(c=>{const d=new Date(c.sold.at);const b=buckets.find(b=>b.y===d.getFullYear()&&b.m===d.getMonth());if(b){b.n++;b.p+=c.sold.price;b.cars.push(c)}});
  drawMonths(buckets);
 }
 function insights(sold,pAvg,sAvg){
@@ -542,7 +660,7 @@ function insights(sold,pAvg,sAvg){
  if(slow&&slow!==fast)out.push(['⏱',`El que más tardó: <b>${esc(slow.year+' '+slow.model)}</b>, ${tot(slow)} días (${saleD(slow)} a la venta). El más rápido: <b>${esc(fast.year+' '+fast.model)}</b>, ${tot(fast)} días.`]);
  const tq=t=>sold.filter(c=>(c.body==='truck')===t);const tr=tq(true),ot=tq(false);
  if(tr.length>=2&&ot.length>=2){const a=Math.round(avg(tr.map(saleD))),b=Math.round(avg(ot.map(saleD)));if(Math.abs(a-b)>=3)out.push(['↗',`Las pickups se venden en <b>${a} días</b> a la venta y lo demás en <b>${b}</b>. ${a<b?'Las pickups salen más rápido.':'Las pickups tardan más.'}`])}
- const pf=sold.map(c=>profitAt(c,c.sold.price)/Math.max(1,tot(c)));out.push(['$',`Ganás <b>${money(avg(pf))} por día</b> que el auto está con vos, en promedio.`]);
+ const lot=sold.filter(c=>saleD(c)>21).length;if(lot)out.push(['📣',`${lot} de ${sold.length} estuvieron más de 3 semanas a la venta. Volver a postearlos a las 2 semanas ayuda a que salgan antes.`]);
  return out.map(([i,t])=>`<li><i aria-hidden="true">${i}</i><span>${t}</span></li>`).join('');
 }
 let mObs;
@@ -561,22 +679,17 @@ function drawMonths(B){
  B.forEach((b,i)=>{const x=L+i*bw+(bw-barW)/2,v=val(b),y0=yv(v),h=T+ih-y0,r=Math.min(4,barW/2,h);
   const path=h>0?`M${x},${T+ih}V${y0+r}Q${x},${y0} ${x+r},${y0}H${x+barW-r}Q${x+barW},${y0} ${x+barW},${y0+r}V${T+ih}Z`:'';
   const lab=(i===imax||i===last)&&v>0?`<text x="${x+barW/2}" y="${y0-6}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${METRIC==='p'?money(v):v}</text>`:'';
-  g+=`<g><rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" tabindex="0" data-i="${i}" aria-label="${MES[b.m]} ${b.y}: ${b.n} autos, ${money(b.p)} de ganancia"/>${path?`<path class="bar" d="${path}" fill="var(--s1)" pointer-events="none"/>`:''}${lab}${i%every===0||i===last?`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${MES[b.m]}${b.m===0||i===0||i===last?` ${String(b.y).slice(2)}`:''}</text>`:''}</g>`});
+  g+=`<g><rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" tabindex="0" data-i="${i}" aria-label="${MES[b.m]} ${b.y}: ${b.n} autos vendidos"/>${path?`<path class="bar" d="${path}" fill="var(--s1)" pointer-events="none"/>`:''}${lab}${i%every===0||i===last?`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${MES[b.m]}${b.m===0||i===0||i===last?` ${String(b.y).slice(2)}`:''}</text>`:''}</g>`});
  box.querySelector('svg')?.remove();
  box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${METRIC==='p'?'Ganancia':'Autos vendidos'} por mes">${g}</svg>`);
  const tip=$('mTip');
  const show=el=>{const b=B[+el.dataset.i];const r=el.getBoundingClientRect(),br=box.getBoundingClientRect();
   tip.innerHTML='';const t=document.createElement('b');t.textContent=METRIC==='p'?money(b.p):`${b.n} ${b.n===1?'auto':'autos'}`;tip.append(t);
-  const s1=document.createElement('div');s1.textContent=`${MES[b.m]} ${b.y} · ${METRIC==='p'?b.n+(b.n===1?' auto':' autos'):money(b.p)+' de ganancia'}`;tip.append(s1);
+  const s1=document.createElement('div');s1.textContent=`${MES[b.m]} ${b.y} · ${METRIC==='p'?b.n+(b.n===1?' auto':' autos'):money(b.p)+' en ventas'}`;tip.append(s1);
   b.cars.slice(0,3).forEach(c=>{const d=document.createElement('div');d.style.color='#c9cbcf';d.textContent=c.year+' '+c.model+' · '+(prepD(c)+saleD(c))+' días';tip.append(d)});
   let x=r.left-br.left+r.width/2;x=Math.min(Math.max(x,90),br.width-90);tip.style.left=x+'px';tip.style.top=Math.max(40,yv(val(b)))+'px';tip.classList.add('on')};
  box.querySelectorAll('.hit').forEach(h=>{h.onpointerenter=()=>show(h);h.onfocus=()=>show(h);h.onclick=()=>show(h);h.onpointerleave=()=>tip.classList.remove('on');h.onblur=()=>tip.classList.remove('on')});
  if(mObs)mObs.disconnect();let lw=box.clientWidth;mObs=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-lw)>8){lw=box.clientWidth;drawMonths(B)}});mObs.observe(box);
-}
-function carCard(c,sold){
- const pf=sold?profitAt(c,c.sold.price):profitAt(c,c.price);
- const st=STAGES.find(s=>s[0]===c.stage)[1];
- return `<button class="car" data-open="${c.id}"><img src="${thumb(c)}" alt="${esc(title(c))}" loading="lazy"><div class="b"><div class="t">${esc(title(c))}</div><div class="row"><span class="pill ${sold?'ok':isLate(c)?'red':''}">${sold?'Vendido hace '+days(c.sold.at)+' días':st}</span><span class="pill">${money(sold?c.sold.price:c.price)}</span><span class="pill ${pf>=0?'ok':'red'}">${sold?'Ganó':'Ganaría'} ${money(pf)}</span></div></div></button>`;
 }
 
 /* ---------- car sheet ---------- */
@@ -586,91 +699,100 @@ function closeSheet(){$('sheet').classList.remove('on');document.body.style.over
 $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSheet()});
 
-function openCar(id){
- const c=DB.find(x=>x.id===id);if(!c)return;cur=c;
+function openCar(id,focus){
+ const c=DB.find(x=>x.id===id);if(!c)return;cur=c;lastCar(c.id);
  const sold=c.stage==='vendido';
  const q=encodeURIComponent(`${c.year} ${c.make} ${c.model}`);
+ const ph=c.photos||[];
  openSheet(`
  <div class="top"><h2 id="shTitle">${esc(title(c))}</h2><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button></div>
- ${(c.photos||[]).length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px">${c.photos.map(p=>`<img src="${photoSrc(p)}" alt="" style="height:90px;border-radius:8px;flex:none">`).join('')}</div>`:''}
- <div class="lbl">Paso</div>
- <div class="stages" role="group" aria-label="Paso del auto">${STAGES.map(([k,l],i)=>{const idx=STAGES.findIndex(s=>s[0]===c.stage);return `<button data-stage="${k}" aria-pressed="${k===c.stage}" class="${i<idx?'done':''}" ${k==='vendido'&&!sold?'data-sell':''}>${l}${c.stageAt[k]&&k!=='vendido'&&i<=idx?' · '+(i<idx&&STAGES[i+1]&&c.stageAt[STAGES[i+1][0]]?Math.round((c.stageAt[STAGES[i+1][0]]-c.stageAt[k])/DAY):days(c.stageAt[k]))+'d':''}</button>`}).join('')}</div>
- <p class="note">${onLot(c)} días desde que lo compraste. ${c.stage==='publicado'?days(c.stageAt.publicado)+' días a la venta.':''} ${c.vin?'VIN '+esc(c.vin):''}</p>
-
- <h3>Números</h3>
- <div class="card grid">
-  <div class="two">
-   <label class="field"><span class="lbl">Lo pagué</span><input id="s_cost" inputmode="decimal" value="${c.cost||''}"></label>
-   <label class="field"><span class="lbl">${sold?'Lo vendí en':'Precio de venta'}</span><input id="s_price" inputmode="decimal" value="${sold?c.sold.price:c.price||''}"></label>
-  </div>
-  <div class="lbl">Gastos de este auto</div>
-  <div id="expList"></div>
-  <div style="display:grid;grid-template-columns:1fr 110px auto;gap:8px">
-   <input id="e_t" placeholder="Ej. Frenos" style="min-height:44px;border:1px solid #cfcfca;border-radius:10px;padding:8px 10px">
-   <input id="e_a" placeholder="$" inputmode="decimal" style="min-height:44px;border:1px solid #cfcfca;border-radius:10px;padding:8px 10px">
-   <button class="btn dark small" id="e_add" style="min-height:44px">Agregar</button>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:6px">
-   <div><div class="lbl">Costo total</div><div class="money" id="s_total"></div></div>
-   <div style="text-align:right"><div class="lbl">${sold?'Ganó':'Ganarías'}</div><div class="money" id="s_profit"></div></div>
-  </div>
-  ${sold?'':`<div class="lbl">¿Y si lo pongo en...?</div><div class="what" id="what"></div>`}
- </div>
- <h3>Extras</h3>
- <div class="card" id="s_feats"></div>
-
+ <div class="strip">${ph.map((p,i)=>`<div class="ph ${i===0?'first':''}"><img src="${photoSrc(p)}" alt="Foto ${i+1}">${sold?'':`${i?`<button class="cov" data-cov="${i}" aria-label="Usar como portada">★</button>`:''}<button class="rmph" data-rmph="${i}" aria-label="Quitar foto ${i+1}">×</button>`}</div>`).join('')}${sold?'':`<label class="addph" id="addPh">＋<br>Agregar fotos</label>`}</div>
  ${sold?soldBlock(c):`
- <h3>Comparar precios</h3>
- <p class="note" style="margin-top:-4px">Abren búsquedas del mismo modelo para ver a cuánto están los parecidos.</p>
- <div class="three">
+ <div class="seg3" role="group" aria-label="Estado">${STAGES.map(([k,l])=>`<button type="button" data-st="${k}" aria-pressed="${k===c.stage}">${l}</button>`).join('')}</div>
+ <p class="note" style="margin:8px 0 0">${c.stage==='publicado'?`Sale en la página web hace ${days(c.stageAt.publicado)} días.`:'No sale en la página hasta que lo pongas a la venta.'}</p>
+ <div class="card grid" style="margin-top:12px">
+  <div class="two">
+   <label class="field"><span class="lbl">Precio ($)</span><input id="s_price" inputmode="numeric" value="${c.price||''}"></label>
+   <label class="field"><span class="lbl">Millas</span><input id="s_miles" inputmode="numeric" value="${c.miles||''}"></label>
+  </div>
+ </div>
+ <button class="btn red block" id="postBtn" style="margin-top:12px;min-height:56px;font-size:17px">Postear en redes</button>
+ <div class="chips" style="margin-top:8px;justify-content:center">${CHANNELS.map(x=>`<i class="${posted(c,x[0])?'on':''}">${x[2]}${posted(c,x[0])?' ✓':''}</i>`).join('')}</div>
+ <button class="btn block" data-sell style="margin-top:12px">Marcar vendido</button>
+ <details class="more"><summary>Extras</summary><div id="s_feats"></div></details>
+ <details class="more"><summary>Datos del auto</summary><div class="grid">
+  <div class="two"><label class="field"><span class="lbl">Año</span><input data-k="year" inputmode="numeric" value="${esc(c.year)}"></label><label class="field"><span class="lbl">Marca</span><input data-k="make" value="${esc(c.make)}"></label></div>
+  <div class="two"><label class="field"><span class="lbl">Modelo</span><input data-k="model" value="${esc(c.model)}"></label><label class="field"><span class="lbl">Versión</span><input data-k="trim" value="${esc(c.trim||'')}"></label></div>
+  <div class="two"><label class="field"><span class="lbl">Motor</span><input data-k="engine" value="${esc(c.engine||'')}"></label><label class="field"><span class="lbl">Color</span><input data-k="color" value="${esc(c.color||'')}"></label></div>
+  <div class="two"><label class="field"><span class="lbl">Tracción</span><input data-k="drive" value="${esc(c.drive||'')}"></label><label class="field"><span class="lbl">VIN</span><input data-k="vin" value="${esc(c.vin||'')}" autocapitalize="characters"></label></div>
+ </div></details>
+ <details class="more"><summary>Comparar precios</summary><div><p class="note" style="margin-top:0">Abre el mismo modelo en otros sitios para ver a cuánto están.</p><div class="three">
   <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Acars.ksl.com+${q}">KSL</a>
   <a class="btn small" target="_blank" rel="noopener" href="https://www.facebook.com/marketplace/saltlakecity/search?query=${q}">Marketplace</a>
-  <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Acargurus.com+${q}+Utah">CarGurus</a>
- </div>
- ${c.stage==='publicado'?`<p class="note">"Me interesa" en la página, últimos 7 días: <b>${clicksWeek(c)}</b> <span aria-hidden="true">${(c.clicks||[]).map(n=>'▁▂▃▄▅▆▇█'[Math.min(7,n)]).join('')}</span></p>`:''}
-
- <h3>Kit para publicar</h3>
- <div class="card">${CHANNELS.map(([k,l,u])=>`<div class="chan"><input type="checkbox" id="ch_${k}" ${c.channels[k]?'checked':''} aria-label="Publicado en ${l}"><label for="ch_${k}"><b>${l}</b><br><small class="note">${k==='web'?'Sale sola al marcarlo "A la venta"':k==='ig'?'Fotos y texto en español e inglés':k==='fb'?'Fotos al menú del teléfono; en Marketplace elegí Vehículo':'Se sube uno por uno con el plan básico'}</small></label><span style="display:flex;gap:6px">${k==='web'?'':k==='ksl'?`<button class="btn small" data-kit="${k}">Copiar texto</button>`:`<button class="btn small red" data-share="${k}">Compartir</button>`}${u?`<a class="btn small" target="_blank" rel="noopener" href="${u}">Abrir</a>`:''}</span></div>`).join('')}
-  <p class="note" style="margin:10px 0 0">"Compartir" copia el texto y abre el menú del teléfono con las fotos: elegí Instagram o Facebook y se abre con tu cuenta. Pegá el texto en la descripción.</p>
-  <button class="btn block" id="dlPhotos" style="margin-top:10px">Bajar fotos en orden</button>
- </div>
-
- <h3>Vender</h3>
- <button class="btn red block" data-sell>Marcar vendido</button>`}
+  <a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Acargurus.com+${q}+Utah">CarGurus</a></div></div></details>`}
  <button class="btn block" id="delCar" style="margin-top:22px;color:var(--red)">Borrar este auto</button>
  `);
  wireCar(c);
- const st=$('shIn').querySelector('.stages [aria-pressed=true]');if(st){const r=st.parentElement;r.scrollLeft=st.offsetLeft-r.offsetLeft-20}
+ if(focus==='price'&&$('s_price')){const i=$('s_price');setTimeout(()=>{i.focus();i.select();i.closest('.card').style.boxShadow='0 0 0 3px var(--yel)'},250)}
 }
-function soldBlock(c){return `<h3>Venta</h3><div class="card grid"><p style="margin:0">Comprador: <b>${esc(c.sold.buyer)}</b> · ${new Date(c.sold.at).toLocaleDateString('es-US',{day:'numeric',month:'short',year:'numeric'})}${c.sold.trade?` · Trade-in: ${money(c.sold.trade)}`:''}</p>
+function soldBlock(c){const dd=Math.max(0,Math.round((c.sold.at-(c.stageAt.preparando||c.sold.at))/DAY));
+ return `<div class="bigprice"><span class="pill ok">Vendido el ${new Date(c.sold.at).toLocaleDateString('es-US',{day:'numeric',month:'short',year:'numeric'})}</span><div class="money">${money(c.sold.price)}</div></div>
+ <div class="card grid"><p style="margin:0">Comprador: <b>${esc(c.sold.buyer)}</b>${c.sold.phone?' · '+esc(c.sold.phone):''} · se vendió en ${dd} días${c.sold.trade?` · Trade-in: ${money(c.sold.trade)}`:''}</p>
  <div class="two"><button class="btn" data-pdf="bos">Bill of Sale (PDF)</button><button class="btn" data-pdf="bg">Buyers Guide (PDF)</button></div>
  <button class="btn" id="reviewMsg">Copiar mensaje para pedir reseña</button>
- <div class="card" style="background:#fff8e6;border-color:#f3dfa8"><b>Despublicar</b><p class="note" style="margin:4px 0 8px">Ya salió de la página web. Borralo también de:</p>${CHANNELS.filter(ch=>ch[0]!=='web'&&c.channels[ch[0]]).map(ch=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px"><input type="checkbox" data-unpub="${ch[0]}" ${c.channels[ch[0]]==='off'?'checked':''} style="width:22px;height:22px;accent-color:var(--ok)"> Lo borré de ${ch[1]}</label>`).join('')||'<p class="note">No estaba en otros lados.</p>'}</div></div>`}
+ <div class="card" style="background:#fff8e6;border-color:#f3dfa8"><b>Bajarlo de las redes</b><p class="note" style="margin:4px 0 8px">Ya salió de la página web. Borralo también de:</p>${CHANNELS.filter(ch=>ch[0]!=='web'&&c.channels[ch[0]]).map(ch=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-unpub="${ch[0]}" ${c.channels[ch[0]]==='off'?'checked':''} style="width:24px;height:24px;accent-color:var(--ok)"> Lo borré de ${ch[1]}</label>`).join('')||'<p class="note">No estaba en otros lados.</p>'}</div></div>`}
 
 function wireCar(c){
  const sold=c.stage==='vendido';
- c.features=c.features||[];featEditor($('s_feats'),c.features,save);
- const upd=()=>{c.cost=num($('s_cost').value);if(sold)c.sold.price=num($('s_price').value);else c.price=num($('s_price').value);
-  $('s_total').textContent=money(totalCost(c));const p=sold?profitAt(c,c.sold.price):profitAt(c,c.price);const el=$('s_profit');el.textContent=money(p);el.className='money '+(p>=0?'ok':'bad');
-  $('expList').innerHTML=(c.expenses||[]).map((e,i)=>`<div class="exp"><span>${esc(e.t)}</span><b>${money(e.a)}</b><button class="rm" data-rm="${i}" aria-label="Quitar ${esc(e.t)}">×</button></div>`).join('')||'<p class="note">Sin gastos cargados.</p>';
-  $('expList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const bf=snap();const ex=c.expenses[+b.dataset.rm];c.expenses.splice(+b.dataset.rm,1);save();upd();undoable(bf,'Gasto borrado: '+ex.t,{reopen:c.id})});
-  if($('what')){const base=Math.round(c.price/100)*100;$('what').innerHTML=[-1500,-1000,-500,500,1000].map(d=>base+d).filter(p=>p>0).map(p=>`<button data-p="${p}">${money(p)} → ${money(profitAt(c,p))}</button>`).join('');$('what').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('s_price').value=b.dataset.p;upd();save();toast('Precio cambiado a '+money(+b.dataset.p))})}
- };
- ['s_cost','s_price'].forEach(i=>$(i).oninput=()=>{upd();save()});
- $('e_add').onclick=()=>{const t=$('e_t').value.trim(),a=num($('e_a').value);if(!t||!a){toast('Poné qué fue y cuánto costó');return}c.expenses.push({t,a});$('e_t').value='';$('e_a').value='';save();upd()};
- upd();
- $('shIn').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{const k=b.dataset.stage;if(k==='vendido'){if(!sold)sellFlow(c);return}if(sold||k===c.stage)return;const bf=snap();c.stage=k;c.stageAt[k]=c.stageAt[k]||now();if(k==='publicado')c.channels.web=1;else c.channels.web=0;save();openCar(c.id);undoable(bf,k==='publicado'?'Ya aparece en la página web':'Movido a '+STAGES.find(x=>x[0]===k)[1],{reopen:c.id})});
+ if($('s_feats')){c.features=c.features||[];featEditor($('s_feats'),c.features,save)}
+ $('s_price')&&($('s_price').oninput=()=>{c.price=num($('s_price').value);save()});
+ $('s_price')&&($('s_price').onchange=()=>{delete fileCache[c.id];toast('Precio guardado: '+money(c.price)+(c.stage==='publicado'?'. Ya cambió en la página.':''))});
+ $('s_miles')&&($('s_miles').oninput=()=>{c.miles=num($('s_miles').value);save()});
+ $('shIn').querySelectorAll('input[data-k]').forEach(i=>i.oninput=()=>{const k=i.dataset.k;c[k]=k==='year'?num(i.value):i.value.trim();save()});
+ $('shIn').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const k=b.dataset.st;if(k===c.stage)return;if(k==='vendido')return sellFlow(c);setStage(c,k)});
  $('shIn').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellFlow(c));
- CHANNELS.forEach(([k])=>{const el=$('ch_'+k);if(el)el.onchange=()=>{c.channels[k]=el.checked?1:0;save()}});
- $('shIn').querySelectorAll('[data-kit]').forEach(b=>b.onclick=async()=>{await copy(kitText(c,b.dataset.kit),'Texto copiado. Pegalo en '+CHANNELS.find(x=>x[0]===b.dataset.kit)[1]);const o=b.textContent;b.classList.add('copied');b.textContent='✓ Copiado';setTimeout(()=>{b.classList.remove('copied');b.textContent=o},1800)});
- $('dlPhotos')&&($('dlPhotos').onclick=()=>dlPhotos(c));
- $('shIn').querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareTo(c,b.dataset.share,b));
- if($('shIn').querySelector('[data-share]'))prepFiles(c);
+ $('postBtn')&&($('postBtn').onclick=()=>postFlow(c));
+ $('addPh')&&($('addPh').onclick=()=>addPhotos(c));
+ $('shIn').querySelectorAll('[data-rmph]').forEach(b=>b.onclick=()=>{const bf=snap();c.photos.splice(+b.dataset.rmph,1);delete fileCache[c.id];save();openCar(c.id);undoable(bf,'Foto quitada',{reopen:c.id})});
+ $('shIn').querySelectorAll('[data-cov]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cov;const [p]=c.photos.splice(i,1);c.photos.unshift(p);delete fileCache[c.id];save();openCar(c.id);toast('Ahora es la foto de portada')});
  $('shIn').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>b.dataset.pdf==='bos'?pdfBOS(c):pdfBG(c));
  $('reviewMsg')&&($('reviewMsg').onclick=()=>copy(`Hola ${c.sold.buyer.split(' ')[0]}! Gracias por confiar en Caccer Motorsports con tu ${c.year} ${c.make} ${c.model}. Si te gustó la experiencia, ¿nos dejarías una reseña? Nos ayuda muchísimo. Y si un amigo busca auto, ¡mandámelo! 🙌`,'Mensaje copiado. Mandáselo por WhatsApp o Instagram.'));
- $('shIn').querySelectorAll('[data-unpub]').forEach(x=>x.onchange=()=>{c.channels[x.dataset.unpub]=x.checked?'off':1;save()});
+ $('shIn').querySelectorAll('[data-unpub]').forEach(x=>x.onchange=()=>{c.channels[x.dataset.unpub]=x.checked?'off':now();save()});
  $('delCar').onclick=()=>{const bf=snap();DB=DB.filter(x=>x!==c);save();closeSheet();undoable(bf,'Auto borrado',{reopen:c.id})};
 }
+
+/* ---------- post to every channel, one tap each ---------- */
+function postFlow(c,only){
+ lastCar(c.id);
+ const rows=CHANNELS.filter(x=>!only||x[0]===only||x[0]==='web');
+ const st=k=>{const t=posted(c,k);return t?`<span class="st ok">✓ Publicado ${days(t)?'hace '+days(t)+' días':'hoy'}</span>`:'<span class="st">Falta</span>'};
+ openSheet(`<div class="top"><h2 id="shTitle">Postear ${esc(c.year+' '+c.model)}</h2><button class="x" onclick="openCar('${c.id}')" aria-label="Volver al auto">×</button></div>
+ ${(c.photos||[]).length?`<div class="strip">${c.photos.slice(0,6).map(p=>`<div class="ph"><img src="${photoSrc(p)}" alt=""></div>`).join('')}</div>`:`<div class="card" style="background:#fff8e6;border-color:#f3dfa8;margin-bottom:10px"><b>Este auto no tiene fotos.</b><p class="note" style="margin:4px 0 8px">Sin fotos casi nadie lo mira.</p><button class="btn dark small" id="pfAdd">Agregar fotos</button></div>`}
+ <p class="note" style="margin-top:0">Cada botón copia el texto (español e inglés) y te pasa las fotos en orden. Vos solo pegás y publicás con tu cuenta.</p>
+ <div class="card">${rows.map(([k,l,tag,col,how,url])=>`<div class="chrow"><span class="ic" style="background:${col}">${tag}</span><div><b>${l}</b><br>${k==='web'?(c.stage==='publicado'?'<span class="st ok">✓ Sale en la página</span>':'<span class="st">No sale todavía</span>'):st(k)}</div>
+  <div class="acts">${k==='web'?(c.stage==='publicado'?`<a class="btn small" href="../autos/${esc(c.id)}/" target="_blank" rel="noopener">Ver en la página</a>`:`<button class="btn small red" data-web>Ponerlo a la venta</button>`)
+   :how==='share'?`<button class="btn small red" data-share="${k}">Postear en ${l}</button>${posted(c,k)?'':`<button class="btn small" data-mark="${k}">Ya lo posteé</button>`}`
+   :`<button class="btn small" data-save="${k}">1. Guardar fotos</button><button class="btn small red" data-form="${k}">2. Copiar texto y abrir</button>${posted(c,k)?'':`<button class="btn small" data-mark="${k}">Ya lo posteé</button>`}`}</div></div>`).join('')}</div>
+ <p class="note">${'Instagram y Facebook: elegí la app en el menú que aparece, el texto ya está copiado. Marketplace y KSL: primero guardá las fotos en el teléfono, después tocá el 2 y subilas en el formulario.'}</p>`);
+ prepFiles(c);
+ $('pfAdd')&&($('pfAdd').onclick=()=>addPhotos(c));
+ const mark=k=>{c.channels[k]=now();save();postFlow(c,only)};
+ $('shIn').querySelector('[data-web]')&&($('shIn').querySelector('[data-web]').onclick=()=>{setStage(c,'publicado');postFlow(c,only)});
+ $('shIn').querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{mark(b.dataset.mark);toast('Anotado: publicado en '+chName(b.dataset.mark))});
+ $('shIn').querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{if(await shareTo(c,b.dataset.share,b))mark(b.dataset.share)});
+ $('shIn').querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>savePhotos(c,b));
+ $('shIn').querySelectorAll('[data-form]').forEach(b=>b.onclick=async()=>{const k=b.dataset.form;await copy(kitText(c,k),'Texto copiado. Pegalo en la descripción');window.open(CHANNELS.find(x=>x[0]===k)[5],'_blank','noopener');setTimeout(()=>{if(!posted(c,k))b.parentElement.querySelector('[data-mark]')?.classList.add('red')},800)});
+}
+// save the photos to the phone (share sheet "Guardar imágenes" on iPhone), or download on a computer
+async function savePhotos(c,btn){
+ if(!(c.photos||[]).length){toast('Este auto no tiene fotos todavía');return}
+ prepFiles(c);let files=fileCache[c.id].f;
+ if(!files){const o=btn.textContent;btn.disabled=true;btn.textContent='Preparando fotos...';files=await fileCache[c.id].p;btn.disabled=false;btn.textContent=o}
+ if(navigator.canShare&&files.length&&navigator.canShare({files})&&matchMedia('(pointer:coarse)').matches){
+  try{await navigator.share({files});toast('Listo. Ahora tocá el 2')}catch(e){if(e.name!=='AbortError')dlPhotos(c)}
+ }else await dlPhotos(c);
+}
+
 const EN={'Título clean':'Clean title','Un dueño':'One owner','Sin accidentes':'No accidents','Gomas nuevas':'New tires','Frenos nuevos':'New brakes','Cuero':'Leather','Techo panorámico':'Panoramic roof','Cámara de reversa':'Backup camera','Asientos calefaccionados':'Heated seats','Arranque remoto':'Remote start','Rines aftermarket':'Aftermarket wheels','Gancho de remolque':'Tow hitch','3ra fila':'3rd row','Asientos ventilados':'Cooled seats','Cámara 360':'360 camera','Portón eléctrico':'Power liftgate','Sonido premium (Bose, JBL, Harman Kardon)':'Premium sound','Crucero adaptativo':'Adaptive cruise','Punto ciego':'Blind spot','Volante calefaccionado':'Heated steering wheel','Batería nueva':'New battery','Barras de techo':'Roof rails','Escape de alto rendimiento':'Performance exhaust','Barra de luces LED':'LED light bar','Head-up display':'Head-up display','Lift':'Lifted','Diferencial bloqueable':'Locking differential','Paquete de remolque':'Tow package','Dos llaves':'Two keys','Historial de servicio':'Service records'};
 function kitText(c,k){
  const t=title(c),m=c.miles.toLocaleString('en-US');
@@ -678,7 +800,7 @@ function kitText(c,k){
  const es=`${t}\n💰 ${money(c.price)} precio final (incluye taxes, título y registro)\n📍 West Jordan, UT · Con cita de 9am a 7pm\n🛣️ ${m} millas · ${c.drive} · ${c.engine||''}${fx.length?'\n⭐ '+fx.join(' · '):''}\n✅ Aceptamos tu auto como parte de pago\nEscribinos por Instagram @caccer.motorsports`;
  const en=`${t}\n💰 ${money(c.price)} out the door (taxes, title and registration included)\n📍 West Jordan, UT · By appointment, 9am to 7pm\n🛣️ ${m} miles · ${c.drive} · ${c.engine||''}${fx.length?'\n⭐ '+fx.map(f=>EN[f]||f).join(' · '):''}\n✅ Trade-ins welcome\nDM us on Instagram @caccer.motorsports`;
  if(k==='ig')return `${es}\n\n🇺🇸\n${en}\n\n#caccermotorsports #westjordan #utahcars #usedcars #${(c.make||'').replace(/\s/g,'').toLowerCase()} #autosusados #utah`;
- if(k==='fb')return `${t} · ${money(c.price)}\n\n${es}\n\n${en}`;
+ if(k==='fb'||k==='mp')return `${t} · ${money(c.price)}\n\n${es}\n\n${en}`;
  return `${t}\n\n${en}\n\n${es}`;
 }
 async function toJpeg(blob){if(blob.type==='image/jpeg')return blob;const img=await createImageBitmap(blob);const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;cv.getContext('2d').drawImage(img,0,0);return await new Promise(r=>cv.toBlob(r,'image/jpeg',.88))}
@@ -686,16 +808,16 @@ async function photoFiles(c,max=10){const out=[];let i=1;for(const p of c.photos
 const fileCache={};
 function prepFiles(c){if(c.photos.length&&!fileCache[c.id])fileCache[c.id]={p:photoFiles(c).then(f=>(fileCache[c.id].f=f))};}
 async function shareTo(c,k,btn){
- const name=CHANNELS.find(x=>x[0]===k)[1];
- if(!c.photos.length){await copy(kitText(c,k),'Texto copiado. Este auto no tiene fotos todavía');return}
- prepFiles(c);
+ const ch=CHANNELS.find(x=>x[0]===k);
  navigator.clipboard?.writeText(kitText(c,k)).catch(()=>{});
- let files=fileCache[c.id].f;
- if(!files){const o=btn.textContent;btn.disabled=true;btn.textContent='Preparando fotos...';files=await fileCache[c.id].p;btn.disabled=false;btn.textContent=o;toast('Fotos listas. Tocá Compartir de nuevo');return}
- if(navigator.canShare&&files.length&&navigator.canShare({files})){
-  try{await navigator.share({files});c.channels[k]=1;save();const cb=$('ch_'+k);if(cb)cb.checked=true;toast('Pegá el texto en la descripción (ya está copiado)')}
-  catch(e){if(e.name!=='AbortError')toast('No se pudo compartir. Probá "Abrir" y subí las fotos a mano.')}
- }else{toast('Texto copiado. Bajando las fotos para subirlas a '+name);await dlPhotos(c);window.open(CHANNELS.find(x=>x[0]===k)[2],'_blank','noopener')}
+ if(!(c.photos||[]).length){toast('Texto copiado. Este auto no tiene fotos todavía');return false}
+ prepFiles(c);let files=fileCache[c.id].f;
+ if(!files){const o=btn.textContent;btn.disabled=true;btn.textContent='Preparando fotos...';files=await fileCache[c.id].p;btn.disabled=false;btn.textContent=o;toast('Fotos listas. Tocá de nuevo');return false}
+ if(navigator.canShare&&files.length&&navigator.canShare({files})&&matchMedia('(pointer:coarse)').matches){
+  try{await navigator.share({files});toast(`Elegiste la app. Pegá el texto en la descripción (ya está copiado)`);return true}
+  catch(e){if(e.name!=='AbortError')toast('No se pudo. Usá Guardar fotos y subilas a mano.');return false}
+ }
+ toast(`Texto copiado. Bajando las fotos para subirlas a ${ch[1]}`);await dlPhotos(c);window.open(ch[5],'_blank','noopener');return true;
 }
 async function dlPhotos(c){
  if(!c.photos.length){toast('Este auto no tiene fotos todavía');return}
@@ -713,19 +835,17 @@ function sellFlow(c){
   <label class="field"><span class="lbl">Teléfono del comprador</span><input id="v_phone" type="tel" autocomplete="off"></label>
   <label class="field"><span class="lbl">Recibí un auto como parte de pago ($, opcional)</span><input id="v_trade" inputmode="decimal" placeholder="0"></label>
   <label class="field"><span class="lbl">Idioma de los papeles</span><select id="v_lang"><option value="es">Español</option><option value="en">English</option></select></label>
-  <div><div class="lbl">Ganancia de esta venta</div><div class="money" id="v_profit"></div></div>
  </div>
  <button class="btn red block" id="v_go" style="margin-top:12px">Confirmar venta y sacar de la página</button>
  <p class="note">Al confirmar: desaparece de la página, pasa a Vendidos y quedan listos el Bill of Sale y la Buyers Guide.</p>`);
- const up=()=>{const p=profitAt(c,num($('v_price').value));$('v_profit').textContent=money(p);$('v_profit').className='money '+(p>=0?'ok':'bad')};$('v_price').oninput=up;up();
  $('v_go').onclick=()=>{const name=$('v_name').value.trim();if(!name){toast('Poné el nombre del comprador');$('v_name').focus();return}
   const bf=snap();c.sold={price:num($('v_price').value),buyer:name,addr:$('v_addr').value.trim(),phone:$('v_phone').value.trim(),trade:num($('v_trade').value),lang:$('v_lang').value,at:now()};
   c.stage='vendido';c.stageAt.vendido=now();c.channels.web=0;save();setTimeout(()=>undoable(bf,'Venta guardada',{reopen:c.id}),600);
-  const pf=profitAt(c,c.sold.price);
+  const dd=Math.max(0,Math.round((c.sold.at-(c.stageAt.preparando||c.sold.at))/DAY));const toDel=CHANNELS.filter(x=>x[0]!=='web'&&posted(c,x[0])).map(x=>x[1]);
   openSheet(`<div class="top"><h2 id="shTitle">¡Vendido!</h2><button class="x" onclick="openCar('${c.id}')" aria-label="Ver la venta">×</button></div>
   <div class="done-screen"><svg viewBox="0 0 100 100" fill="none" stroke="#167a3f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
   <p style="font:900 22px Archivo;margin:12px 0 4px">${esc(c.year+' '+c.make+' '+c.model)}</p><p class="note">Ya no aparece en la página web.</p>
-  <div class="lbl" style="margin-top:14px">Ganaste</div><div class="money ${pf>=0?'ok':'bad'}" style="font-size:40px">${money(pf)}</div></div>
+  <div class="lbl" style="margin-top:14px">Se vendió en</div><div class="money ok" style="font-size:40px">${dd} días</div>${toDel.length?`<p class="note" style="margin-top:10px">Acordate de borrarlo de ${toDel.join(', ')}.</p>`:''}</div>
   <button class="btn red block" onclick="openCar('${c.id}')">Papeles y siguientes pasos</button>`)};
 }
 
@@ -772,9 +892,9 @@ function pdfBG(c){
 let draft={};let shotFiles={};
 function wStep(n){[1,2,3,4].forEach(i=>$('w'+i).hidden=i!==n);[...$('wSteps').children].forEach((x,i)=>x.classList.toggle('on',i<n));if(n===1){draft={};shotFiles={};$('vin').value='';$('heard').textContent='';$('vinMsg').textContent='El código está en la puerta del conductor o abajo del parabrisas.'}if(n===2){draft.features=draft.features||[];featEditor($('w_feats'),draft.features)}if(n===3)drawShots();if(n===4)drawReview();scrollTo(0,0)}
 document.querySelectorAll('[data-wback]').forEach(b=>b.onclick=()=>wStep(+b.dataset.wback));
-const F=['year','make','model','trim','body','drive','engine','color','miles','cost','price'];
+const F=['year','make','model','trim','body','drive','engine','color','miles','price'];
 function fillForm(){F.forEach(k=>{const el=$('f_'+k);if(el&&draft[k]!=null&&draft[k]!=='')el.value=draft[k]})}
-function readForm(){F.forEach(k=>{const v=$('f_'+k).value;draft[k]=['year','miles','cost','price'].includes(k)?num(v):v.trim()})}
+function readForm(){F.forEach(k=>{const v=$('f_'+k).value;draft[k]=['year','miles','price'].includes(k)?num(v):v.trim()})}
 
 // VIN decode (NHTSA vPIC, free)
 async function decodeVin(v){
@@ -901,18 +1021,22 @@ function shrink(file){return new Promise(res=>{const img=new Image();img.onload=
 $('toPhotos').onclick=()=>{readForm();if(!draft.year||!draft.make||!draft.model){toast('Faltan año, marca o modelo');return}wStep(3)};
 $('toSave').onclick=()=>wStep(4);
 function drawReview(){
- const n=Object.keys(shotFiles).length;const p=draft.price-draft.cost;
+ const n=Object.keys(shotFiles).length;
  $('review').innerHTML=`<div class="t" style="font:900 22px Archivo">${esc(draft.year+' '+draft.make+' '+draft.model+' '+(draft.trim||''))}</div>
  <p class="note">${draft.miles?draft.miles.toLocaleString('en-US')+' millas · ':''}${esc(draft.drive||'')} ${esc(draft.engine||'')} ${esc(draft.color||'')} ${draft.vin?'· VIN '+esc(draft.vin):''}</p>
- <div class="two" style="margin:10px 0"><div><div class="lbl">Lo pagué</div><div class="money">${money(draft.cost)}</div></div><div><div class="lbl">Ganarías</div><div class="money ${p>=0?'ok':'bad'}">${money(p)}</div></div></div>
- ${(draft.features||[]).length?`<p class="note">⭐ ${esc(draft.features.join(' · '))}</p>`:''}<p class="note">${n} foto${n===1?'':'s'}. Se guarda en el paso <b>Comprado</b>. Cuando esté listo, lo pasás a <b>A la venta</b> y sale en la página.</p>`;
+ <div class="money" style="margin:8px 0">${draft.price?money(draft.price):'<span class="note">Sin precio</span>'}</div>
+ ${(draft.features||[]).length?`<p class="note">⭐ ${esc(draft.features.join(' · '))}</p>`:''}<p class="note">${n} foto${n===1?'':'s'}. ${n?'':'Podés agregarlas después desde Inicio, "Agregar fotos".'}</p>`;
 }
-$('saveCar').onclick=async()=>{
+async function saveDraft(to){
+ if(to==='publicado'&&!draft.price){toast('Ponele precio antes de publicarlo');wStep(2);setTimeout(()=>$('f_price').focus(),200);return}
  const id=(draft.model+'-'+draft.year+'-'+Math.random().toString(36).slice(2,6)).toLowerCase().replace(/[^a-z0-9-]/g,'');
  const photos=[];for(const i of Object.keys(shotFiles).sort((a,b)=>a-b)){const k='idb:'+id+'-'+i;try{await idb.put(k,shotFiles[i].blob);urlCache[k]=shotFiles[i].url;photos.push(k)}catch(e){}}
- DB.unshift({id,year:draft.year,make:draft.make,model:draft.model,trim:draft.trim,body:draft.body||'suv',drive:draft.drive,engine:draft.engine,color:draft.color,features:draft.features||[],miles:draft.miles||0,vin:draft.vin||'',cost:draft.cost||0,price:draft.price||0,photos,stage:'comprado',stageAt:{comprado:now()},expenses:[],channels:{},clicks:[],sold:null});
- save();toast('Auto guardado');go('home');setTimeout(()=>openCar(id),200);
-};
+ const c={id,year:draft.year,make:draft.make,model:draft.model,trim:draft.trim,body:draft.body||'suv',drive:draft.drive,engine:draft.engine,color:draft.color,features:draft.features||[],miles:draft.miles||0,vin:draft.vin||'',price:draft.price||0,photos,stage:to,stageAt:{preparando:now()},channels:{},sold:null};
+ if(to==='publicado'){c.stageAt.publicado=now();c.channels.web=now()}
+ DB.unshift(c);save();lastCar(id);go('home');
+ if(to==='publicado'){toast('¡Ya está en la página! Ahora posteémoslo');setTimeout(()=>postFlow(c),250)}else{toast('Guardado. Cuando esté listo, ponelo a la venta');setTimeout(()=>openCar(id),200)}
+}
+$('saveCar').onclick=()=>saveDraft('publicado');$('saveCar2').onclick=()=>saveDraft('preparando');
 $('resetDemo').onclick=()=>{if(confirm('¿Volver a los datos de ejemplo? Se borra lo que cargaste en esta prueba.')){localStorage.removeItem(KEY);load();render();toast('Demo reiniciada')}};
 
 /* ---------- PIN ---------- */
