@@ -1042,8 +1042,10 @@ $('resetDemo').onclick=()=>{if(confirm('¿Volver a los datos de ejemplo? Se borr
 /* ---------- PIN ---------- */
 const PINKEY='caccer-panel-pin';let pinBuf='',pinFirst=null,locked=true,hiddenAt=0;
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('caccer:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const getPin=()=>{try{return localStorage.getItem(PINKEY)}catch(e){return null}};
-function lockUI(){const has=getPin();$('lockT').textContent=has?'Ingresá tu PIN':(pinFirst?'Repetí el PIN':'Creá tu PIN');$('lockP').textContent=has?'':(pinFirst?'Para confirmar':'4 números para entrar al panel');$('forgot').hidden=!has;drawDots()}
+// fixed panel PIN, same on every phone (set by Cristian, Dec 2026). Only a demo lock: real protection comes with Supabase sign-in.
+const FIXED_PIN='e8c7a2ccf4b7b189f1f4f0a3dbcbf8eea26b01389ac8aad592bf9b92922a267b';
+const getPin=()=>FIXED_PIN;
+function lockUI(){const has=getPin();$('lockT').textContent=has?'Ingresá tu PIN':(pinFirst?'Repetí el PIN':'Creá tu PIN');$('lockP').textContent=has?'':(pinFirst?'Para confirmar':'4 números para entrar al panel');$('forgot').hidden=true;drawDots()}
 function drawDots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<pinBuf.length))}
 function lockNow(){locked=true;pinBuf='';pinFirst=null;$('lock').hidden=false;lockUI()}
 function unlock(){locked=false;$('lock').hidden=true;try{sessionStorage.setItem('caccer-panel-open','1')}catch(e){}}
